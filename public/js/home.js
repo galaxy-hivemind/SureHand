@@ -1,9 +1,10 @@
 // The start page: start or join a demo, then pick who to be.
 import { busy } from './actions.js';
+import { applianceArt, tradeClass } from './art.js';
 import {
   $, api, applyText, el, homeUrl, loadText, post, roomFromUrl, session, showError, t,
 } from './common.js';
-import { appliance, icon } from './icons.js';
+import { icon } from './icons.js';
 import { avatar, confirmSheet, skeleton, toast } from './ui.js';
 
 const GROUPS = [
@@ -115,7 +116,8 @@ function showStart() {
   $('#room').hidden = true;
   $('#start').hidden = false;
   $('#covers').replaceChildren(...TRADES.map((trade) =>
-    el('li', {}, appliance(trade), el('span', {}, t(`trade.${trade}`)))));
+    el('li', { class: tradeClass(trade) },
+      el('span', { class: 'art-tile' }, applianceArt(trade, true)), el('span', {}, t(`trade.${trade}`)))));
 }
 
 await loadText();

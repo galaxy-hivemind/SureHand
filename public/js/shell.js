@@ -10,12 +10,13 @@ import {
 export const card = (title, ...children) =>
   el('section', { class: 'card' }, title && el('h2', {}, title), ...children);
 
-// When something new arrives that sits at the top of a screen, bring it into view.
+// When something new arrives that sits at the top of a screen, bring it into
+// view. Give a word to have it stamped too.
 const counts = {};
-export function showNews(key, count, big = false) {
+export function showNews(key, count, word) {
   if (count > counts[key]) {
     requestAnimationFrame(() => window.scrollTo(0, 0));
-    if (big) celebrate();
+    if (word) celebrate(word);
   }
   counts[key] = count;
 }

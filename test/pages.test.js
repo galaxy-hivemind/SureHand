@@ -10,7 +10,7 @@ const root = new URL('../public/', import.meta.url);
 const read = (file) => fs.readFileSync(new URL(file, root), 'utf8');
 const PAGES = ['index.html', 'recorder.html', 'health.html',
   ...['worker', 'contractor', 'customer', 'supervisor'].map((role) => `${role}/index.html`)];
-const BUDGET_KB = 45; // compressed, everything a first visit fetches
+const BUDGET_KB = 62; // as sent, everything a first visit fetches; 13 KB of it is the heading font
 
 const imports = (file) => [...read(file).matchAll(/^\s*import\s+(?:[^'"]*?from\s+)?['"](\.[^'"]+)['"]/gm)]
   .map((m) => path.posix.join(path.posix.dirname(file), m[1]));
@@ -35,7 +35,11 @@ for (const page of PAGES) {
     assert.deepEqual(linked(html, /<link rel="modulepreload" href="([^"]+)"/g), needs(entry));
     const files = [page, entry, ...needs(entry), ...linked(html, /<link rel="stylesheet" href="([^"]+)"/g)];
     if (html.includes('href="/text/en.json"')) files.push('text/en.json');
-    const kb = files.reduce((sum, f) => sum + zlib.gzipSync(read(f)).length, 0) / 1024;
+    // A font file is already compressed, so it counts at its full size.
+    const fonts = linked(html, /<link rel="preload" href="([^"]+)" as="font"/g);
+    const bytes = files.reduce((sum, f) => sum + zlib.gzipSync(read(f)).length, 0)
+      + fonts.reduce((sum, f) => sum + fs.statSync(new URL(f, root)).size, 0);
+    const kb = bytes / 1024;
     assert.ok(kb < BUDGET_KB, `${page} is ${kb.toFixed(1)} KB`);
   });
 }

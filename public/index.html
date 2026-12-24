@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SureHand demo</title>
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#18201b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#c62f1c" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#8f2314" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/icon-180.png">
   <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/baloo2-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/app.css">
   <link rel="preload" href="/text/en.json" as="fetch" crossorigin>
   <link rel="modulepreload" href="/js/actions.js">
+  <link rel="modulepreload" href="/js/art.js">
   <link rel="modulepreload" href="/js/common.js">
   <link rel="modulepreload" href="/js/icons.js">
   <link rel="modulepreload" href="/js/ui.js">
@@ -19,26 +21,25 @@
 </head>
 <body class="home">
   <header class="hero">
-    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="18"/>
-      <path class="tick" d="M17 34l10 10 20-22" pathLength="1"/>
-      <circle class="spark" cx="50" cy="15" r="5"/>
-    </svg>
-    <div>
-      <h1 data-text="app.name">SureHand</h1>
+    <div class="awning" aria-hidden="true"></div>
+    <div class="board">
+      <div class="rays" aria-hidden="true"></div>
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <circle class="rim" cx="32" cy="32" r="30"/>
+        <circle class="studs" cx="32" cy="32" r="26"/>
+        <circle class="face" cx="32" cy="32" r="21.5"/>
+        <path class="tick" d="M22 33l7 7 13-14" pathLength="1"/>
+      </svg>
+      <h1 aria-label="SureHand"><span aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">u</span><span style="--i:2">r</span><span style="--i:3">e</span></span><span aria-hidden="true"><span style="--i:4">H</span><span style="--i:5">a</span><span style="--i:6">n</span><span style="--i:7">d</span></span></h1>
       <p class="tagline" data-text="app.tagline">Skilled hands you can trust.</p>
-      <span class="chip warn" data-text="app.sample">Demo · sample data</span>
+      <span class="chip" data-text="app.sample">Demo · sample data</span>
     </div>
   </header>
   <main>
     <p id="error" class="note bad" role="alert" hidden></p>
 
     <section id="start" hidden>
-      <ol class="how">
-        <li><span data-icon="mic"></span><div><strong data-text="start.step1">Show your work</strong><p data-text="start.step1_help">Say it, type it or send a photo.</p></div></li>
-        <li><span data-icon="lesson"></span><div><strong data-text="start.step2">Learn the next skill</strong><p data-text="start.step2_help">Lessons, then visits with a proven worker.</p></div></li>
-        <li><span data-icon="approve"></span><div><strong data-text="start.step3">Get verified jobs</strong><p data-text="start.step3_help">Paid after the customer confirms.</p></div></li>
-      </ol>
+      <ul id="covers" class="covers"></ul>
       <div class="cards two">
         <div class="card">
           <h2 data-text="start.new">New demo</h2>
@@ -53,7 +54,11 @@
           <button class="secondary block" data-text="start.join_button">Join</button>
         </form>
       </div>
-      <ul id="covers" class="covers"></ul>
+      <ol class="how">
+        <li><span data-icon="mic"></span><div><strong data-text="start.step1">Show your work</strong><p data-text="start.step1_help">Say it, type it or send a photo.</p></div></li>
+        <li><span data-icon="lesson"></span><div><strong data-text="start.step2">Learn the next skill</strong><p data-text="start.step2_help">Lessons, then visits with a proven worker.</p></div></li>
+        <li><span data-icon="approve"></span><div><strong data-text="start.step3">Get verified jobs</strong><p data-text="start.step3_help">Paid after the customer confirms.</p></div></li>
+      </ol>
     </section>
 
     <section id="room" hidden>

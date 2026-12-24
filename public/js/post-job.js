@@ -1,7 +1,8 @@
 // "Post a job": say or type it, check the card that comes back, post it.
 import { busy } from './actions.js';
+import { applianceArt, tradeClass } from './art.js';
 import { el, post, showError, t } from './common.js';
-import { applianceName, icon } from './icons.js';
+import { icon } from './icons.js';
 import { recorderWidget } from './record.js';
 import { card } from './shell.js';
 import { note, toast } from './ui.js';
@@ -13,7 +14,8 @@ function tiles(legend, name, choices) {
   const inputs = choices.map((choice) => el('input', { type: 'radio', name, value: choice.value }));
   const node = el('fieldset', { class: 'field' }, el('legend', {}, legend),
     el('div', { class: 'tiles' }, choices.map((choice, i) =>
-      el('label', { class: 'tile' }, inputs[i], el('span', {}, icon(choice.iconName), choice.label)))));
+      el('label', { class: `tile ${tradeClass(choice.value)}` }, inputs[i],
+        el('span', {}, applianceArt(choice.value), choice.label)))));
   return {
     node,
     classList: node.classList,
@@ -25,8 +27,7 @@ function tiles(legend, name, choices) {
 
 // The job card. Filled by hand, or from a note; either way the person checks it.
 function jobForm(data) {
-  const trade = tiles(t('post.trade'), 'trade',
-    data.trades.map((x) => ({ value: x.id, label: x.name, iconName: applianceName(x.id) })));
+  const trade = tiles(t('post.trade'), 'trade', data.trades.map((x) => ({ value: x.id, label: x.name })));
   const fault = el('select', {});
   const area = el('select', {}, option('', t('post.choose')), data.areas.map((x) => option(x.id, x.name)));
   const date = el('input', { type: 'date', min: data.today });

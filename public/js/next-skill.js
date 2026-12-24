@@ -1,7 +1,8 @@
 // "My next skill": the warning, the choice of trade, then learning it.
 import { busy, button, doing } from './actions.js';
+import { applianceArt, stamp, tradeClass } from './art.js';
 import { el, post, t } from './common.js';
-import { appliance, applianceName, icon } from './icons.js';
+import { applianceName, icon } from './icons.js';
 import { card, showNews } from './shell.js';
 import {
   celebrate, chip, dateTile, listenButton, note, ring, statusChip, steps, toast,
@@ -77,9 +78,9 @@ function options(data, context) {
       el('li', {}, el('i', { class: `s${i + 1}` }), t(`learn.part.${name}`)))),
     deal?.node,
     el('ol', { class: 'options' }, data.options.map((option, index) =>
-      el('li', {},
+      el('li', { class: tradeClass(option.trade) },
         el('div', { class: 'option-head' },
-          el('span', { class: 'tile-icon' }, appliance(option.trade)),
+          el('span', { class: 'tile-icon' }, applianceArt(option.trade)),
           el('strong', { class: 'grow' }, option.name),
           el('b', { class: 'score-value' }, option.score.toFixed(2))),
         scoreBar(option),
@@ -109,7 +110,7 @@ function quiz(learning, context) {
     try {
       const outcome = await context.call(`/lessons/${learning.trade}/quiz`, post({ answers }));
       if (outcome.passed) {
-        celebrate();
+        celebrate(t('stamp.passed'));
         toast(t('learn.passed'));
         return await context.refresh();
       }
@@ -189,12 +190,13 @@ function journey(learning) {
 
 function progress(learning, chosen) {
   const held = learning.skills.filter((s) => s.state === 'had' || s.state === 'practised').length;
-  return el('section', { class: 'card' },
+  return el('section', { class: `card trade-band ${tradeClass(learning.trade)}` },
     el('div', { class: 'learning-head' },
+      el('span', { class: 'tile-icon big' }, applianceArt(learning.trade, true)),
+      el('h2', { class: 'grow' }, t('learn.learning', { trade: learning.name }))),
+    el('div', { class: 'progress-row' },
       ring(held, learning.skills.length, t('learn.ring_label', { held, total: learning.skills.length })),
-      el('div', {},
-        el('h2', {}, t('learn.learning', { trade: learning.name })),
-        el('p', { class: 'muted' }, t('learn.progress', { match: learning.match, count: learning.gapCount })))),
+      el('p', {}, t('learn.progress', { match: learning.match, count: learning.gapCount }))),
     journey(learning),
     el('ul', { class: 'skills' }, learning.skills.map((skill) =>
       el('li', { class: skill.state },
@@ -208,10 +210,12 @@ function progress(learning, chosen) {
 
 function render(data, context) {
   const { learning } = data;
-  showNews('approved', data.approved.length, true);
+  showNews('approved', data.approved.length, t('stamp.approved'));
   showNews('learning', data.learning ? 1 : 0); // a newly started path is read from its top
   const banners = [
-    data.approved.map((a) => note('good', 'medal', t('learn.approved', { trade: a.trade, name: a.by }))),
+    data.approved.map((a) => el('div', { class: 'award' },
+      stamp(t('stamp.approved'), 'green'),
+      el('p', {}, t('learn.approved', { trade: a.trade, name: a.by })))),
     data.warnings.map((w) => warning(w, data)),
   ];
   if (!learning) {

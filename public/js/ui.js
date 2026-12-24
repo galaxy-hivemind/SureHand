@@ -1,4 +1,5 @@
 // Small building blocks shared by the screens.
+import { stamp } from './art.js';
 import { el, india, t } from './common.js';
 import { icon } from './icons.js';
 
@@ -119,13 +120,20 @@ export function confirmSheet({ title, body, yes, no, danger }) {
   });
 }
 
-// A short burst for the big moments: a quiz passed, an approval, a payment.
-export function celebrate() {
+// The big moments (a quiz passed, an approval, a payment): a rubber stamp comes
+// down with the word on it, and paper flies. Words for screen readers come as a
+// toast or on the screen itself.
+export function celebrate(word) {
   const box = el('div', { class: 'celebrate', 'aria-hidden': 'true' },
-    Array.from({ length: 16 }, (_, i) => el('i', { style: `--a:${i * 22.5}deg` })),
-    el('div', { class: 'seal' }, icon('check')));
+    el('div', { class: 'rays' }),
+    Array.from({ length: 18 }, (_, i) => el('i', { style: `--a:${i * 20}deg` })),
+    el('div', { class: 'slam' }, stamp(word, 'green')));
   document.body.append(box);
-  setTimeout(() => box.remove(), 1700);
+  document.body.classList.add('thud');
+  setTimeout(() => {
+    box.remove();
+    document.body.classList.remove('thud');
+  }, 2100);
 }
 
 // Grey shapes while a screen loads. They stay invisible for the first 0.35 s.

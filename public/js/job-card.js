@@ -1,7 +1,8 @@
 // One live job: where it has got to, and what this person can do with it.
 import { button, careful, doing } from './actions.js';
+import { applianceArt, stamp, tradeClass } from './art.js';
 import { el, formatWhen, post, rupees, t } from './common.js';
-import { appliance, icon } from './icons.js';
+import { icon } from './icons.js';
 import { jobTitle } from './jobs.js';
 import { shrink } from './photo.js';
 import { avatar, celebrate, chip, note, statusChip, steps } from './ui.js';
@@ -10,6 +11,8 @@ const OFFER_SECONDS = 15 * 60;
 // Which of the five steps a job is at. A finished job has passed all of them.
 const STEP = { posted: 0, offered: 0, accepted: 1, started: 2, proof_sent: 3, customer_ok: 3, completed: 5 };
 const STEP_NAMES = ['offer', 'booked', 'work', 'check', 'paid'];
+// Until the work is sent for checking, the appliance drawing moves.
+const MOVING = ['posted', 'offered', 'accepted', 'started'];
 
 function progress(job) {
   if (job.status === 'cancelled') return null;
@@ -146,7 +149,12 @@ function controls(job, context) {
     () => context.call(`/offers/${job.id}/respond`, post({ accept })),
     t(accept ? 'toast.accepted' : 'toast.declined'));
   const holdReason = job.photoCheck?.result === 'mismatch' ? 'mismatch' : 'complaint';
-  const pay = doing(context, async () => { await move({ to: 'completed' }); celebrate(); }, t('toast.paid'));
+  // These two are big moments, so they get a stamp.
+  const stamped = (to, word, done, extra) => doing(context, async () => {
+    await move({ to, ...extra });
+    celebrate(t(word));
+  }, done);
+  const pay = stamped('completed', 'stamp.paid', t('toast.paid'));
   return [
     can('accept') && el('div', { class: 'pair' },
       button('jobs.accept', respond(true), '', 'check'), button('jobs.decline', respond(false), 'secondary', 'x')),
@@ -157,7 +165,7 @@ function controls(job, context) {
     can('send_proof') && button('jobs.send_proof', status('proof_sent', t('toast.proof_sent')), 'block', 'arrow'),
     can('confirm') && el('div', { class: 'confirm-box' },
       el('h3', {}, t('jobs.confirm_question')),
-      button('jobs.confirm', status('customer_ok', t('toast.confirmed'), { working: true }), 'block big', 'check'),
+      button('jobs.confirm', stamped('customer_ok', 'stamp.done', t('toast.confirmed'), { working: true }), 'block big', 'check'),
       careful({
         label: 'jobs.complain', title: 'confirm.complain_title', body: 'confirm.complain_body',
         yes: 'confirm.complain_yes', iconName: 'alert',
@@ -183,9 +191,9 @@ function controls(job, context) {
 
 export function jobCard(job, context) {
   const { role } = context.room.me;
-  return el('section', { class: `card job ${job.status}` },
+  return el('section', { class: `card trade-band ${tradeClass(job.trade)} job ${job.status}` },
     el('div', { class: 'job-head' },
-      el('span', { class: 'tile-icon' }, appliance(job.trade)),
+      el('span', { class: 'tile-icon' }, applianceArt(job.trade, MOVING.includes(job.status))),
       el('div', { class: 'grow' }, el('h2', {}, jobTitle(job)), statusChip(job.status, t(`jobs.status.${job.status}`)))),
     el('ul', { class: 'meta' },
       el('li', {}, icon('calendar'), formatWhen(job.when)),
@@ -198,10 +206,13 @@ export function jobCard(job, context) {
     job.status === 'offered' && role === 'contractor' && el('p', {}, t('jobs.waiting_answer', { name: job.worker.name })),
     job.offerSecondsLeft !== undefined && countdown(job.offerSecondsLeft, context),
     job.declined.length > 0 && role === 'contractor' && el('p', { class: 'muted' }, t('jobs.declined', { names: job.declined.join(', ') })),
-    job.heldReason && note('bad', 'alert', t(`jobs.held.${job.heldReason}`)),
+    job.heldReason && el('div', { class: 'stamped' },
+      note('bad', 'alert', t(`jobs.held.${job.heldReason}`)), stamp(t('stamp.held'))),
     job.candidates && choose(job, context),
     photos(job),
     job.photoCheck && check(job.photoCheck),
+    job.status === 'completed' && el('div', { class: 'stamp-row' },
+      stamp(t(role === 'customer' ? 'stamp.done' : 'stamp.paid'), 'green')),
     money(job, role),
     controls(job, context));
 }

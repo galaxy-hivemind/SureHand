@@ -1,7 +1,8 @@
 // "Add work": show some evidence, then tick or cross each skill that was found.
 import { busy } from './actions.js';
+import { applianceArt, tradeClass } from './art.js';
 import { el, post, showError, t } from './common.js';
-import { appliance, icon } from './icons.js';
+import { icon } from './icons.js';
 import { shrink } from './photo.js';
 import { recorderWidget } from './record.js';
 import { card } from './shell.js';
@@ -160,7 +161,7 @@ const savedCard = (changes) =>
   el('section', { class: 'card success' },
     el('h2', {}, icon('confirm'), t('work.saved')),
     el('ul', { class: 'meters' }, changes.map((c) =>
-      el('li', {}, appliance(c.name), el('span', {}, c.name),
+      el('li', { class: tradeClass(c.name) }, el('span', { class: 'tile-icon' }, applianceArt(c.name)), el('span', {}, c.name),
         el('b', {}, t('work.change', { before: Math.round(c.before * 100), after: Math.round(c.after * 100) })),
         meter(Math.round(c.after * 100), c.name)))));
 

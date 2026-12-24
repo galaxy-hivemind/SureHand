@@ -349,6 +349,12 @@
   "logout.stay": "Stay signed in",
   "logout.done": "You are logged out.",
 
+  "stamp.approved": "Approved",
+  "stamp.passed": "Passed",
+  "stamp.paid": "Paid",
+  "stamp.done": "Done",
+  "stamp.held": "On hold",
+
   "trade.ac": "AC",
   "trade.geyser": "Geyser",
   "trade.washing_machine": "Washing machine",

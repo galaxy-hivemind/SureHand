@@ -1,6 +1,7 @@
 import { addWork } from './add-work.js';
+import { applianceArt, tradeClass } from './art.js';
 import { el, rupees, showError, t } from './common.js';
-import { appliance, icon } from './icons.js';
+import { icon } from './icons.js';
 import { jobCard } from './job-card.js';
 import { jobList } from './jobs.js';
 import { nextSkill } from './next-skill.js';
@@ -14,8 +15,8 @@ function identity(me, person) {
     el('div', { class: 'identity' }, avatar(person.name),
       el('div', {}, el('h2', {}, person.name), el('p', { class: 'muted' }, `${me.about} · ${me.area}`))),
     el('ul', { class: 'trades' }, me.trades.map((trade) =>
-      el('li', {},
-        el('span', { class: 'tile-icon' }, appliance(trade.name)),
+      el('li', { class: tradeClass(trade.name) },
+        el('span', { class: 'tile-icon' }, applianceArt(trade.name)),
         el('div', { class: 'grow' }, el('strong', {}, trade.name),
           el('span', { class: 'muted' },
             trade.waiting ? t('worker.waiting') : t('worker.verified_jobs', { count: trade.verifiedJobs }))),
@@ -40,7 +41,7 @@ function profile(me, context) {
       card(t('worker.match'),
         el('p', { class: 'muted' }, t('worker.match_help')),
         el('ul', { class: 'meters' }, me.match.map((m) =>
-          el('li', {}, appliance(m.name), el('span', {}, m.name), el('b', {}, `${m.percent}%`), meter(m.percent, m.name))))),
+          el('li', { class: tradeClass(m.name) }, el('span', { class: 'tile-icon' }, applianceArt(m.name)), el('span', {}, m.name), el('b', {}, `${m.percent}%`), meter(m.percent, m.name))))),
       card(t('worker.skills'),
         el('ul', { class: 'chips' }, me.skills.map((skill) => el('li', {}, icon('check'), skill))),
         me.proofs.length > 0 && el('details', {},
