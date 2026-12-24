@@ -22,7 +22,8 @@ globalThis.fetch = (url, options) => {
 
 const { default: app } = await import('../src/app.js');
 const { closeDb, databaseKind, getDb } = await import('../src/db.js');
-const { MAX_MEDIA_PER_ROOM, MAX_ROOMS } = await import('../src/store.js');
+const store = await import('../src/store.js');
+const { MAX_MEDIA_PER_ROOM, MAX_ROOMS } = store;
 
 let server;
 let base;
@@ -57,8 +58,12 @@ test('a new room has a 6-letter code and fresh state', async () => {
   assert.equal(response.status, 201);
   const room = await response.json();
   assert.match(room.code, /^[A-HJ-NP-Z2-9]{6}$/);
-  assert.deepEqual(room.state, { syncTest: { count: 0, last: null } });
+  assert.equal(room.scene, 1);
   assert.deepEqual(room.media, []);
+  assert.equal(room.state, undefined, 'the rest of the room needs a login');
+  const { state } = await store.readRoom(room.code);
+  assert.equal(state.clock.scene, 1);
+  assert.equal(Object.keys(state.workers).length, 10);
   assert.equal((await readRoom(room.code.toLowerCase())).code, room.code);
 });
 
@@ -66,17 +71,17 @@ test('unknown and malformed room codes are refused', async () => {
   for (const code of ['ZZZZZZ', 'abc', "A'--"]) {
     assert.equal((await call(`/api/rooms/${encodeURIComponent(code)}`)).status, 404, code);
   }
-  assert.equal((await post('/api/rooms/ZZZZZZ/sync-test')).status, 404);
+  assert.equal((await call('/api/rooms/ZZZZZZ/version')).status, 404);
   assert.equal((await call('/api/nothing')).status, 404);
 });
 
+const addOne = (state) => ({ ...state, counter: (state.counter ?? 0) + 1 });
+
 test('changes made at the same moment are all kept', async () => {
   const { code } = await newRoom();
-  const taps = Array.from({ length: 8 }, (_, i) =>
-    post(`/api/rooms/${code}/sync-test`, { device: i % 2 ? 'Phone' : 'Laptop' }));
-  for (const response of await Promise.all(taps)) assert.equal(response.status, 200);
-  const room = await readRoom(code);
-  assert.equal(room.state.syncTest.count, 8);
+  await Promise.all(Array.from({ length: 8 }, () => store.changeRoom(code, addOne)));
+  const room = await store.readRoom(code);
+  assert.equal(room.state.counter, 8);
   assert.equal(room.version, 9);
 });
 
@@ -133,14 +138,14 @@ test('a room holds a limited number of recordings', async () => {
 test('reset clears one room and leaves others alone', async () => {
   const [mine, other] = [await newRoom(), await newRoom()];
   for (const { code } of [mine, other]) {
-    await post(`/api/rooms/${code}/sync-test`, { device: 'Phone' });
+    await store.changeRoom(code, addOne);
     await upload(code, sound);
   }
-  const reset = await (await post(`/api/rooms/${mine.code}/reset`)).json();
-  assert.equal(reset.state.syncTest.count, 0);
+  const reset = await store.resetRoom(mine.code);
+  assert.equal(reset.state.counter, undefined);
   assert.deepEqual(reset.media, []);
-  const untouched = await readRoom(other.code);
-  assert.equal(untouched.state.syncTest.count, 1);
+  const untouched = await store.readRoom(other.code);
+  assert.equal(untouched.state.counter, 1);
   assert.equal(untouched.media.length, 1);
 });
 
@@ -203,9 +208,9 @@ test('the QR code and the pages are served', async () => {
   const qr = await call(`/api/rooms/${code}/qr.svg`);
   assert.match(qr.headers.get('content-type'), /image\/svg\+xml/);
   assert.match(await qr.text(), /<svg/);
-  for (const path of ['/', '/recorder.html', '/health.html', '/js/home.js', '/css/app.css']) {
-    assert.equal((await call(path)).status, 200, path);
-  }
+  const pages = ['/', '/recorder.html', '/health.html', '/js/home.js', '/js/shell.js', '/css/app.css', '/text/en.json',
+    ...['worker', 'contractor', 'supervisor', 'customer'].map((role) => `/${role}/index.html`)];
+  for (const path of pages) assert.equal((await call(path)).status, 200, path);
 });
 
 test('on Vercel a missing database is an error, not a silent local file', () => {

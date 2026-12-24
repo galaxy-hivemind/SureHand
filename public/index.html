@@ -9,50 +9,49 @@
 </head>
 <body>
   <header>
-    <h1>SureHand</h1>
-    <p class="muted">Skilled hands you can trust.</p>
-    <span class="tag">Demo · sample data</span>
+    <h1 data-text="app.name">SureHand</h1>
+    <p class="muted" data-text="app.tagline">Skilled hands you can trust.</p>
+    <span class="tag" data-text="app.sample">Demo · sample data</span>
   </header>
   <main>
     <p id="error" class="error" role="alert" hidden></p>
 
     <section id="start" class="grid two" hidden>
       <div class="card">
-        <h2>New demo</h2>
-        <p>Creates a fresh room that only you and your devices use.</p>
-        <button id="create">Start a demo</button>
+        <h2 data-text="start.new">New demo</h2>
+        <p data-text="start.new_help">Creates a fresh room that only you and your devices use.</p>
+        <button id="create" data-text="start.create">Start a demo</button>
       </div>
       <form id="join" class="card">
-        <h2>Join a demo</h2>
-        <label for="code">Room code from your other device</label>
-        <input id="code" type="text" maxlength="6" minlength="6" required
+        <h2 data-text="start.join">Join a demo</h2>
+        <label for="code" data-text="start.join_label">Room code from your other device</label>
+        <input id="code" class="code-input" type="text" maxlength="6" minlength="6" required
                autocomplete="off" autocapitalize="characters" spellcheck="false">
-        <button class="secondary">Join</button>
+        <button class="secondary" data-text="start.join_button">Join</button>
       </form>
     </section>
 
-    <section id="room" hidden>
-      <div class="grid two">
-        <div class="card">
-          <h2>Room code</h2>
-          <p class="code" id="room-code"></p>
-          <img id="qr" class="qr" alt="QR code that opens this room">
-          <p class="muted">Scan it, or type the code, on your other device.</p>
-        </div>
-        <div class="grid">
-          <div class="card">
-            <h2>Sync test</h2>
-            <p id="sync-status"></p>
-            <button id="sync">Tap, then watch the other device</button>
-          </div>
-          <div class="card">
-            <h2>Microphone test</h2>
-            <p>Record a note here and play it on the other device.</p>
-            <a class="button secondary" id="recorder-link">Open the recorder</a>
-          </div>
-          <button id="reset" class="secondary">Reset this room</button>
-          <a class="button secondary" href="/index.html">Leave this room</a>
-        </div>
+    <section id="room" class="room-layout" hidden>
+      <form id="login" class="card">
+        <h2 data-text="login.title">Log in</h2>
+        <p class="muted" data-text="login.help">Tap a card to fill in the ID and PIN.</p>
+        <a class="button secondary" id="continue" hidden></a>
+        <label for="id" data-text="login.id">Demo ID</label>
+        <input id="id" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false">
+        <label for="pin" data-text="login.pin">PIN</label>
+        <input id="pin" type="text" inputmode="numeric" required autocomplete="off">
+        <button id="login-button" data-text="login.button">Log in</button>
+      </form>
+      <div id="accounts" class="grid"></div>
+      <div id="share" class="card">
+        <h2 data-text="start.room_code">Room code</h2>
+        <p class="code" id="room-code"></p>
+        <img id="qr" class="qr" alt="QR code that opens this room">
+        <p class="muted" data-text="start.scan">Scan it, or type the code, on your other device.</p>
+      </div>
+      <div class="grid wide">
+        <a class="button secondary" id="recorder-link" data-text="start.mic">Microphone test</a>
+        <a class="button secondary" href="/index.html" data-text="start.leave">Leave this room</a>
       </div>
     </section>
   </main>

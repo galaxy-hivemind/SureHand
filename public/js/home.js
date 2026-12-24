@@ -1,69 +1,86 @@
-import { $, api, deviceName, roomFromUrl, showError, watchRoom } from './common.js';
+// The start page: start or join a demo, then pick who to be.
+import {
+  $, api, applyText, el, homeUrl, loadText, post, roomFromUrl, session, showError, t,
+} from './common.js';
+
+const GROUPS = [
+  ['login.workers', ['worker']],
+  ['login.supervisors', ['skill_reviewer', 'lesson_reviewer', 'assessor']],
+  ['login.others', ['contractor', 'customer']],
+];
 
 const code = roomFromUrl();
 const openRoom = (room) => location.assign(`/index.html?room=${encodeURIComponent(room)}`);
 
-function render(room) {
-  const { count, last } = room.state.syncTest;
-  $('#sync-status').textContent = count
-    ? `Tapped ${count} ${count === 1 ? 'time' : 'times'}. Last tap from the ${last.toLowerCase()}.`
-    : 'Not tapped yet.';
-}
-
-// Runs a button's action once at a time and shows what went wrong.
-function onClick(button, action) {
-  button.addEventListener('click', async () => {
-    button.disabled = true;
-    try {
-      await action();
-      showError(null);
-    } catch (error) {
-      showError(error);
-    } finally {
-      button.disabled = false;
-    }
-  });
-}
-
-onClick($('#create'), async () => openRoom((await api('/rooms', { method: 'POST' })).code));
+$('#create').addEventListener('click', async (event) => {
+  event.target.disabled = true;
+  try {
+    openRoom((await api('/rooms', { method: 'POST' })).code);
+  } catch (error) {
+    showError(error);
+    event.target.disabled = false;
+  }
+});
 
 $('#join').addEventListener('submit', (event) => {
   event.preventDefault();
   openRoom($('#code').value.trim().toUpperCase());
 });
 
+function accountCard(account) {
+  return el('button', {
+    type: 'button',
+    class: 'account',
+    onclick: () => {
+      $('#id').value = account.id;
+      $('#pin').value = account.pin;
+      $('#login').scrollIntoView({ behavior: 'smooth' });
+      $('#login-button').focus({ preventScroll: true });
+    },
+  },
+  el('strong', {}, account.name),
+  el('span', {}, account.role === 'worker' ? account.purpose : t(`role.${account.role}`)),
+  el('span', { class: 'muted' }, t('login.card_id', account)));
+}
+
 async function showRoom() {
   const room = await api(`/rooms/${encodeURIComponent(code)}`);
+  const accounts = await api('/accounts');
   $('#room').hidden = false;
   $('#room-code').textContent = room.code;
   $('#qr').src = `/api/rooms/${room.code}/qr.svg`;
   $('#recorder-link').href = `/recorder.html?room=${room.code}`;
-  render(room);
 
-  onClick($('#sync'), async () => render(await api(`/rooms/${room.code}/sync-test`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ device: deviceName() }),
-  })));
+  const signedIn = session.get(room.code);
+  if (signedIn) {
+    $('#continue').hidden = false;
+    $('#continue').href = homeUrl(signedIn.role, room.code);
+    $('#continue').textContent = t('login.continue', signedIn);
+  }
 
-  // Two taps, so a stray touch cannot wipe the room mid-demo.
-  const reset = $('#reset');
-  let armed;
-  onClick(reset, async () => {
-    if (!armed) {
-      reset.textContent = 'Tap again to reset';
-      armed = setTimeout(() => { armed = undefined; reset.textContent = 'Reset this room'; }, 4000);
-      return;
+  $('#accounts').replaceChildren(...GROUPS.map(([title, roles]) =>
+    el('div', {},
+      el('h2', {}, t(title)),
+      el('div', { class: 'accounts' }, accounts.filter((a) => roles.includes(a.role)).map(accountCard)))));
+
+  $('#login').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = $('#login-button');
+    button.disabled = true;
+    try {
+      const { token, person } = await api('/login', post({ room: room.code, id: $('#id').value, pin: $('#pin').value }));
+      session.set(room.code, { token, name: person.name, role: person.role });
+      location.assign(homeUrl(person.role, room.code));
+    } catch (error) {
+      showError(error);
+      $('#error').scrollIntoView({ behavior: 'smooth' });
+      button.disabled = false;
     }
-    clearTimeout(armed);
-    armed = undefined;
-    reset.textContent = 'Reset this room';
-    render(await api(`/rooms/${room.code}/reset`, { method: 'POST' }));
   });
-
-  watchRoom(room.code, room.version, async () => render(await api(`/rooms/${room.code}`)));
 }
 
+await loadText();
+applyText();
 if (code) {
   showRoom().catch((error) => {
     $('#start').hidden = false;

@@ -1,6 +1,7 @@
 // Demo rooms: one JSON document per room, saved with a version number.
 import crypto from 'node:crypto';
 import { getDb } from './db.js';
+import { STATE_SHAPE, initialState } from './room-state.js';
 
 export const ROOM_HOURS = 48;
 export const MAX_ROOMS = 200;
@@ -20,8 +21,6 @@ export class HttpError extends Error {
   }
 }
 
-export const initialState = () => ({ syncTest: { count: 0, last: null } });
-
 function normalizeCode(raw) {
   const code = String(raw ?? '').trim().toUpperCase();
   if (!CODE.test(code)) throw new HttpError(404, NO_ROOM);
@@ -34,6 +33,9 @@ const newCode = () =>
 async function findRoom(db, code) {
   const { rows } = await db.query(`select state, version from rooms where id = $1 and ${LIVE}`, [code]);
   if (!rows[0]) throw new HttpError(404, NO_ROOM);
+  if (rows[0].state.shape !== STATE_SHAPE) {
+    throw new HttpError(410, 'This demo room is from an older version. Start a new demo.');
+  }
   return rows[0];
 }
 

@@ -66,13 +66,19 @@ openssl rand -hex 32
 
 Then redeploy (**Deployments → ⋯ → Redeploy**). For local use, you can also copy `.env.example` to `.env` and add the Gemini key there.
 
-## Check that step 1 is done
+## Using the demo
 
-On your deployed address:
-
-- [ ] `/health.html` shows: database **postgres, reachable**; Gemini key **set**, with both models **available**; clean-up secret **set**; region **sin1**.
-- [ ] Start a demo on the laptop, scan the QR code with the phone, and tap the sync test. The other screen updates within a few seconds.
-- [ ] Record on the phone, save, and play it on the laptop. Then try the other way round.
-- [ ] Redeploy, open the same room code again, and check the recording is still there.
+1. Choose **Start a demo**. This makes a room with a 6-letter code.
+2. Open the same room on another device with the QR code or the room code.
+3. Tap a login card, then **Log in**. Every PIN is `1234`. Each browser tab can hold a different person.
+4. The **Demo** menu moves the room to another demo date, resets it, or logs out.
 
 Rooms and their recordings are deleted after 48 hours.
+
+The server signs logins with a random key that it creates and keeps in the database. To choose your own, set `SESSION_SECRET`.
+
+## Check a new deployment
+
+- [ ] `/health.html` shows: database **postgres, reachable**; Gemini key **set**, with both models **available**; clean-up secret **set**; region **sin1**.
+- [ ] Start a demo, log in on a laptop and a phone, and change the demo date on one. The other follows within a few seconds.
+- [ ] Use **Microphone test** on the start page: record on the phone, save, and play it on the laptop.

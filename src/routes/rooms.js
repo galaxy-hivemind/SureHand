@@ -2,7 +2,7 @@ import express from 'express';
 import multer from 'multer';
 import QRCode from 'qrcode';
 import {
-  HttpError, changeRoom, createRoom, readMedia, readRoom, resetRoom, roomVersion, saveMedia,
+  HttpError, createRoom, readMedia, readRoom, roomVersion, saveMedia,
 } from '../store.js';
 
 // Vercel refuses requests over 4.5 MB; a 30-second voice note is far smaller.
@@ -22,29 +22,19 @@ const upload = multer({
 
 const router = express.Router();
 
+// Anyone with the code may see these. The rest of the room needs a login.
+const summary = ({ code, version, state, media }) => ({ code, version, scene: state.clock.scene, media });
+
 router.post('/rooms', async (req, res) => {
-  res.status(201).json(await createRoom());
+  res.status(201).json(summary(await createRoom()));
 });
 
 router.get('/rooms/:code', async (req, res) => {
-  res.json(await readRoom(req.params.code));
+  res.json(summary(await readRoom(req.params.code)));
 });
 
 router.get('/rooms/:code/version', async (req, res) => {
   res.json({ version: await roomVersion(req.params.code) });
-});
-
-// Step 1 only: a tap on one device that must show up on the other.
-router.post('/rooms/:code/sync-test', async (req, res) => {
-  const last = req.body?.device === 'Phone' ? 'Phone' : 'Laptop';
-  res.json(await changeRoom(req.params.code, (state) => {
-    state.syncTest = { count: state.syncTest.count + 1, last };
-    return state;
-  }));
-});
-
-router.post('/rooms/:code/reset', async (req, res) => {
-  res.json(await resetRoom(req.params.code));
 });
 
 router.get('/rooms/:code/qr.svg', async (req, res) => {
