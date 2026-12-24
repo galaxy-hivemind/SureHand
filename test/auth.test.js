@@ -179,11 +179,13 @@ test('every piece of screen text the pages ask for exists', () => {
   const used = [
     ...source.matchAll(/\bt\('([a-z_]+\.[a-z_0-9]+)'/g),
     ...source.matchAll(/data-text="([^"]+)"/g),
-    ...source.matchAll(/'((?:menu|login|review)\.[a-z_]+)'/g),
+    ...source.matchAll(/'((?:menu|login|review|record|work)\.[a-z_]+)'/g),
   ].map((match) => match[1]);
   const dynamic = [
     ...[...new Set(accounts.map((a) => a.role))].map((role) => `role.${role}`),
     ...['approved', 'waiting', 'sent_back', 'proven', 'field_trained', 'learning'].map((s) => `status.${s}`),
+    ...['limit', 'room_limit', 'unavailable', 'unreadable', 'no_key'].map((r) => `work.reason.${r}`),
+    ...['voice', 'text', 'photo', 'manual'].map((source) => `work.source.${source}`),
   ];
   assert.ok(used.length > 50);
   assert.deepEqual([...used, ...dynamic].filter((key) => !(key in en)), []);

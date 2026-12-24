@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import rooms, { MAX_UPLOAD_BYTES } from './routes/rooms.js';
 import system from './routes/system.js';
 import auth from './routes/auth.js';
+import evidence from './routes/evidence.js';
 import jobs from './routes/jobs.js';
 import reviews from './routes/reviews.js';
 import room from './routes/room.js';
@@ -21,7 +22,7 @@ app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store'); // answers differ by room and person
   next();
 });
-app.use('/api', express.json({ limit: '32kb' }), rooms, auth, room, workers, jobs, reviews, system);
+app.use('/api', express.json({ limit: '32kb' }), rooms, auth, room, workers, evidence, jobs, reviews, system);
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));
 
 // Locally Express serves public/. On Vercel the CDN does, and ignores this line.
@@ -35,7 +36,7 @@ app.use((err, req, res, next) => {
     return res.status(413).json({ error: `That file is too big. Keep it under ${MAX_UPLOAD_BYTES / 1e6} MB.` });
   }
   if (err.name === 'MulterError') {
-    return res.status(400).json({ error: 'Send one audio file in the "file" field.' });
+    return res.status(400).json({ error: 'That upload was not understood. Check the number of files.' });
   }
   const status = err.status ?? 500;
   if (status >= 500) console.error(err);

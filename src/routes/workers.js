@@ -1,7 +1,8 @@
 import express from 'express';
 import { requireRole } from '../auth.js';
 import { roomNow } from '../clock.js';
-import { jobs, workers } from '../data.js';
+import { jobs, trades, workers } from '../data.js';
+import { matchScore } from '../domain/match.js';
 import { readRoom } from '../store.js';
 import { areaName, byDate, jobView, skillName, tradeName } from '../views.js';
 
@@ -18,6 +19,11 @@ router.get('/workers/me/profile', requireRole('worker'), async (req, res) => {
     area: areaName(fixed.area),
     usualRate: fixed.usualRate,
     skills: current.skills.map(skillName),
+    proofs: (current.proofs ?? []).map((p) => ({ ...p, skill: skillName(p.skill) })),
+    match: trades.map((trade) => ({
+      name: trade.name,
+      percent: Math.round(matchScore(current.skills, state.skillLists[trade.id].skills) * 100),
+    })),
     trades: Object.entries(current.trades).map(([trade, entry]) => ({
       name: tradeName(trade),
       status: entry.status,

@@ -1,3 +1,4 @@
+import { addWork } from './add-work.js';
 import { el, rupees, showError, t } from './common.js';
 import { jobList } from './jobs.js';
 import { card, soon, startShell } from './shell.js';
@@ -15,7 +16,17 @@ function profile(me) {
             el('span', { class: `status ${trade.status}` }, t(`status.${trade.status}`)),
             el('div', { class: 'muted' },
               trade.waiting ? t('worker.waiting') : t('worker.verified_jobs', { count: trade.verifiedJobs })))))),
-      card(t('worker.skills'), el('ul', { class: 'chips' }, me.skills.map((skill) => el('li', {}, skill)))),
+      card(t('worker.match'),
+        el('dl', { class: 'facts' }, me.match.flatMap((m) => [el('dt', {}, m.name), el('dd', {}, `${m.percent}%`)]))),
+      card(t('worker.skills'),
+        el('ul', { class: 'chips' }, me.skills.map((skill) => el('li', {}, skill))),
+        me.proofs.length > 0 && el('details', {},
+          el('summary', {}, t('worker.proofs')),
+          el('ul', { class: 'rows' }, me.proofs.map((p) =>
+            el('li', {},
+              el('strong', {}, p.skill),
+              el('div', { class: 'muted' }, p.proof ? `“${p.proof}” · ` : '', t(`work.source.${p.source}`),
+                p.recorded ? ` · ${t('work.recorded')}` : '')))))),
       card(t('worker.record'),
         el('p', {}, t('worker.on_time', { onTime: me.onTime, accepted: me.acceptedJobs })),
         el('p', {}, t('worker.credits', { count: me.credits }))),
@@ -25,7 +36,7 @@ function profile(me) {
 
 startShell('worker', () => [
   { id: 'profile', label: 'menu.profile', load: (call) => call('/workers/me/profile'), render: profile },
-  { id: 'add-work', label: 'menu.add_work', render: soon },
+  addWork,
   { id: 'next-skill', label: 'menu.next_skill', render: soon },
   { id: 'teach', label: 'menu.teach', render: soon },
 ]).catch(showError);

@@ -103,7 +103,8 @@ export async function resetRoom(rawCode) {
   const code = normalizeCode(rawCode);
   const db = await getDb();
   await db.query('delete from media where room_id = $1', [code]);
-  return changeRoom(code, initialState);
+  // The room's count of live AI reads survives a reset.
+  return changeRoom(code, (old) => ({ ...initialState(), ai: old.ai }));
 }
 
 export async function saveMedia(rawCode, { kind, mime, bytes }) {

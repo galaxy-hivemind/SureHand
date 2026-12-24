@@ -19,6 +19,12 @@ create table if not exists media (
   created_at timestamptz not null default now()
 );
 create index if not exists media_room_idx on media(room_id, created_at);
+create table if not exists ai_usage (
+  day    text not null,
+  model  text not null,
+  calls  integer not null,
+  primary key (day, model)
+);
 create table if not exists app_secrets (
   name  text primary key,
   value text not null

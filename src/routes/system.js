@@ -1,19 +1,19 @@
 import express from 'express';
 import crypto from 'node:crypto';
+import { MODELS } from '../ai/settings.js';
 import { dataSummary } from '../data.js';
 import { databaseKind, getDb } from '../db.js';
 import { HttpError, deleteExpiredRooms } from '../store.js';
 
 const router = express.Router();
 
-const MODELS = ['gemini-helium', 'gemini-3.5-flash-lite'];
 let checked; // the last answer, so visitors cannot make us ask Google on every load
 
 // Asks Google to describe each model. This tests the key without using any
 // of the daily free calls, which are only spent on generating content.
 async function geminiModels(key) {
   if (checked && checked.key === key && Date.now() < checked.until) return checked.models;
-  const models = Object.fromEntries(await Promise.all(MODELS.map(async (model) => {
+  const models = Object.fromEntries(await Promise.all(MODELS.map(async ({ id: model }) => {
     try {
       const { status } = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}`, {
         headers: { 'x-goog-api-key': key },

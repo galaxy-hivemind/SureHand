@@ -75,6 +75,18 @@ Then redeploy (**Deployments → ⋯ → Redeploy**). For local use, you can als
 
 Rooms and their recordings are deleted after 48 hours.
 
+### Add work
+
+A worker records up to 30 seconds (or types, or adds photos) and gets a list of skills to tick or cross. Only ticked skills are saved. Voice notes and photos are sent to Gemini and are not kept by this app.
+
+To stay inside the free tier:
+
+- `gemini-helium` is tried first, then `gemini-3.5-flash-lite`.
+- The app stops at 20 and 200 calls a day, and 8 live reads for each demo room. Change these in `src/ai/settings.js`.
+- When no live read is possible, a saved "Recorded result" is shown for the sample note. Anything else opens a list for adding skills by hand.
+
+Without a Gemini key, or with `AI_MODE=replay`, nothing is sent to Google. `AI_MODE=record`, on your own computer, saves each live reply to `data/ai-recordings/`.
+
 The server signs logins with a random key that it creates and keeps in the database. To choose your own, set `SESSION_SECRET`.
 
 ## Check a new deployment

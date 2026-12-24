@@ -73,7 +73,10 @@ export async function startShell(folder, sections) {
   menu.setAttribute('aria-label', t('menu.label'));
   menu.replaceChildren(...tabs.map((tab) => el('a', { href: `#${tab.id}`, 'data-id': tab.id }, t(tab.label))));
 
-  async function draw() {
+  // A background update redraws the screen only if what it shows has changed,
+  // so a recording or half-made choice is not wiped by someone else's action.
+  let drawn;
+  async function draw(force) {
     const tab = current();
     const data = tab.load ? await tab.load(call) : null;
     if (tab !== current()) return; // the person moved on while it loaded
@@ -88,12 +91,17 @@ export async function startShell(folder, sections) {
       if (link.dataset.id === tab.id) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
-    const apply = async (next) => { room = next; showError(null); await draw(); };
-    $('#view').replaceChildren(el('h1', {}, t(tab.label)), ...tab.render(data, { room, call, apply }));
+    const key = JSON.stringify([tab.id, room.scene, data]);
+    if (!force && key === drawn) return;
+    drawn = key;
+    const apply = async (next) => { room = next; showError(null); await draw(true); };
+    const refresh = async () => { room = await call('/room'); await draw(true); };
+    const parts = tab.render(data, { room, call, apply, refresh }).filter(Boolean);
+    $('#view').replaceChildren(el('h1', {}, t(tab.label)), ...parts);
     document.title = `${t(tab.label)} · ${t('app.name')}`;
   }
 
-  window.addEventListener('hashchange', () => draw().catch(showError));
-  await draw();
+  window.addEventListener('hashchange', () => draw(true).catch(showError));
+  await draw(true);
   watchRoom(code, room.version, async () => { room = await call('/room'); await draw(); });
 }

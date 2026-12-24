@@ -10,7 +10,7 @@ export const MAX_UPLOAD_BYTES = 2_000_000;
 
 // What browsers call recordings. Gemini's docs list audio/webm and audio/m4a but
 // not audio/mp4, so the AI step must send MP4 recordings as audio/m4a.
-const AUDIO_TYPES = new Set([
+export const AUDIO_TYPES = new Set([
   'audio/webm', 'audio/mp4', 'audio/m4a', 'audio/x-m4a', 'audio/aac',
   'audio/ogg', 'audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/x-wav',
 ]);
