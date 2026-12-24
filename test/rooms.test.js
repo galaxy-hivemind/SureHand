@@ -10,6 +10,16 @@ process.env.PGLITE_DIR = 'memory';
 process.env.CRON_SECRET = 'test-cron-secret';
 process.env.GEMINI_API_KEY = 'test-key-that-must-not-leak';
 
+// Tests never call Google: this stands in for it and records what was asked.
+const realFetch = globalThis.fetch;
+let googleStatus = 200;
+const googleCalls = [];
+globalThis.fetch = (url, options) => {
+  if (!String(url).startsWith('https://generativelanguage.googleapis.com/')) return realFetch(url, options);
+  googleCalls.push(String(url));
+  return Promise.resolve(new Response('{}', { status: googleStatus }));
+};
+
 const { default: app } = await import('../src/app.js');
 const { closeDb, databaseKind, getDb } = await import('../src/db.js');
 const { MAX_MEDIA_PER_ROOM, MAX_ROOMS } = await import('../src/store.js');
@@ -170,6 +180,21 @@ test('health says what is set up without showing any secret', async () => {
   const health = JSON.parse(text);
   assert.equal(health.ok, true);
   assert.equal(health.geminiKey, true);
+  assert.deepEqual(health.geminiModels, {
+    'gemini-helium': 'available',
+    'gemini-3.5-flash-lite': 'available',
+  });
+  assert.ok(googleCalls.every((url) => !url.includes('test-key')), 'the key is never put in a URL');
+});
+
+test('health reports a rejected key, and remembers a good answer', async () => {
+  const before = googleCalls.length;
+  await call('/api/health');
+  assert.equal(googleCalls.length, before, 'Google is not asked again for a while');
+  process.env.GEMINI_API_KEY = 'another-test-key';
+  googleStatus = 400;
+  const health = await (await call('/api/health')).json();
+  assert.equal(health.geminiModels['gemini-helium'], 'key rejected');
 });
 
 test('the QR code and the pages are served', async () => {

@@ -70,7 +70,7 @@ Then redeploy (**Deployments → ⋯ → Redeploy**). For local use, you can als
 
 On your deployed address:
 
-- [ ] `/health.html` shows: database **postgres, reachable**; Gemini key **set**; clean-up secret **set**; region **sin1**.
+- [ ] `/health.html` shows: database **postgres, reachable**; Gemini key **set**, with both models **available**; clean-up secret **set**; region **sin1**.
 - [ ] Start a demo on the laptop, scan the QR code with the phone, and tap the sync test. The other screen updates within a few seconds.
 - [ ] Record on the phone, save, and play it on the laptop. Then try the other way round.
 - [ ] Redeploy, open the same room code again, and check the recording is still there.

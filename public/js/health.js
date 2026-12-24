@@ -8,6 +8,7 @@ try {
   const facts = {
     'Database': `${health.database}, ${health.ok ? 'reachable' : 'NOT reachable'}`,
     'Gemini key': yesNo(health.geminiKey),
+    ...health.geminiModels,
     'Clean-up secret': yesNo(health.cronSecret),
     'Server region': health.region,
     'Version': health.commit ?? 'local',
