@@ -54,7 +54,7 @@ export function decideLearner({ by, action, note, now, trainerIds, ...facts }) {
   if (action === 'approve') {
     const missing = missingForApproval(facts);
     need(missing.length === 0, `Not ready yet: ${missing.join(', ').replaceAll('_', ' ')}`);
-    next = { ...entry, status: 'field_trained', approvedBy: by.id, approvedAt: now };
+    next = { ...entry, status: 'field_trained', approvalRequested: null, approvedBy: by.id, approvedAt: now };
   } else {
     need(note?.trim(), 'Say what the learner should work on');
     next = { ...entry, approvalRequested: null, assessorNote: note.trim() };

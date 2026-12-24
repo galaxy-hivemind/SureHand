@@ -147,7 +147,8 @@ test('Ramesh joins Patil\'s top 3 only after Prakash approves, then earns as a l
   const ranked = (await job()).candidates;
   assert.deepEqual(ranked.map((c) => [c.name, c.badge]), [['Suresh', null], ['Imran', null], ['Ramesh', 'new']]);
   const profile = (await me.get('/workers/me/profile')).body;
-  assert.equal(profile.trades.find((t) => t.name === 'Geyser').status, 'field_trained');
+  const geyser = profile.trades.find((t) => t.name === 'Geyser');
+  assert.deepEqual([geyser.status, geyser.waiting], ['field_trained', false]);
   assert.equal(profile.match.find((m) => m.name === 'Geyser').percent, 100);
   assert.deepEqual((await nextSkill(me)).approved, [{ trade: 'Geyser', by: 'Prakash' }]);
 

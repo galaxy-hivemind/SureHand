@@ -112,6 +112,8 @@ label textarea { display: block; }
 .card > button, .card > .answer, .card > div > button { margin-top: 0.5rem; }
 .status.completed, .status.customer_ok, .status.visit-agreed, .status.visit-done,
 .status.skill-had, .status.skill-practised { background: #dff1e6; color: #0d4a2d; }
+/* Two quick taps press twice; without this, iPhone zooms in instead. */
+button, a, summary, label, input, select, textarea { touch-action: manipulation; }
 .card + .cards { margin-top: 0.75rem; }
 .good { padding: 0.75rem 1rem; border-radius: 0.5rem; background: #dff1e6; color: #0d4a2d; }
 .status.sent_back { background: #fbe3df; color: #7a1f12; }

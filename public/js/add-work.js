@@ -13,9 +13,13 @@ const percent = (x) => `${Math.round(x * 100)}%`;
 
 async function save(context, body) {
   const { changes } = await context.call('/workers/me/skills', { ...post(body), method: 'PATCH' });
-  notice = { title: t('work.saved'), lines: changes.map((c) => t('work.change', { trade: c.name, before: percent(c.before), after: percent(c.after) })) };
+  // Discard sends nothing to add, so there is nothing to report.
+  notice = body.add.length
+    ? { title: t('work.saved'), lines: changes.map((c) => t('work.change', { trade: c.name, before: percent(c.before), after: percent(c.after) })) }
+    : null;
   byHand = false;
   await context.refresh();
+  window.scrollTo(0, 0); // the result is at the top
 }
 
 function inputCard(data, context) {
@@ -46,7 +50,11 @@ function inputCard(data, context) {
       for (const f of [...photos.files].slice(0, MAX_PHOTOS)) form.append('photos', await shrink(f), 'photo.jpg');
       const result = await context.call('/workers/me/evidence', { method: 'POST', body: form });
       showError(null);
-      if (!result.manual) return await context.refresh();
+      if (!result.manual) {
+        await context.refresh();
+        window.scrollTo(0, 0); // the skills found are at the top
+        return;
+      }
       // Nothing is redrawn, so the note and recording stay for another try.
       byHand = true;
       failed.replaceChildren(el('strong', {}, t('work.not_read')), ' ', t(`work.reason.${result.reason}`));

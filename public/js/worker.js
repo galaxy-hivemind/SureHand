@@ -3,10 +3,11 @@ import { el, rupees, showError, t } from './common.js';
 import { jobCard } from './job-card.js';
 import { jobList } from './jobs.js';
 import { nextSkill } from './next-skill.js';
-import { card, startShell } from './shell.js';
+import { card, showNews, startShell } from './shell.js';
 import { teach } from './teach.js';
 
 function profile(me, context) {
+  showNews('offers', me.offers.length);
   const mine = (title, list) => list.length > 0 && [
     el('h2', {}, t(title)),
     el('div', { class: 'cards' }, list.map((job) => jobCard(job, context))),

@@ -5,6 +5,13 @@ import {
 
 export const card = (title, ...children) => el('div', { class: 'card' }, title && el('h2', {}, title), ...children);
 
+// When something new arrives that sits at the top of a screen, bring it into view.
+const counts = {};
+export function showNews(key, count) {
+  if (count > counts[key]) requestAnimationFrame(() => window.scrollTo(0, 0));
+  counts[key] = count;
+}
+
 // Kept outside the screen, which is redrawn after the room changes.
 let prepared = false;
 
@@ -35,7 +42,12 @@ function demoControls({ room, call, apply }) {
         node.textContent = t(label);
         node.disabled = true;
         call(path, post())
-          .then((next) => { prepared = path === '/room/prepare'; return apply(next); })
+          .then(async (next) => {
+            prepared = path === '/room/prepare';
+            await apply(next);
+            // The message is at the end of the screen, below the button.
+            if (prepared) window.scrollTo(0, document.documentElement.scrollHeight);
+          })
           .catch(showError)
           .finally(() => { node.disabled = false; });
       },
@@ -99,7 +111,10 @@ export async function startShell(folder, sections) {
   async function draw(force) {
     const tab = current();
     // On a slow network, say so instead of leaving the last screen up.
-    if (tab.id !== shown) $('#view').replaceChildren(el('h1', {}, t(tab.label)), loading());
+    if (tab.id !== shown) {
+      $('#view').replaceChildren(el('h1', {}, t(tab.label)), loading());
+      window.scrollTo(0, 0);
+    }
     const data = tab.load ? await tab.load(call) : null;
     if (tab !== current()) return; // the person moved on while it loaded
     $('#bar').replaceChildren(

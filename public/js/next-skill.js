@@ -1,7 +1,7 @@
 // "My next skill": the warning, the choice of trade, then learning it.
 import { button, doing } from './actions.js';
 import { el, post, showError, t } from './common.js';
-import { card } from './shell.js';
+import { card, showNews } from './shell.js';
 import { visitLine, visitTitle } from './visits.js';
 
 const monthName = (month) => new Date(2026, month, 1).toLocaleString('en-IN', { month: 'long' });
@@ -112,6 +112,7 @@ function approval(learning, context) {
 
 function render(data, context) {
   const { learning } = data;
+  showNews('approved', data.approved.length);
   const warnings = [
     data.approved.map((a) => el('p', { class: 'good' }, t('learn.approved', { trade: a.trade, name: a.by }))),
     data.warnings.map(warning),
