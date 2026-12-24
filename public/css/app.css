@@ -106,6 +106,11 @@ label textarea { display: block; }
 .needed { border: 2px solid var(--error) !important; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .sample { margin-bottom: 0.5rem; text-align: left; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.photos figure { margin: 0; }
+.photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.5rem; }
+.card > button, .card > .answer, .card > div > button { margin-top: 0.5rem; }
+.status.completed, .status.customer_ok { background: #dff1e6; color: #0d4a2d; }
 ol.rows { padding-left: 1.25rem; list-style: decimal; }
 textarea {
   width: 100%;

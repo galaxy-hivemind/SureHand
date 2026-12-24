@@ -110,7 +110,7 @@ export async function resetRoom(rawCode) {
 export async function saveMedia(rawCode, { kind, mime, bytes }) {
   const room = await readRoom(rawCode);
   if (room.media.length >= MAX_MEDIA_PER_ROOM) {
-    throw new HttpError(409, `This room already has ${MAX_MEDIA_PER_ROOM} recordings. Reset the room to clear them.`);
+    throw new HttpError(409, `This room already has ${MAX_MEDIA_PER_ROOM} photos and recordings. Reset the room to clear them.`);
   }
   const db = await getDb();
   const id = crypto.randomUUID();

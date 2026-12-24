@@ -4,6 +4,35 @@ import { RADIUS_KM, canWorkSolo, distanceKm, isFree, topWorkers } from './domain
 import { roomWorkers } from './room-data.js';
 import { areaName, jobView, skillName, tradeName } from './views.js';
 
+const OPEN = ['posted', 'offered', 'accepted', 'started', 'proof_sent', 'customer_ok'];
+
+// What this person may do with the job now. The rules check again when they do.
+export function actionsFor(job, { id, role }) {
+  const is = (...statuses) => statuses.includes(job.status);
+  const photos = job.photos ?? {};
+  let actions = {};
+  if (role === 'contractor' && job.contractorId === id) {
+    actions = {
+      approve: is('customer_ok') && job.photoCheck !== 'mismatch',
+      hold: is(...OPEN),
+      cancel: is('posted', 'offered', 'accepted'),
+    };
+  } else if (role === 'worker' && job.workerId === id) {
+    actions = {
+      accept: is('offered'),
+      decline: is('offered'),
+      before_photo: is('accepted'),
+      start: is('accepted') && Boolean(photos.before),
+      after_photo: is('started', 'proof_sent'),
+      send_proof: is('started') && Boolean(photos.after),
+      unsafe: is('accepted', 'started'),
+    };
+  } else if (role === 'customer' && job.customerId === id) {
+    actions = { confirm: is('proof_sent'), complain: is('proof_sent') };
+  }
+  return Object.keys(actions).filter((name) => actions[name]);
+}
+
 const whyNot = (worker, job, jobs) => {
   if (job.declined?.includes(worker.id)) return { why: 'declined' };
   if (!canWorkSolo(worker, job.trade)) return { why: 'learning' };
@@ -41,13 +70,28 @@ export function choices(job, state, now) {
   return { candidates, leftOut };
 }
 
-export function jobFor(job, person, state, now) {
-  const worker = state.jobs && job.workerId ? roomWorkers(state, now).find((w) => w.id === job.workerId) : null;
-  return {
+export function jobFor(job, person, state, now, code) {
+  const names = roomWorkers(state, now);
+  const nameOf = (id) => names.find((w) => w.id === id)?.name;
+  const url = (photo) => photo && `/api/rooms/${code}/media/${photo.id}`;
+  const view = {
     ...jobView(job),
     notes: job.notes ?? '',
     live: Boolean(job.live),
-    worker: worker && { id: worker.id, name: worker.name },
+    worker: job.workerId ? { id: job.workerId, name: nameOf(job.workerId) } : null,
+  };
+  if (!job.live) return view;
+  return {
+    ...view,
+    actions: actionsFor(job, person),
+    declined: (job.declined ?? []).map(nameOf),
+    photos: { before: url(job.photos.before) ?? null, after: url(job.photos.after) ?? null },
+    photoCheck: job.photoCheck ? { result: job.photoCheck, reasons: job.photoReasons, from: job.photoFrom } : null,
+    heldReason: job.heldReason ?? null,
+    // Money is for the contractor and the worker, not the customer.
+    held: person.role !== 'customer' && ['accepted', 'started', 'proof_sent', 'customer_ok'].includes(job.status)
+      ? Math.round(job.labourPaise * 1.1) : null,
+    split: person.role === 'customer' ? null : job.split ?? null,
     ...(job.status === 'posted' && person.role === 'contractor' && choices(job, state, now)),
   };
 }

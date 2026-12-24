@@ -1,25 +1,13 @@
 // "Add work": show some evidence, then tick or cross each skill that was found.
 import { el, post, showError, t } from './common.js';
+import { shrink } from './photo.js';
 import { recorderWidget } from './record.js';
 import { card } from './shell.js';
 
 const MAX_PHOTOS = 3;
-const MAX_SIDE = 1280;
 
 let notice = null; // shown once after saving, or when reading failed
 let byHand = false; // open the manual list
-
-// Redraws a photo smaller before upload. This also drops hidden location data.
-async function shrink(file) {
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
-  const canvas = el('canvas', {
-    width: Math.round(bitmap.width * scale),
-    height: Math.round(bitmap.height * scale),
-  });
-  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  return new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.75));
-}
 
 const percent = (x) => `${Math.round(x * 100)}%`;
 

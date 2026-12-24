@@ -1,6 +1,8 @@
 // The sample data is consistent and matches the plan.
+import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { photoKey } from '../src/ai/compare-photos.js';
 import { JobReply, cardFrom, jobKey } from '../src/ai/read-job.js';
 import { SkillsReply, recordingKey } from '../src/ai/read-skills.js';
 import recordings from '../data/ai-recordings/index.json' with { type: 'json' };
@@ -120,4 +122,11 @@ test('each sample job note has a recorded card that says what the note says', ()
   for (const card of cards) assert.deepEqual([card.trade, card.area, card.daysFromToday, card.time], ['geyser', 'wakad', 0, '11:00']);
   assert.deepEqual([short.fault, short.labourRupees], [null, null], 'no fault or price is said');
   assert.deepEqual([full.fault, full.labourRupees], ['geyser_not_heating', 1000]);
+});
+
+test('the two sample photos have a recorded check', () => {
+  const read = (name) => ({ bytes: fs.readFileSync(new URL(`../public/samples/${name}.jpg`, import.meta.url)) });
+  const key = photoKey(read('geyser-before'), read('geyser-after'));
+  const saved = recordings.find((r) => r.kind === 'photos' && r.key === key);
+  assert.equal(saved?.reply.result, 'match', 'record the check again if a sample photo changes');
 });

@@ -65,5 +65,18 @@
       "transcript": "I need a geyser repair person in Wakad today at 11. The water is not heating. Labour is 1000 rupees.",
       "language": "English"
     }
+  },
+  {
+    "kind": "photos",
+    "key": "9f76c99008e3a86d0255422b876745fb5654a7c483de7db3b69435df2cdd7e3b",
+    "model": "gemini-3.5-flash-lite",
+    "reply": {
+      "result": "match",
+      "reasons": [
+        "The geyser is the same unit in both photos",
+        "The leaking valve and puddle shown in the before photo are gone in the after photo",
+        "The repair successfully resolved the leaking valve issue"
+      ]
+    }
   }
 ]

@@ -1,10 +1,17 @@
 import { addWork } from './add-work.js';
 import { el, rupees, showError, t } from './common.js';
+import { jobCard } from './job-card.js';
 import { jobList } from './jobs.js';
 import { card, soon, startShell } from './shell.js';
 
-function profile(me) {
+function profile(me, context) {
+  const mine = (title, list) => list.length > 0 && [
+    el('h2', {}, t(title)),
+    el('div', { class: 'cards' }, list.map((job) => jobCard(job, context))),
+  ];
   return [
+    mine('jobs.offers', me.offers),
+    mine('jobs.active', me.jobs),
     el('div', { class: 'cards' },
       card(t('worker.about'),
         el('p', {}, `${me.about} · ${me.area}`),
