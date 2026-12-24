@@ -1,5 +1,6 @@
 import express from 'express';
 import crypto from 'node:crypto';
+import { dataSummary } from '../data.js';
 import { databaseKind, getDb } from '../db.js';
 import { HttpError, deleteExpiredRooms } from '../store.js';
 
@@ -49,6 +50,7 @@ router.get('/health', async (req, res) => {
     geminiKey: Boolean(key),
     geminiModels: key ? await geminiModels(key) : null,
     cronSecret: Boolean(process.env.CRON_SECRET),
+    sampleData: dataSummary(),
     region: process.env.VERCEL_REGION ?? 'local',
     commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
   });

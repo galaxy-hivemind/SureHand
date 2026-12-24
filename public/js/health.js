@@ -10,6 +10,9 @@ try {
     'Gemini key': yesNo(health.geminiKey),
     ...health.geminiModels,
     'Clean-up secret': yesNo(health.cronSecret),
+    'Sample data': health.sampleData
+      ? `${health.sampleData.workers} workers, ${health.sampleData.jobs} jobs, ${health.sampleData.trades} trades`
+      : 'unknown',
     'Server region': health.region,
     'Version': health.commit ?? 'local',
   };

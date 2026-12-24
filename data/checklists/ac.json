@@ -1,0 +1,15 @@
+{
+  "trade": "ac",
+  "warning": "Demo content. Do not use for real repairs.",
+  "review": "waiting",
+  "items": [
+    {"id": "a1", "text": "Switches off and isolates the unit before opening"},
+    {"id": "a2", "text": "Discharges the capacitor safely before touching it"},
+    {"id": "a3", "text": "Does not release refrigerant into the air"},
+    {"id": "a4", "text": "Keeps flames away from flammable refrigerant"},
+    {"id": "a5", "text": "Cleans coils without damaging the fins"},
+    {"id": "a6", "text": "Checks that the drain flows before closing the unit"},
+    {"id": "a7", "text": "Checks wiring and earth before switching on"},
+    {"id": "a8", "text": "Checks cooling and leaks before leaving"}
+  ]
+}

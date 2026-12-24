@@ -1,0 +1,15 @@
+{
+  "trade": "geyser",
+  "warning": "Demo content. Do not use for real repairs.",
+  "review": "approved",
+  "items": [
+    {"id": "g1", "text": "Switches off, unplugs and tests for no voltage before opening"},
+    {"id": "g2", "text": "Drains the tank before removing the element"},
+    {"id": "g3", "text": "Tests the element for a break and for leakage to the body"},
+    {"id": "g4", "text": "Never bypasses the thermostat or cut-out"},
+    {"id": "g5", "text": "Leaves the relief valve open to drain, never plugged"},
+    {"id": "g6", "text": "Checks the earth connection before switching on"},
+    {"id": "g7", "text": "Fills the tank completely before switching on"},
+    {"id": "g8", "text": "Checks for leaks and correct heating before leaving"}
+  ]
+}

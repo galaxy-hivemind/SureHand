@@ -1,0 +1,87 @@
+[
+  {
+    "id": "customer_handling",
+    "name": "Ask about the fault, explain the work and cost",
+    "basedOn": ["ELE/N3101"]
+  },
+  {"id": "power_isolation", "name": "Switch off and unplug before opening", "basedOn": ["N3116", "N1002"]},
+  {"id": "hand_tools", "name": "Choose and use hand tools and a drill", "basedOn": ["N3116", "N3118"]},
+  {"id": "multimeter_testing", "name": "Test supply, voltage and current", "basedOn": ["N3112", "N3116"]},
+  {"id": "wiring_earthing", "name": "Check and repair wiring and earth", "basedOn": ["N3112", "N3116"]},
+  {"id": "pipe_joints", "name": "Join pipes and stop leaks", "basedOn": ["N3116", "N3118"]},
+  {
+    "id": "wall_mounting",
+    "name": "Mark, drill and mount without hitting wires",
+    "basedOn": ["N3114", "N3118"]
+  },
+  {
+    "id": "refrigerant_handling",
+    "name": "Handle refrigerant safely and find leaks",
+    "basedOn": ["N3114", "draft"]
+  },
+  {
+    "id": "coil_filter_drain_cleaning",
+    "name": "Clean coils, filters and the drain line",
+    "basedOn": ["N3114", "draft"]
+  },
+  {
+    "id": "compressor_capacitor_fan",
+    "name": "Check the compressor, capacitor and fan",
+    "basedOn": ["N3114", "draft"]
+  },
+  {"id": "heating_element", "name": "Test and replace the heating element", "basedOn": ["draft"]},
+  {
+    "id": "thermostat_cutout",
+    "name": "Test and replace the thermostat and thermal cut-out",
+    "basedOn": ["draft"]
+  },
+  {"id": "relief_valve", "name": "Check and replace the pressure relief valve", "basedOn": ["draft"]},
+  {
+    "id": "drain_pump_filter",
+    "name": "Clear and replace the drain pump and filter",
+    "basedOn": ["N3116", "draft"]
+  },
+  {"id": "motor_belt_bearing", "name": "Check the motor, belt and bearings", "basedOn": ["N3116", "draft"]},
+  {"id": "door_lock_control", "name": "Check the door lock and control panel", "basedOn": ["N3116", "draft"]},
+  {
+    "id": "inlet_hose_levelling",
+    "name": "Fit the inlet hose and level the machine",
+    "basedOn": ["N3116", "draft"]
+  },
+  {
+    "id": "filter_membrane_change",
+    "name": "Change filters and the RO membrane",
+    "basedOn": ["N3118", "N3119", "draft"]
+  },
+  {
+    "id": "pressure_tds_test",
+    "name": "Test water pressure and dissolved solids (TDS)",
+    "basedOn": ["N3118", "N3119", "draft"]
+  },
+  {"id": "leak_valve_repair", "name": "Find leaks and repair valves", "basedOn": ["N3118", "N3119", "draft"]},
+  {
+    "id": "pump_adaptor",
+    "name": "Check the booster pump and power adaptor",
+    "basedOn": ["N3118", "N3119", "draft"]
+  },
+  {
+    "id": "uv_tank_cleaning",
+    "name": "Clean the tank and check the UV lamp",
+    "basedOn": ["N3118", "N3119", "draft"]
+  },
+  {
+    "id": "defrost_thermostat",
+    "name": "Check the defrost system and thermostat",
+    "basedOn": ["N3112", "draft"]
+  },
+  {
+    "id": "drain_defrost_leak",
+    "name": "Clear the defrost drain and stop water leaks",
+    "basedOn": ["N3112", "draft"]
+  },
+  {
+    "id": "door_seal_condenser",
+    "name": "Replace door seals and clean the condenser",
+    "basedOn": ["N3112", "draft"]
+  }
+]

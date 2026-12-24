@@ -1,0 +1,7 @@
+{
+  "reason.most_proven": "Most proven {trade} jobs",
+  "reason.closest": "Closest experienced worker",
+  "reason.on_time": "On time for {onTime} of {accepted} jobs",
+  "reason.new_close": "Newly field-trained, close by",
+  "reason.new": "Newly field-trained"
+}

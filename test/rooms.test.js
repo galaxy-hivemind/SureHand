@@ -180,6 +180,7 @@ test('health says what is set up without showing any secret', async () => {
   const health = JSON.parse(text);
   assert.equal(health.ok, true);
   assert.equal(health.geminiKey, true);
+  assert.deepEqual(health.sampleData, { trades: 5, skills: 25, workers: 10, jobs: 60 });
   assert.deepEqual(health.geminiModels, {
     'gemini-helium': 'available',
     'gemini-3.5-flash-lite': 'available',

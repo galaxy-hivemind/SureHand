@@ -1,0 +1,135 @@
+[
+  {
+    "id": "ac_less_cooling",
+    "trade": "ac",
+    "name": "Less cooling",
+    "simple": false,
+    "skills": ["coil_filter_drain_cleaning", "refrigerant_handling"]
+  },
+  {
+    "id": "ac_water_leak",
+    "trade": "ac",
+    "name": "Water leaking indoors",
+    "simple": true,
+    "skills": ["coil_filter_drain_cleaning"]
+  },
+  {
+    "id": "ac_noise",
+    "trade": "ac",
+    "name": "Unusual noise",
+    "simple": false,
+    "skills": ["compressor_capacitor_fan"]
+  },
+  {
+    "id": "ac_no_power",
+    "trade": "ac",
+    "name": "Not starting",
+    "simple": false,
+    "skills": ["compressor_capacitor_fan", "wiring_earthing"]
+  },
+  {
+    "id": "geyser_not_heating",
+    "trade": "geyser",
+    "name": "Not heating",
+    "simple": true,
+    "skills": ["heating_element", "thermostat_cutout"]
+  },
+  {
+    "id": "geyser_too_hot",
+    "trade": "geyser",
+    "name": "Water too hot",
+    "simple": false,
+    "skills": ["thermostat_cutout"]
+  },
+  {
+    "id": "geyser_valve_leak",
+    "trade": "geyser",
+    "name": "Valve keeps leaking",
+    "simple": false,
+    "skills": ["relief_valve"]
+  },
+  {
+    "id": "geyser_new_fitting",
+    "trade": "geyser",
+    "name": "Fit a new geyser",
+    "simple": true,
+    "skills": ["wall_mounting", "pipe_joints"]
+  },
+  {
+    "id": "wm_not_draining",
+    "trade": "washing_machine",
+    "name": "Will not drain",
+    "simple": true,
+    "skills": ["drain_pump_filter"]
+  },
+  {
+    "id": "wm_not_spinning",
+    "trade": "washing_machine",
+    "name": "Will not spin",
+    "simple": false,
+    "skills": ["motor_belt_bearing"]
+  },
+  {
+    "id": "wm_door_stuck",
+    "trade": "washing_machine",
+    "name": "Door stuck",
+    "simple": false,
+    "skills": ["door_lock_control"]
+  },
+  {
+    "id": "wm_noise",
+    "trade": "washing_machine",
+    "name": "Loud noise or shaking",
+    "simple": false,
+    "skills": ["motor_belt_bearing", "inlet_hose_levelling"]
+  },
+  {
+    "id": "ro_leak",
+    "trade": "water_purifier",
+    "name": "Leaking",
+    "simple": true,
+    "skills": ["leak_valve_repair"]
+  },
+  {
+    "id": "ro_slow_flow",
+    "trade": "water_purifier",
+    "name": "Slow water flow",
+    "simple": true,
+    "skills": ["filter_membrane_change", "pressure_tds_test"]
+  },
+  {
+    "id": "ro_bad_taste",
+    "trade": "water_purifier",
+    "name": "Bad taste",
+    "simple": true,
+    "skills": ["filter_membrane_change", "uv_tank_cleaning"]
+  },
+  {
+    "id": "ro_not_working",
+    "trade": "water_purifier",
+    "name": "Not working",
+    "simple": false,
+    "skills": ["pump_adaptor"]
+  },
+  {
+    "id": "fridge_not_cooling",
+    "trade": "refrigerator",
+    "name": "Not cooling",
+    "simple": false,
+    "skills": ["defrost_thermostat", "compressor_capacitor_fan", "refrigerant_handling"]
+  },
+  {
+    "id": "fridge_water_leak",
+    "trade": "refrigerator",
+    "name": "Water leaking",
+    "simple": true,
+    "skills": ["drain_defrost_leak"]
+  },
+  {
+    "id": "fridge_noise",
+    "trade": "refrigerator",
+    "name": "Unusual noise",
+    "simple": false,
+    "skills": ["compressor_capacitor_fan", "door_seal_condenser"]
+  }
+]

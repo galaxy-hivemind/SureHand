@@ -1,0 +1,81 @@
+{
+  "trade": "geyser",
+  "title": "Geyser repair: three new skills",
+  "warning": "Demo content. Do not use for real repairs.",
+  "review": "approved",
+  "passMark": 4,
+  "sections": [
+    {
+      "skill": "heating_element",
+      "title": "Heating element",
+      "points": [
+        "Switch off at the main switch, unplug, and test that there is no voltage before opening.",
+        "Drain the tank before removing the element.",
+        "A meter showing an open circuit across the element means it has failed.",
+        "Any connection between an element terminal and the metal body means it is unsafe: replace it.",
+        "Fill the tank completely before switching on. A dry element burns out."
+      ]
+    },
+    {
+      "skill": "thermostat_cutout",
+      "title": "Thermostat and thermal cut-out",
+      "points": [
+        "The thermostat keeps the water at the set temperature.",
+        "The cut-out is the backup that switches off if the water gets too hot.",
+        "Never bypass or bridge either of them.",
+        "If the cut-out has tripped, find out why before resetting or replacing it."
+      ]
+    },
+    {
+      "skill": "relief_valve",
+      "title": "Pressure relief valve",
+      "points": [
+        "The valve lets out water when pressure in the tank gets too high.",
+        "A few drops while heating can be normal. A constant leak is not.",
+        "Never plug, cap or remove the valve.",
+        "Replace it only with a valve of the rating the geyser maker states."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "g1",
+      "skill": "heating_element",
+      "question": "What do you do first, before opening a geyser?",
+      "options": ["Drain the tank", "Switch off, unplug and test there is no voltage", "Remove the element"],
+      "answer": 1
+    },
+    {
+      "id": "g2",
+      "skill": "heating_element",
+      "question": "Why must the tank be full before switching on?",
+      "options": ["A dry element burns out", "The water heats faster", "The valve needs it"],
+      "answer": 0
+    },
+    {
+      "id": "g3",
+      "skill": "thermostat_cutout",
+      "question": "The thermal cut-out has tripped. What do you do?",
+      "options": [
+        "Bridge it so the customer has hot water",
+        "Reset it and leave",
+        "Find why it tripped before resetting or replacing it"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "g4",
+      "skill": "relief_valve",
+      "question": "The relief valve leaks all the time. What must you never do?",
+      "options": ["Check the valve", "Plug or cap the outlet", "Fit the maker rated valve"],
+      "answer": 1
+    },
+    {
+      "id": "g5",
+      "skill": "heating_element",
+      "question": "The meter shows a connection from an element terminal to the body. What now?",
+      "options": ["Replace the element", "Tighten the terminal and switch on", "Ignore it if the water heats"],
+      "answer": 0
+    }
+  ]
+}

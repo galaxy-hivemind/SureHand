@@ -1,0 +1,76 @@
+{
+  "trade": "ac",
+  "title": "AC repair: three new skills",
+  "warning": "Demo content. Do not use for real repairs.",
+  "review": "waiting",
+  "passMark": 4,
+  "sections": [
+    {
+      "skill": "refrigerant_handling",
+      "title": "Refrigerant",
+      "points": [
+        "Only a trained person with the right equipment opens the refrigerant circuit.",
+        "Some refrigerants catch fire. Keep flames away and ventilate the room.",
+        "Recover refrigerant. Never release it into the air.",
+        "Find and repair the leak before refilling."
+      ]
+    },
+    {
+      "skill": "coil_filter_drain_cleaning",
+      "title": "Cleaning coils, filters and drain",
+      "points": [
+        "Switch off and isolate the unit before cleaning.",
+        "Clean filters and coils gently so the thin fins do not bend.",
+        "Water leaking indoors often means a blocked drain line.",
+        "Pour a little water into the tray to check that the drain flows."
+      ]
+    },
+    {
+      "skill": "compressor_capacitor_fan",
+      "title": "Compressor, capacitor and fan",
+      "points": [
+        "A capacitor can hold a charge after the power is off. Discharge it safely before touching.",
+        "A bulged or leaking capacitor has failed.",
+        "Replace a capacitor only with the rating printed on the old one or the wiring diagram.",
+        "Check that the fan turns freely before powering the motor."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "a1",
+      "skill": "refrigerant_handling",
+      "question": "What do you do with refrigerant before opening the circuit?",
+      "options": ["Let it out of the window", "Recover it with the right equipment", "Leave it inside"],
+      "answer": 1
+    },
+    {
+      "id": "a2",
+      "skill": "refrigerant_handling",
+      "question": "The unit is low on gas. What comes before refilling?",
+      "options": ["Find and repair the leak", "Clean the remote", "Run it for an hour"],
+      "answer": 0
+    },
+    {
+      "id": "a3",
+      "skill": "coil_filter_drain_cleaning",
+      "question": "Water drips indoors. What should you check first?",
+      "options": ["The drain line", "The remote battery", "The room paint"],
+      "answer": 0
+    },
+    {
+      "id": "a4",
+      "skill": "compressor_capacitor_fan",
+      "question": "Why discharge a capacitor before touching it?",
+      "options": ["It cools the compressor", "It can hold a charge and shock you", "It saves power"],
+      "answer": 1
+    },
+    {
+      "id": "a5",
+      "skill": "compressor_capacitor_fan",
+      "question": "Which capacitor do you fit as a replacement?",
+      "options": ["Any that fits the space", "A much larger one", "The same rating as printed"],
+      "answer": 2
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "note": "Sample job counts for the 12 months before the demo, January first.",
+  "ramesh": {"ac": [1, 3, 6, 8, 8, 6, 4, 3, 3, 2, 1, 0]},
+  "suresh": {"geyser": [9, 6, 4, 2, 1, 1, 2, 3, 3, 5, 7, 9]}
+}

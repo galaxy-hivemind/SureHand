@@ -1,0 +1,112 @@
+[
+  {
+    "id": "ac",
+    "name": "AC",
+    "season": "warm",
+    "demand": 1.0,
+    "ease": 0.5,
+    "pay": 0.8,
+    "estimates": ["demand", "ease", "pay"],
+    "listReview": "approved",
+    "skills": [
+      "customer_handling",
+      "power_isolation",
+      "hand_tools",
+      "multimeter_testing",
+      "wiring_earthing",
+      "pipe_joints",
+      "wall_mounting",
+      "refrigerant_handling",
+      "coil_filter_drain_cleaning",
+      "compressor_capacitor_fan"
+    ]
+  },
+  {
+    "id": "geyser",
+    "name": "Geyser",
+    "season": "cold",
+    "demand": 0.8,
+    "ease": 0.8,
+    "pay": 0.6,
+    "estimates": ["ease", "pay"],
+    "listReview": "approved",
+    "skills": [
+      "customer_handling",
+      "power_isolation",
+      "hand_tools",
+      "multimeter_testing",
+      "wiring_earthing",
+      "pipe_joints",
+      "wall_mounting",
+      "heating_element",
+      "thermostat_cutout",
+      "relief_valve"
+    ]
+  },
+  {
+    "id": "washing_machine",
+    "name": "Washing machine",
+    "season": null,
+    "demand": 1.0,
+    "ease": 0.4,
+    "pay": 0.7,
+    "estimates": ["ease", "pay"],
+    "listReview": "waiting",
+    "skills": [
+      "customer_handling",
+      "power_isolation",
+      "hand_tools",
+      "multimeter_testing",
+      "wiring_earthing",
+      "pipe_joints",
+      "drain_pump_filter",
+      "motor_belt_bearing",
+      "door_lock_control",
+      "inlet_hose_levelling"
+    ]
+  },
+  {
+    "id": "water_purifier",
+    "name": "Water purifier",
+    "season": null,
+    "demand": 0.6,
+    "ease": 0.6,
+    "pay": 0.6,
+    "estimates": ["demand", "ease", "pay"],
+    "listReview": "waiting",
+    "skills": [
+      "customer_handling",
+      "power_isolation",
+      "hand_tools",
+      "pipe_joints",
+      "wall_mounting",
+      "filter_membrane_change",
+      "pressure_tds_test",
+      "leak_valve_repair",
+      "pump_adaptor",
+      "uv_tank_cleaning"
+    ]
+  },
+  {
+    "id": "refrigerator",
+    "name": "Refrigerator",
+    "season": null,
+    "demand": 0.4,
+    "ease": 0.7,
+    "pay": 0.6,
+    "estimates": ["ease", "pay"],
+    "listReview": "waiting",
+    "skills": [
+      "customer_handling",
+      "power_isolation",
+      "hand_tools",
+      "multimeter_testing",
+      "wiring_earthing",
+      "refrigerant_handling",
+      "compressor_capacitor_fan",
+      "defrost_thermostat",
+      "drain_defrost_leak",
+      "door_seal_condenser"
+    ]
+  }
+]

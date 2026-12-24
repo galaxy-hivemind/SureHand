@@ -1,0 +1,333 @@
+[
+  {
+    "id": "ramesh",
+    "role": "worker",
+    "name": "Ramesh",
+    "pin": "1234",
+    "purpose": "Main story: learns geyser repair",
+    "worker": {
+      "about": "AC technician",
+      "area": "wakad",
+      "usualRate": 700,
+      "skills": [
+        "customer_handling",
+        "hand_tools",
+        "pipe_joints",
+        "wall_mounting",
+        "refrigerant_handling",
+        "coil_filter_drain_cleaning",
+        "compressor_capacitor_fan"
+      ],
+      "trades": {"ac": {"status": "proven", "verifiedJobs": 45}},
+      "acceptedJobs": 50,
+      "onTime": 45,
+      "credits": 0
+    }
+  },
+  {
+    "id": "suresh",
+    "role": "worker",
+    "name": "Suresh",
+    "pin": "1234",
+    "purpose": "Trains Ramesh, then learns AC",
+    "worker": {
+      "about": "Geyser technician",
+      "area": "hinjawadi",
+      "usualRate": 1000,
+      "skills": [
+        "customer_handling",
+        "power_isolation",
+        "hand_tools",
+        "multimeter_testing",
+        "wiring_earthing",
+        "pipe_joints",
+        "wall_mounting",
+        "heating_element",
+        "thermostat_cutout",
+        "relief_valve"
+      ],
+      "trades": {"geyser": {"status": "proven", "verifiedJobs": 52}},
+      "acceptedJobs": 60,
+      "onTime": 54,
+      "credits": 0
+    }
+  },
+  {
+    "id": "imran",
+    "role": "worker",
+    "name": "Imran",
+    "pin": "1234",
+    "purpose": "Close and experienced",
+    "worker": {
+      "about": "Geyser technician",
+      "area": "wakad",
+      "usualRate": 900,
+      "skills": [
+        "customer_handling",
+        "power_isolation",
+        "hand_tools",
+        "multimeter_testing",
+        "wiring_earthing",
+        "pipe_joints",
+        "wall_mounting",
+        "heating_element",
+        "thermostat_cutout",
+        "relief_valve"
+      ],
+      "trades": {"geyser": {"status": "proven", "verifiedJobs": 30}},
+      "acceptedJobs": 40,
+      "onTime": 32,
+      "credits": 0
+    }
+  },
+  {
+    "id": "vijay",
+    "role": "worker",
+    "name": "Vijay",
+    "pin": "1234",
+    "purpose": "Loses his place to a new worker on simple jobs",
+    "worker": {
+      "about": "Geyser technician",
+      "area": "thergaon",
+      "usualRate": 1000,
+      "skills": [
+        "customer_handling",
+        "power_isolation",
+        "hand_tools",
+        "multimeter_testing",
+        "wiring_earthing",
+        "pipe_joints",
+        "wall_mounting",
+        "heating_element",
+        "thermostat_cutout",
+        "relief_valve"
+      ],
+      "trades": {"geyser": {"status": "proven", "verifiedJobs": 20}},
+      "acceptedJobs": 40,
+      "onTime": 34,
+      "credits": 0
+    }
+  },
+  {
+    "id": "sanjay",
+    "role": "worker",
+    "name": "Sanjay",
+    "pin": "1234",
+    "purpose": "Has finished geyser training and waits for approval",
+    "worker": {
+      "about": "AC technician",
+      "area": "baner",
+      "usualRate": 900,
+      "skills": [
+        "customer_handling",
+        "power_isolation",
+        "hand_tools",
+        "multimeter_testing",
+        "wiring_earthing",
+        "pipe_joints",
+        "wall_mounting",
+        "refrigerant_handling",
+        "coil_filter_drain_cleaning",
+        "compressor_capacitor_fan",
+        "heating_element",
+        "thermostat_cutout",
+        "relief_valve"
+      ],
+      "trades": {
+        "ac": {"status": "proven", "verifiedJobs": 25},
+        "geyser": {
+          "status": "learning",
+          "verifiedJobs": 0,
+          "practised": ["heating_element", "thermostat_cutout", "relief_valve"],
+          "quizPassed": true,
+          "trainer": "imran",
+          "approvalRequested": "2026-09-12T18:00:00+05:30"
+        }
+      },
+      "acceptedJobs": 40,
+      "onTime": 30,
+      "credits": 0
+    }
+  },
+  {
+    "id": "deepak",
+    "role": "worker",
+    "name": "Deepak",
+    "pin": "1234",
+    "purpose": "Filtered out: 14 km away",
+    "worker": {
+      "about": "Geyser technician",
+      "area": "kothrud",
+      "usualRate": 900,
+      "skills": [
+        "customer_handling",
+        "power_isolation",
+        "hand_tools",
+        "multimeter_testing",
+        "wiring_earthing",
+        "pipe_joints",
+        "wall_mounting",
+        "heating_element",
+        "thermostat_cutout",
+        "relief_valve"
+      ],
+      "trades": {"geyser": {"status": "proven", "verifiedJobs": 40}},
+      "acceptedJobs": 50,
+      "onTime": 46,
+      "credits": 0
+    }
+  },
+  {
+    "id": "ganesh",
+    "role": "worker",
+    "name": "Ganesh",
+    "pin": "1234",
+    "purpose": "Filtered out: already booked",
+    "worker": {
+      "about": "Geyser technician",
+      "area": "pimple_saudagar",
+      "usualRate": 900,
+      "skills": [
+        "customer_handling",
+        "power_isolation",
+        "hand_tools",
+        "multimeter_testing",
+        "wiring_earthing",
+        "pipe_joints",
+        "wall_mounting",
+        "heating_element",
+        "thermostat_cutout",
+        "relief_valve"
+      ],
+      "trades": {"geyser": {"status": "proven", "verifiedJobs": 35}},
+      "acceptedJobs": 45,
+      "onTime": 41,
+      "credits": 0
+    }
+  },
+  {
+    "id": "akash",
+    "role": "worker",
+    "name": "Akash",
+    "pin": "1234",
+    "purpose": "Different trade",
+    "worker": {
+      "about": "Washing machine technician",
+      "area": "wakad",
+      "usualRate": 800,
+      "skills": [
+        "customer_handling",
+        "power_isolation",
+        "hand_tools",
+        "multimeter_testing",
+        "wiring_earthing",
+        "pipe_joints",
+        "drain_pump_filter",
+        "motor_belt_bearing",
+        "door_lock_control",
+        "inlet_hose_levelling"
+      ],
+      "trades": {"washing_machine": {"status": "proven", "verifiedJobs": 28}},
+      "acceptedJobs": 36,
+      "onTime": 31,
+      "credits": 0
+    }
+  },
+  {
+    "id": "nilesh",
+    "role": "worker",
+    "name": "Nilesh",
+    "pin": "1234",
+    "purpose": "Different trade",
+    "worker": {
+      "about": "Water purifier technician",
+      "area": "thergaon",
+      "usualRate": 800,
+      "skills": [
+        "customer_handling",
+        "power_isolation",
+        "hand_tools",
+        "pipe_joints",
+        "wall_mounting",
+        "filter_membrane_change",
+        "pressure_tds_test",
+        "leak_valve_repair",
+        "pump_adaptor",
+        "uv_tank_cleaning"
+      ],
+      "trades": {"water_purifier": {"status": "proven", "verifiedJobs": 22}},
+      "acceptedJobs": 30,
+      "onTime": 27,
+      "credits": 0
+    }
+  },
+  {
+    "id": "farhan",
+    "role": "worker",
+    "name": "Farhan",
+    "pin": "1234",
+    "purpose": "Works in two trades",
+    "worker": {
+      "about": "AC and refrigerator technician",
+      "area": "aundh",
+      "usualRate": 1100,
+      "skills": [
+        "customer_handling",
+        "power_isolation",
+        "hand_tools",
+        "multimeter_testing",
+        "wiring_earthing",
+        "pipe_joints",
+        "wall_mounting",
+        "refrigerant_handling",
+        "coil_filter_drain_cleaning",
+        "compressor_capacitor_fan",
+        "defrost_thermostat",
+        "drain_defrost_leak",
+        "door_seal_condenser"
+      ],
+      "trades": {
+        "ac": {"status": "proven", "verifiedJobs": 38},
+        "refrigerator": {"status": "proven", "verifiedJobs": 26}
+      },
+      "acceptedJobs": 70,
+      "onTime": 60,
+      "credits": 0
+    }
+  },
+  {
+    "id": "meena",
+    "role": "skill_reviewer",
+    "name": "Meena",
+    "pin": "1234",
+    "purpose": "Approves or changes skill lists"
+  },
+  {
+    "id": "joseph",
+    "role": "lesson_reviewer",
+    "name": "Joseph",
+    "pin": "1234",
+    "purpose": "Approves lessons and quizzes"
+  },
+  {
+    "id": "prakash",
+    "role": "assessor",
+    "name": "Prakash",
+    "pin": "1234",
+    "purpose": "Owns the safety checklist and approves learners"
+  },
+  {
+    "id": "patil",
+    "role": "contractor",
+    "name": "Patil",
+    "pin": "1234",
+    "purpose": "Posts jobs and chooses workers"
+  },
+  {
+    "id": "kulkarni",
+    "role": "customer",
+    "name": "Kulkarni",
+    "pin": "1234",
+    "purpose": "Allows a learner to visit; confirms the work"
+  }
+]
