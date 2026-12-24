@@ -1,5 +1,4 @@
 // Learning a second trade: what to learn, the lesson and quiz, and visits.
-import crypto from 'node:crypto';
 import express from 'express';
 import { requireRole } from '../auth.js';
 import { roomNow } from '../clock.js';
@@ -9,7 +8,7 @@ import { rankOptions } from '../domain/option-score.js';
 import { canStartLearning, canTakeQuiz, passedQuiz } from '../domain/reviews.js';
 import { need } from '../domain/rule.js';
 import { monthInIndia, quietAhead } from '../domain/season.js';
-import { learningOf, learningView, lessonFor, personName, skillsSoFar, visitPlan, visitView } from '../learning.js';
+import { learningOf, learningView, lessonFor, newVisit, personName, skillsSoFar, visitPlan, visitView } from '../learning.js';
 import { roomWorker } from '../room-data.js';
 import { HttpError, changeRoom, readRoom } from '../store.js';
 import { tradeName } from '../views.js';
@@ -90,18 +89,7 @@ router.post('/visits', worker, async (req, res) => {
     const only = { ...state, jobs: state.jobs.filter((j) => j.id === jobId) };
     const [visit] = visitPlan(only, id, trade, missing, now).visits;
     need(visit, 'You cannot join that job');
-    state.visits.push({
-      id: `visit_${crypto.randomUUID().slice(0, 8)}`,
-      jobId,
-      trade,
-      learnerId: id,
-      trainerId: visit.job.workerId,
-      covers: visit.covers,
-      consent: { learner: true, trainer: null, customer: null },
-      status: 'requested',
-      marks: null,
-      requestedAt: now,
-    });
+    state.visits.push(newVisit(visit, id, trade, now));
     return state;
   });
   res.status(201).json({ ok: true });

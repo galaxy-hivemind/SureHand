@@ -1,6 +1,11 @@
 // Helpers shared by every page.
 export async function api(path, options) {
-  const response = await fetch(`/api${path}`, options);
+  let response;
+  try {
+    response = await fetch(`/api${path}`, options);
+  } catch {
+    throw new Error(t('app.offline'));
+  }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     throw Object.assign(new Error(data.error || `Request failed (${response.status}).`), { status: response.status });

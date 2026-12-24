@@ -315,5 +315,11 @@
   "review.missing.checklist_incomplete": "Approve the safety checklist for this trade first.",
 
   "learn.approved": "You are field-trained in {trade}. Approved in demo by {name} (sample account). You can now be offered jobs.",
-  "learn.sent_back": "The reviewer sent it back: {text}"
+  "learn.sent_back": "The reviewer sent it back: {text}",
+
+  "app.offline": "Cannot reach SureHand. Check your internet connection and try again.",
+  "demo.walkthrough": "Walkthrough",
+  "demo.walkthrough_help": "Starts this room again with Ramesh part-way through learning: quiz passed and two visits agreed.",
+  "demo.prepare": "Prepare the walkthrough",
+  "demo.prepared": "Ready. The room is at the first demo date."
 }

@@ -68,14 +68,14 @@
   },
   {
     "kind": "photos",
-    "key": "9f76c99008e3a86d0255422b876745fb5654a7c483de7db3b69435df2cdd7e3b",
+    "key": "906107f5eed8fafb62f7ffbc051127aaed36f591e39867418a6af47e4b8e6862",
     "model": "gemini-3.5-flash-lite",
     "reply": {
       "result": "match",
       "reasons": [
-        "The geyser is the same unit in both photos",
-        "The leaking valve and puddle shown in the before photo are gone in the after photo",
-        "The repair successfully resolved the leaking valve issue"
+        "The same geyser is shown in both photos.",
+        "The temperature gauge now points toward the hot side.",
+        "The indicator light is now green, showing normal operation."
       ]
     }
   }

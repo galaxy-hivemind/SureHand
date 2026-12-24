@@ -5,29 +5,43 @@ import {
 
 export const card = (title, ...children) => el('div', { class: 'card' }, title && el('h2', {}, title), ...children);
 
+// Kept outside the screen, which is redrawn after the room changes.
+let prepared = false;
+
 function demoControls({ room, call, apply }) {
   const scenes = room.scenes.map((scene) =>
     el('button', {
       class: scene.id === room.scene ? '' : 'secondary',
       'aria-pressed': String(scene.id === room.scene),
-      onclick: () => call('/room/scene', post({ scene: scene.id })).then(apply).catch(showError),
+      onclick: () => {
+        prepared = false;
+        call('/room/scene', post({ scene: scene.id })).then(apply).catch(showError);
+      },
     }, t('demo.scene', { id: scene.id, date: formatDate(scene.at) })));
 
   // Two taps, so a stray touch cannot wipe the room mid-demo.
-  let armed;
-  const reset = el('button', {
-    class: 'secondary',
-    onclick: () => {
-      if (!armed) {
-        reset.textContent = t('demo.reset_again');
-        armed = setTimeout(() => { armed = undefined; reset.textContent = t('demo.reset'); }, 4000);
-        return;
-      }
-      clearTimeout(armed);
-      armed = undefined;
-      call('/room/reset', post()).then(apply).catch(showError);
-    },
-  }, t('demo.reset'));
+  const wipes = (label, path) => {
+    let armed;
+    const node = el('button', {
+      class: 'secondary',
+      onclick: () => {
+        if (!armed) {
+          node.textContent = t('demo.reset_again');
+          armed = setTimeout(() => { armed = undefined; node.textContent = t(label); }, 4000);
+          return;
+        }
+        clearTimeout(armed);
+        armed = undefined;
+        node.textContent = t(label);
+        node.disabled = true;
+        call(path, post())
+          .then((next) => { prepared = path === '/room/prepare'; return apply(next); })
+          .catch(showError)
+          .finally(() => { node.disabled = false; });
+      },
+    }, t(label));
+    return node;
+  };
 
   return [
     el('div', { class: 'cards' },
@@ -37,11 +51,15 @@ function demoControls({ room, call, apply }) {
         el('img', { class: 'qr', src: `/api/rooms/${room.code}/qr.svg`, alt: t('start.qr_alt') }),
         el('p', {}, el('a', { href: `/index.html?room=${room.code}`, target: '_blank', rel: 'noopener' }, t('demo.other'))),
         el('div', { class: 'grid' },
-          reset,
+          wipes('demo.reset', '/room/reset'),
           el('button', {
             class: 'secondary',
             onclick: () => { session.clear(room.code); location.assign(`/index.html?room=${room.code}`); },
-          }, t('demo.logout'))))),
+          }, t('demo.logout')))),
+      card(t('demo.walkthrough'),
+        el('p', { class: 'muted' }, t('demo.walkthrough_help')),
+        wipes('demo.prepare', '/room/prepare'),
+        prepared && el('p', { role: 'status', class: 'good' }, t('demo.prepared')))),
   ];
 }
 
@@ -63,6 +81,7 @@ export async function startShell(folder, sections) {
     }
   };
 
+  $('#view').replaceChildren(el('p', { class: 'muted', role: 'status' }, t('app.loading')));
   let room = await call('/room');
   if (folderOf(room.me.role) !== folder) return location.replace(homeUrl(room.me.role, code));
   const tabs = [...sections(room.me), { id: 'demo', label: 'menu.demo', render: (_, context) => demoControls(context) }];
@@ -75,8 +94,12 @@ export async function startShell(folder, sections) {
   // A background update redraws the screen only if what it shows has changed,
   // so a recording or half-made choice is not wiped by someone else's action.
   let drawn;
+  let shown;
+  const loading = () => el('p', { class: 'muted', role: 'status' }, t('app.loading'));
   async function draw(force) {
     const tab = current();
+    // On a slow network, say so instead of leaving the last screen up.
+    if (tab.id !== shown) $('#view').replaceChildren(el('h1', {}, t(tab.label)), loading());
     const data = tab.load ? await tab.load(call) : null;
     if (tab !== current()) return; // the person moved on while it loaded
     $('#bar').replaceChildren(
@@ -93,6 +116,7 @@ export async function startShell(folder, sections) {
     const key = JSON.stringify([tab.id, room.scene, data]);
     if (!force && key === drawn) return;
     drawn = key;
+    shown = tab.id;
     const apply = async (next) => { room = next; showError(null); await draw(true); };
     const refresh = async () => { room = await call('/room'); await draw(true); };
     const parts = tab.render(data, { room, call, apply, refresh }).flat(Infinity).filter(Boolean);

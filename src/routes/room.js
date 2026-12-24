@@ -3,6 +3,7 @@ import express from 'express';
 import { requireRole } from '../auth.js';
 import { findScene, roomNow, startScene } from '../clock.js';
 import { scenes } from '../data.js';
+import { prepareDemo } from '../demo.js';
 import { HttpError, changeRoom, readRoom, resetRoom } from '../store.js';
 
 const router = express.Router();
@@ -31,6 +32,12 @@ router.post('/room/scene', signedIn, async (req, res) => {
 
 router.post('/room/reset', signedIn, async (req, res) => {
   res.json(view(req, await resetRoom(req.roomCode)));
+});
+
+// A fresh room set up for the walkthrough.
+router.post('/room/prepare', signedIn, async (req, res) => {
+  await resetRoom(req.roomCode);
+  res.json(view(req, await changeRoom(req.roomCode, prepareDemo)));
 });
 
 export default router;

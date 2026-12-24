@@ -1,4 +1,5 @@
 // What a learner has, needs and can do next.
+import crypto from 'node:crypto';
 import { accounts, checklists, faults, lessons } from './data.js';
 import { gap, matchScore } from './domain/match.js';
 import { planVisits } from './domain/pick-visit.js';
@@ -32,6 +33,20 @@ export function visitPlan(state, learnerId, trade, missing, now) {
     },
   );
 }
+
+// A request to join one booked job, waiting for the trainer and the customer.
+export const newVisit = ({ job, covers }, learnerId, trade, now) => ({
+  id: `visit_${crypto.randomUUID().slice(0, 8)}`,
+  jobId: job.id,
+  trade,
+  learnerId,
+  trainerId: job.workerId,
+  covers,
+  consent: { learner: true, trainer: null, customer: null },
+  status: 'requested',
+  marks: null,
+  requestedAt: now,
+});
 
 export function visitView(state, visit) {
   const job = state.jobs.find((j) => j.id === visit.jobId);

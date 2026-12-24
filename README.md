@@ -71,9 +71,23 @@ Then redeploy (**Deployments → ⋯ → Redeploy**). For local use, you can als
 1. Choose **Start a demo**. This makes a room with a 6-letter code.
 2. Open the same room on another device with the QR code or the room code.
 3. Tap a login card, then **Log in**. Every PIN is `1234`. Each browser tab can hold a different person.
-4. The **Demo** menu moves the room to another demo date, resets it, or logs out.
+4. The **Demo** menu moves the room to another demo date, resets it, prepares the walkthrough, or logs out.
+
+All people, jobs, money and approvals are made-up sample data.
 
 Rooms and their recordings are deleted after 48 hours.
+
+### Hire a worker
+
+The contractor types or says a job, checks the job card, and sees up to three workers with the reason for each. The chosen worker has 15 minutes to accept, then adds a before photo, does the work and adds an after photo. The customer says whether it works and the contractor releases the payment, which is only simulated. A photo check advises; it never moves money by itself. A complaint or photos that do not match put the job on hold.
+
+### Learn a second trade
+
+A worker whose quiet season is coming sees which trade to learn next and which skills are missing. After the lesson and quiz, they ask to join booked jobs with an experienced worker. The worker and the customer must both agree, and only skills marked "Practised" count.
+
+### Approvals
+
+Three supervisor accounts approve, edit or send back skill lists, lessons and safety checklists. Only the field assessor can mark a learner field-trained, and only then can the learner be offered jobs alone. The content is demo content; do not use it for real repairs.
 
 ### Add work
 
@@ -85,6 +99,8 @@ To stay inside the free tier:
 - The app stops at 200 and 20 calls a day, and 8 live reads for each demo room. Change the order and limits in `src/ai/settings.js`.
 - When no live read is possible, a saved "Recorded result" is shown for the sample note. Anything else opens a list for adding skills by hand.
 
+The same limits apply to reading a job and checking job photos. Before and after job photos are stored with the room and deleted with it. The sample photos are drawings.
+
 Without a Gemini key, or with `AI_MODE=replay`, nothing is sent to Google. `AI_MODE=record`, on your own computer, saves each live reply to `data/ai-recordings/`.
 
 The server signs logins with a random key that it creates and keeps in the database. To choose your own, set `SESSION_SECRET`.
@@ -94,3 +110,4 @@ The server signs logins with a random key that it creates and keeps in the datab
 - [ ] `/health.html` shows: database **postgres, reachable**; Gemini key **set**, with both models **available**; clean-up secret **set**; region **sin1**.
 - [ ] Start a demo, log in on a laptop and a phone, and change the demo date on one. The other follows within a few seconds.
 - [ ] Use **Microphone test** on the start page: record on the phone, save, and play it on the laptop.
+- [ ] In **Demo**, choose **Prepare the walkthrough**, then take one job from posting to payment.
