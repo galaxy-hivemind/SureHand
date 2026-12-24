@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SureHand demo guide</title>
+<meta name="claude:search" content="A how-to guide for the SureHand demo, a web app where sample appliance repair workers show their work, learn a new skill and get verified jobs. It walks through seven steps on a phone and a laptop, with small animated screens showing where to tap and a tick-off list. Painted shop signboard style with moving appliance drawings.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c62f1c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#8f2314" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23ffb100%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2227%22%20fill%3D%22%23d2321f%22%20stroke%3D%22%23231a14%22%20stroke-width%3D%222.5%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2218.5%22%20fill%3D%22%23fff%22%20stroke%3D%22%23231a14%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M23%2033l6.5%206.5L42%2026%22%20fill%3D%22none%22%20stroke%3D%22%230f7a4a%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml">
+<style>
+/* Baloo 2 ExtraBold by Ek Type, SIL Open Font License 1.1. */
+/* SureHand, painted like a signboard: the page is a painted wall, each card a
+   board hung on it, with sign lettering (Baloo 2, hosted here). Motion moves only
+   transforms and opacity, and is switched off for people who ask for less. */
+
+@font-face {
+  font-family: "Baloo 2"; font-weight: 800; font-display: swap;
+  src: url("data:font/woff2;base64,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") format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+  --sign: "Baloo 2", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --plain: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Paint, the same day and night */
+  --black: #231a14; --cream: #fff3d6; --marigold: #ffb100; --marigold-deep: #bd7000; --marigold-light: #ffd45c;
+  --red: #d2321f; --red-deep: #8f1d10; --blue: #1f4fa8; --green: #0f7a4a; --green-deep: #07502f;
+  /* Wall and boards */
+  --wall: #0e5a63; --wall-ink: #ffffff; --wall-muted: #c4e6e0; --wall-dot: rgb(255 255 255 / .1); --bar: #c62f1c;
+  --surface: #fffdf6; --surface-2: #f7efdc; --ink: #231a14; --board-muted: #5f5244; --board-focus: #1a5fd0;
+  --outline: #231a14; --line-strong: #c8b58c; --depth: rgb(0 22 26 / .5); --track: #ece3cc;
+  /* Meanings */
+  --brand: #0f7a4a; --brand-soft: #d9f1e0; --brand-ink: #0a5a35;
+  --accent-soft: #ffeab3; --accent-ink: #5f3f00; --mark: #b9500f; --deemph: #958977;
+  --danger: #bc2718; --danger-soft: #fde0da; --info: #1f4fa8; --info-soft: #e0eaff;
+  --stamp-red: #c02a1a; --stamp-green: #0f7a4a;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+  --muted: var(--board-muted); --focus: var(--board-focus);
+  --radius: 18px; --fast: 90ms; --base: 200ms; --slow: 340ms;
+  --ease: cubic-bezier(.2, 0, 0, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --leading: 1.5; /* Hindi and Marathi will want 1.8 */
+}
+
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) {
+    --marigold: #f5a90f; --marigold-deep: #8f5500;
+    --wall: #0b2025; --wall-ink: #f6f0e0; --wall-muted: #9dbfba; --wall-dot: rgb(255 255 255 / .05); --bar: #8f2314;
+    --surface: #1c282c; --surface-2: #263438; --ink: #f6f0e0; --board-muted: #a9b9b4; --board-focus: #8ab4ff;
+    --outline: #5d747a; --line-strong: #4d6268; --depth: rgb(0 0 0 / .55); --track: #2b393d;
+    --brand: #4cc38a; --brand-soft: #163a29; --brand-ink: #8fe0b4;
+    --accent-soft: #3e300c; --accent-ink: #ffd98a; --mark: #ff9650; --deemph: #6d817d;
+    --danger: #ff8c7d; --danger-soft: #47201a; --info: #9cc2ff; --info-soft: #1a2b4d;
+    --stamp-red: #ff7d68; --stamp-green: #5fd39c;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+  }
+}
+:root[data-theme="dark"] {
+    --marigold: #f5a90f; --marigold-deep: #8f5500;
+    --wall: #0b2025; --wall-ink: #f6f0e0; --wall-muted: #9dbfba; --wall-dot: rgb(255 255 255 / .05); --bar: #8f2314;
+    --surface: #1c282c; --surface-2: #263438; --ink: #f6f0e0; --board-muted: #a9b9b4; --board-focus: #8ab4ff;
+    --outline: #5d747a; --line-strong: #4d6268; --depth: rgb(0 0 0 / .55); --track: #2b393d;
+    --brand: #4cc38a; --brand-soft: #163a29; --brand-ink: #8fe0b4;
+    --accent-soft: #3e300c; --accent-ink: #ffd98a; --mark: #ff9650; --deemph: #6d817d;
+    --danger: #ff8c7d; --danger-soft: #47201a; --info: #9cc2ff; --info-soft: #1a2b4d;
+    --stamp-red: #ff7d68; --stamp-green: #5fd39c;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+  }
+
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding: 90px 0 100px; }
+body {
+  --muted: var(--wall-muted); --focus: var(--marigold-light);
+  margin: 0; color: var(--wall-ink); overflow-wrap: break-word; font-family: var(--plain); line-height: var(--leading);
+  background: var(--wall) radial-gradient(var(--wall-dot) 1.2px, transparent 1.8px) 0 0 / 16px 16px;
+}
+/* Anything drawn on a board reads in ink again */
+.card, .note, .person, .menu, .how li, dialog, .chip, ul.chips li, .stat, .toast { color: var(--ink); }
+.card, .note, .person, .menu, .how li, dialog { --muted: var(--board-muted); --focus: var(--board-focus); }
+h1, h2, h3 { font-family: var(--sign); font-weight: 800; line-height: 1.18; }
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.3125rem; }
+h3 { font-size: 1.0625rem; }
+a { color: var(--brand-ink); }
+ul, ol { padding-left: 1.25em; }
+.muted { color: var(--muted); }
+.small { font-size: .875rem; }
+.grow { flex: 1; min-width: 0; }
+.bar .who strong, .identity strong, .person strong, .trades strong, .job-list strong, .option-head strong, .how strong,
+.meters b, .stat b, .date-tile b, .ring b, .facts dd, .score-value, .code, .readout, figcaption, summary, legend, .field, .mic-caption {
+  font-family: var(--sign); font-weight: 800;
+}
+.icon {
+  width: 1.25em; height: 1.25em; flex: none; vertical-align: -.25em; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Buttons: painted plates that press down into their own edge */
+button, .button {
+  --face: var(--marigold); --edge: var(--marigold-deep); --label: var(--black);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 50px; margin: 0 0 5px; padding: 9px 18px 7px;
+  border: 2.5px solid var(--black); border-radius: 14px; background: var(--face); box-shadow: 0 5px 0 var(--edge);
+  color: var(--label); font-family: var(--sign); font-size: 1.0625rem; font-weight: 800; line-height: 1.2;
+  text-align: center; text-decoration: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease), filter var(--fast), opacity var(--fast);
+}
+button:active:not(:disabled), .button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--edge); }
+button:disabled { opacity: .55; filter: saturate(.45); box-shadow: 0 2px 0 var(--edge); cursor: default; }
+@media (hover: hover) { button:hover:not(:disabled), .button:hover { filter: brightness(1.06); } }
+button.secondary, .button.secondary { --face: #ffffff; --edge: #b39c72; }
+button.ghost, .button.ghost { --face: var(--accent-soft); --edge: #d3ab50; --label: var(--black); }
+button.danger { --face: #bc2718; --edge: #771309; --label: #ffffff; }
+button.quiet-danger { --face: transparent; --edge: transparent; --label: var(--danger); border-color: transparent; }
+button.block, .button.block { width: 100%; }
+button.big { min-height: 60px; font-size: 1.3125rem; }
+button.small, .button.small { min-height: 42px; padding: 5px 12px 3px; border-width: 2px; border-radius: 11px; box-shadow: 0 3px 0 var(--edge); font-size: .9375rem; }
+button.small:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+button[aria-busy="true"]:disabled { opacity: .85; filter: none; cursor: progress; }
+button[aria-busy="true"]::after {
+  content: ""; width: 1.1em; height: 1.1em; flex: none; border: 3px solid currentColor; border-right-color: transparent;
+  border-radius: 50%; animation: turn .7s linear infinite;
+}
+@media (prefers-color-scheme: dark) {
+:where(:root:not([data-theme="light"])) button.secondary, :where(:root:not([data-theme="light"])) .button.secondary { --face: #2e3e43; --edge: #070d0f; --label: #f6f0e0; border-color: #6a8389; }
+:where(:root:not([data-theme="light"])) button.ghost, :where(:root:not([data-theme="light"])) .button.ghost { --face: #3e300c; --edge: #171104; --label: #ffd98a; }
+}
+:where(:root[data-theme="dark"]) button.secondary, :where(:root[data-theme="dark"]) .button.secondary { --face: #2e3e43; --edge: #070d0f; --label: #f6f0e0; border-color: #6a8389; }
+:where(:root[data-theme="dark"]) button.ghost, :where(:root[data-theme="dark"]) .button.ghost { --face: #3e300c; --edge: #171104; --label: #ffd98a; }
+
+
+input:not([type="radio"], [type="checkbox"], [type="file"]), select, textarea {
+  width: 100%; min-width: 0; min-height: 50px; padding: 10px 12px; border: 2px solid var(--line-strong); border-radius: 12px;
+  background: var(--surface); color: var(--ink); font: 400 1rem/1.4 var(--plain);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--marigold-deep); }
+textarea { resize: vertical; }
+input[type="radio"], input[type="checkbox"] { width: 22px; height: 22px; flex: none; margin: 0; accent-color: var(--green); }
+/* iPhones give date and time boxes a width of their own, which spills out of the column. */
+input[type="date"], input[type="time"] { display: block; -webkit-appearance: none; appearance: none; }
+input::-webkit-date-and-time-value { min-height: 1.5em; margin: 0; text-align: left; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 12px 0; font-size: 1rem; }
+fieldset { min-width: 0; margin: 14px 0; padding: 0; border: 0; }
+legend { margin-bottom: 8px; padding: 0; font-size: 1.0625rem; }
+input.needed, select.needed { border-color: var(--mark) !important; background: var(--accent-soft) !important; }
+fieldset.needed legend { color: var(--accent-ink); }
+fieldset.needed .tile > span { border-color: var(--mark); }
+
+/* Cards are boards; the heading of a card is its painted name band */
+.card {
+  --band: var(--marigold); --band-ink: var(--black);
+  position: relative; min-width: 0; margin: 0 0 18px; padding: 16px;
+  border: 2.5px solid var(--outline); border-radius: var(--radius); background: var(--surface); box-shadow: 0 6px 0 var(--depth);
+}
+.card h2 { margin: 0 0 8px; }
+.card h3 { margin: 18px 0 8px; }
+.card > :first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+.card > h2:first-child, .card > .card-head:first-child, .card > .job-head:first-child,
+.card > .learning-head:first-child, .card > .identity:first-child {
+  margin: -16px -16px 14px; padding: 12px 16px 13px;
+  border-bottom: 2.5px solid var(--outline); border-radius: 15.5px 15.5px 0 0;
+  background: linear-gradient(to top, transparent 4px, rgb(255 255 255 / .55) 4px 6px, transparent 6px) var(--band);
+  color: var(--band-ink);
+}
+.card > .identity:first-child .muted { color: inherit; opacity: .92; }
+.cards > .card:nth-child(4n + 2) { --band: var(--red); --band-ink: #ffffff; }
+.cards > .card:nth-child(4n + 3) { --band: var(--blue); --band-ink: #ffffff; }
+.cards > .card:nth-child(4n) { --band: var(--green); --band-ink: #ffffff; }
+.cards > .card.trade-band, .card.trade-band { --band: var(--trade); --band-ink: #ffffff; }
+h2 > .icon, h3 > .icon { margin-right: 8px; }
+.card > button, .card > .button { margin-top: 8px; }
+.card > .button { display: flex; }
+.card.highlight { box-shadow: 0 0 0 4px var(--marigold), 0 9px 0 4px var(--depth); }
+.cards > .card.success, .card.success { --band: var(--green); --band-ink: #ffffff; }
+.card.empty { padding: 30px 16px; text-align: center; }
+.card.empty > .icon { width: 68px; height: 68px; padding: 14px; border: 2.5px solid var(--black); border-radius: 50%; background: var(--marigold); color: var(--black); }
+.card.empty p { font-family: var(--sign); font-size: 1.1875rem; }
+.cards { display: grid; gap: 18px; margin-bottom: 18px; }
+.cards > .card { margin: 0; }
+@media (min-width: 700px) { .cards.two { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .cards:not(.two) { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); align-items: start; } }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.pair > :only-child { grid-column: 1 / -1; }
+.stack { display: grid; gap: 8px; margin-top: 8px; }
+
+/* Painted tags */
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px 1px; border: 1.5px solid var(--black); border-radius: 9px;
+  background: var(--surface-2); font-family: var(--sign); font-size: .8125rem; font-weight: 800; line-height: 1.5;
+}
+.chip.good { background: var(--brand-soft); color: var(--brand-ink); }
+.chip.warn { background: var(--accent-soft); color: var(--accent-ink); }
+.chip.bad { background: var(--danger-soft); color: var(--danger); }
+.chip.info { background: var(--info-soft); color: var(--info); }
+ul.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; padding: 0; list-style: none; }
+ul.chips li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--surface-2); font-size: .875rem; }
+ul.chips .icon { color: var(--brand); }
+
+.note { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0; padding: 12px 14px; border: 2px solid; border-radius: 14px; background: var(--surface-2); }
+.note > .icon { width: 1.5rem; height: 1.5rem; margin-top: 1px; }
+.note.good { background: var(--brand-soft); color: var(--brand-ink); }
+.note.warn { background: var(--accent-soft); color: var(--accent-ink); }
+.note.bad, .error { background: var(--danger-soft); color: var(--danger); }
+.note.info { background: var(--info-soft); color: var(--info); }
+
+/* The signed-in frame: a red valance above, painted tabs below */
+.bar {
+  position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; min-height: 66px;
+  padding: calc(8px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+  border-bottom: 3px solid var(--marigold); background: var(--bar); color: #fff;
+}
+.bar::after {
+  content: ""; position: absolute; inset: calc(100% + 3px) 0 auto; height: 12px; pointer-events: none;
+  background: radial-gradient(circle at 12px 0, var(--bar) 11.5px, transparent 12px) 0 0 / 48px 12px repeat-x,
+    radial-gradient(circle at 36px 0, var(--cream) 11.5px, transparent 12px) 0 0 / 48px 12px repeat-x;
+}
+.bar .who { display: grid; flex: 1; min-width: 0; line-height: 1.2; }
+.bar .who strong { font-size: 1.25rem; }
+.bar .who span { color: #ffe9bd; font-size: .8125rem; }
+.bar .avatar { box-shadow: 0 0 0 3px var(--marigold); }
+.bar button.secondary { --face: #ffffff; --edge: var(--red-deep); --label: var(--black); margin: 0 0 3px; border-color: var(--black); }
+body.app main { min-width: 0; padding: 22px 16px calc(104px + env(safe-area-inset-bottom)); }
+.context { display: flex; flex-wrap: wrap; gap: 6px; }
+.context .chip { padding: 2px 9px 0; background: var(--surface); font-size: .75rem; }
+.context .chip.warn { background: var(--accent-soft); }
+.view h1, body.plain header h1 {
+  margin: 8px 0 18px; color: var(--marigold-light); line-height: 1.1;
+  text-shadow: 1px 1px 0 var(--black), 2px 2px 0 var(--black), 3px 3px 0 var(--red-deep), 4px 4px 0 var(--red-deep);
+}
+h2.section { display: flex; align-items: center; gap: 12px; margin: 6px 0 16px; font-size: 1.5rem; text-shadow: 2px 2px 0 var(--black); }
+h2.section > .icon { width: 42px; height: 42px; margin: 0; padding: 8px; border: 2.5px solid var(--black); border-radius: 50%; background: var(--marigold); color: var(--black); }
+.menu {
+  position: fixed; inset: auto 0 0; z-index: 10; display: flex; padding: 0 4px env(safe-area-inset-bottom);
+  border-top: 3px solid var(--outline); background: var(--surface); box-shadow: 0 -4px 0 var(--marigold);
+}
+.menu a {
+  display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 0; min-height: 66px; color: var(--muted); font-family: var(--sign); font-size: .75rem; font-weight: 800; line-height: 1.2;
+  text-align: center; text-decoration: none; -webkit-tap-highlight-color: transparent;
+}
+.menu .pill { display: grid; place-items: center; width: 54px; height: 34px; border: 2.5px solid transparent; border-radius: 12px; transition: transform var(--slow) var(--spring), background-color var(--base); }
+.menu .pill .icon { width: 23px; height: 23px; }
+.menu a[aria-current="page"] { color: var(--ink); }
+.menu a[aria-current="page"] .pill { border-color: var(--black); background: var(--marigold); box-shadow: 0 3px 0 var(--marigold-deep); color: var(--black); transform: translateY(-6px); }
+@media (min-width: 900px) {
+  .layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); max-width: 1260px; margin: 0 auto; }
+  .menu {
+    position: sticky; inset: auto; top: 98px; align-self: start; flex-direction: column; gap: 8px; margin: 26px 0 26px 16px;
+    padding: 12px; border: 2.5px solid var(--outline); border-radius: var(--radius); box-shadow: 0 6px 0 var(--depth);
+  }
+  .menu a { flex: 0 0 auto; flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 50px; padding: 2px 12px 0; border: 2.5px solid transparent; border-radius: 12px; font-size: 1.0625rem; }
+  .menu a:hover { background: var(--surface-2); }
+  .menu a[aria-current="page"] { border-color: var(--black); background: var(--marigold); box-shadow: 0 4px 0 var(--marigold-deep); color: var(--black); }
+  .menu .pill, .menu a[aria-current="page"] .pill { width: 26px; height: 26px; border: 0; background: none; box-shadow: none; transform: none; }
+  body.app main { padding: 26px 24px 40px; }
+}
+
+/* People, trades, numbers */
+.identity { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.identity h2, .identity p { margin: 0; }
+.identity strong { display: block; font-size: 1.0625rem; }
+.avatar {
+  display: grid; flex: none; place-items: center; width: 46px; height: 46px; padding-top: 3px; border: 2.5px solid var(--black); border-radius: 50%;
+  background: var(--green); color: #fff; font-family: var(--sign); font-size: 1.3125rem; font-weight: 800; line-height: 1;
+}
+.tone-1 { background: var(--blue); }
+.tone-2 { background: #b84a08; }
+.tone-3 { background: #5b45b5; }
+.tone-4 { background: #b3245e; }
+.tone-5 { background: var(--marigold); color: var(--black); }
+/* Each appliance keeps its own paint colour */
+.t-ac { --trade: #1d74c6; --trade-soft: #cde7fc; }
+.t-geyser { --trade: #c94418; --trade-soft: #ffdcc7; }
+.t-washer { --trade: #5b45b5; --trade-soft: #e3dcfb; }
+.t-purifier { --trade: #0b7a80; --trade-soft: #c9eeeb; }
+.t-fridge { --trade: #0f7a4a; --trade-soft: #d2f0da; }
+.tile-icon { display: grid; flex: none; place-items: center; width: 52px; height: 52px; padding: 3px; border: 2.5px solid var(--black); border-radius: 13px; background: var(--trade-soft, var(--accent-soft)); color: var(--black); }
+.tile-icon .icon { width: 28px; height: 28px; }
+.tile-icon.big { width: 72px; height: 72px; }
+.trades { display: grid; gap: 12px; margin: 4px 0 14px; padding: 0; list-style: none; }
+.trades li { display: flex; align-items: center; gap: 12px; }
+.trades li > div { display: grid; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stats.one { grid-template-columns: minmax(0, 1fr); }
+.stat { display: grid; align-content: start; justify-items: start; gap: 1px; min-width: 0; padding: 9px 10px; border: 2px solid var(--line-strong); border-radius: 13px; background: var(--surface-2); }
+.stat .icon { color: var(--red); }
+.stat b { font-size: 1.4375rem; line-height: 1.2; }
+.stat span { color: var(--muted); font-size: .75rem; line-height: 1.35; }
+.meters { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.meters li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; }
+.meters li > .tile-icon { grid-row: span 2; width: 46px; height: 46px; border-width: 2px; border-radius: 11px; }
+.meters li > .meter > span { background-color: var(--trade, var(--green)); background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgb(255 255 255 / .22) 6px 12px); }
+.meters li > .meter { grid-column: 2 / -1; }
+.meter { height: 13px; overflow: hidden; border: 2px solid var(--black); border-radius: 999px; background: var(--track); }
+.meter > span { display: block; height: 100%; background: repeating-linear-gradient(135deg, var(--green) 0 6px, #1c9a63 6px 12px); transform-origin: left; transition: width var(--slow) var(--ease); }
+.rows { margin: 0; padding: 0; list-style: none; }
+.rows > li { padding: 10px 0; border-top: 2px dashed var(--line-strong); }
+.rows > li:first-child { border-top: 0; }
+
+/* The appliance drawings */
+.art { display: block; width: 100%; height: auto; overflow: visible; }
+.art .l { stroke: var(--black); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.art .body { fill: #fff; }
+.art .none { fill: none; }
+.art .pipe { fill: none; stroke: var(--black); stroke-width: 5.5; stroke-linejoin: round; }
+.art .ink { fill: var(--black); }
+.art .trade { fill: var(--trade, var(--blue)); }
+.art .pop { fill: var(--marigold); }
+.art .soft { fill: #dff0ff; }
+.art .water { fill: #52bdea; }
+.art .glint { fill: none; stroke: #cfe5ff; stroke-width: 3; stroke-linecap: round; }
+.art .air path, .art .steam path { fill: none; stroke: var(--trade, var(--blue)); stroke-width: 4; stroke-linecap: round; }
+.art .frost { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.art .drip { transform-box: fill-box; transform-origin: 50% 0; }
+
+/* A rubber stamp */
+.stamp { display: block; flex: none; width: 92px; height: 92px; color: var(--stamp-red); transform: rotate(-12deg); }
+.stamp.green { color: var(--stamp-green); }
+.stamp circle { fill: none; stroke: currentColor; }
+.stamp .outer { stroke-width: 8; }
+.stamp .inner { stroke-width: 3; }
+.stamp text { fill: currentColor; font-family: var(--sign); font-weight: 800; text-anchor: middle; }
+.stamp .around { font-size: 19px; letter-spacing: 1px; }
+.stamp .band { fill: var(--surface); stroke: currentColor; stroke-width: 5; }
+.stamp .word { font-size: 36px; text-transform: uppercase; }
+.stamped { display: flex; align-items: center; gap: 12px; }
+.stamped > .note, .stamped > p { flex: 1; min-width: 0; }
+.stamp-row { display: flex; justify-content: flex-end; margin: -2px 4px; }
+.award { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 14px; border: 2.5px solid var(--black); border-radius: var(--radius); background: var(--marigold); box-shadow: 0 6px 0 var(--depth); color: var(--black); }
+.award p { margin: 0; font-family: var(--sign); font-size: 1.0625rem; line-height: 1.35; }
+.award .stamp { width: 104px; height: 104px; color: #0b5e39; }
+.award .stamp .band { fill: #fff; }
+
+/* Jobs */
+.job-head { display: flex; align-items: center; gap: 12px; }
+.job-head h2 { margin: 0 0 4px; }
+.job-head .tile-icon { width: 66px; height: 66px; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0; padding: 0; color: var(--muted); font-size: .9375rem; list-style: none; }
+.meta li { display: inline-flex; align-items: center; gap: 5px; }
+.steps { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; margin: 16px 0; padding: 0; list-style: none; }
+.steps li { position: relative; display: grid; align-content: start; justify-items: center; gap: 7px; color: var(--muted); font-family: var(--sign); font-size: .75rem; font-weight: 800; text-align: center; }
+.steps li::before { content: ""; position: absolute; top: 14px; right: 50%; width: 100%; height: 6px; background: var(--line-strong); }
+.steps li:first-child::before { display: none; }
+.steps li.done::before, .steps li.now::before { background: var(--green); }
+.steps .dot { position: relative; z-index: 1; display: grid; place-items: center; width: 34px; height: 34px; padding-top: 2px; border: 2.5px solid var(--line-strong); border-radius: 50%; background: var(--surface); font-size: .875rem; }
+.steps .dot .icon { width: 17px; height: 17px; stroke-width: 3; }
+.steps .done .dot { border-color: var(--black); background: var(--green); color: #fff; }
+.steps .now { color: var(--ink); }
+.steps .now .dot { border-color: var(--black); background: var(--marigold); color: var(--black); box-shadow: 0 0 0 4px var(--accent-soft); }
+.steps.bad li.now::before { background: var(--red); }
+.steps.bad .now .dot { background: var(--red); color: #fff; box-shadow: 0 0 0 4px var(--danger-soft); }
+.step-label { line-height: 1.25; }
+/* A leaf torn from a calendar */
+.date-tile { display: flex; flex: none; flex-direction: column-reverse; width: 54px; overflow: hidden; border: 2.5px solid var(--black); border-radius: 11px; background: #fff; color: var(--black); line-height: 1.1; text-align: center; }
+.date-tile b { padding: 4px 0 1px; font-size: 1.5rem; }
+.date-tile span { padding: 3px 0 1px; background: var(--red); color: #fff; font-family: var(--sign); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.job-list { margin: 0; padding: 0; list-style: none; }
+.job-list > li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-top: 2px dashed var(--line-strong); }
+.job-list > li:first-child { padding-top: 2px; border-top: 0; }
+.job-list .grow { display: grid; justify-items: start; gap: 2px; }
+.job-list ul.chips { margin: 2px 0; }
+.countdown {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 10px; margin: 12px 0; padding: 10px 12px;
+  border: 2px solid var(--black); border-radius: 14px; background: var(--accent-soft); color: var(--accent-ink); font-variant-numeric: tabular-nums;
+}
+.countdown b { font-family: var(--sign); font-size: 1.1875rem; }
+.countdown .meter { grid-column: 1 / -1; }
+.countdown .meter > span { background: var(--mark); transition: width 1s linear; }
+.candidates { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.candidates > li { padding: 12px; border: 2px solid var(--line-strong); border-radius: 15px; }
+.candidates > li:first-child { border-color: var(--marigold-deep); background: linear-gradient(var(--accent-soft), transparent 60%); }
+.reason { display: block; color: var(--brand-ink); font-size: .875rem; font-weight: 650; }
+.photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 2px; }
+.photos figure { margin: 0; padding: 6px 6px 3px; border: 2px solid var(--black); border-radius: 10px; background: #fff; box-shadow: 0 4px 0 var(--line-strong); color: var(--black); transform: rotate(-1.5deg); }
+.photos figure:nth-child(2) { transform: rotate(1.5deg); }
+.photos figcaption { margin-top: 3px; font-size: .875rem; text-align: center; }
+button.photo { --edge: transparent; display: block; width: 100%; min-height: 0; margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 6px; background: none; }
+button.photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.money { margin: 14px 0; padding: 12px 14px; border: 2px dashed var(--line-strong); border-radius: 13px; background: var(--surface-2); }
+.card .money h3 { margin-top: 0; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-size: 1.0625rem; text-align: right; font-variant-numeric: tabular-nums; }
+.confirm-box { display: grid; gap: 10px; margin-top: 16px; border-top: 2px dashed var(--line-strong); }
+.card .confirm-box h3 { margin: 12px 0 0; font-size: 1.3125rem; }
+
+/* Adding evidence */
+.way { margin: 16px 0; }
+.card .way h3 { margin: 0 0 8px; }
+.drop {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px;
+  border: 2.5px dashed var(--marigold-deep); border-radius: 16px; background: var(--accent-soft); color: var(--accent-ink);
+  font-family: var(--sign); font-size: 1.0625rem; font-weight: 800; text-align: center; cursor: pointer;
+}
+.drop .icon { width: 48px; height: 48px; padding: 10px; border: 2.5px solid var(--black); border-radius: 50%; background: var(--marigold); color: var(--black); }
+@media (hover: hover) { .drop:hover { filter: brightness(1.04); } }
+.drop:focus-within, .file-link:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.drop:has([aria-busy="true"]) { opacity: .55; cursor: progress; }
+.hidden-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.thumbs { display: flex; gap: 8px; margin-top: 8px; }
+.thumbs:empty { display: none; }
+.thumbs img { width: 76px; height: 76px; border: 2px solid var(--black); border-radius: 11px; object-fit: cover; }
+.mic-row { display: flex; align-items: center; gap: 16px; }
+.mic-row p { margin: 0; }
+.mic-caption { font-size: 1.0625rem; }
+.timer { color: var(--muted); font-variant-numeric: tabular-nums; }
+button.mic { --face: var(--red); --edge: var(--red-deep); --label: #fff; position: relative; flex: none; width: 76px; height: 76px; margin: 0 0 6px; padding: 0; border-radius: 50%; }
+button.mic .icon { width: 32px; height: 32px; }
+button.mic .icon-stop, .recorder.live button.mic .icon-mic { display: none; }
+.recorder.live button.mic .icon-stop { display: block; fill: currentColor; }
+.recorder.live button.mic::after { content: ""; position: absolute; inset: -8px; border: 4px solid var(--red); border-radius: 50%; animation: ping 1.3s var(--ease) infinite; }
+.levels { display: none; align-items: center; gap: 3px; height: 44px; margin-top: 10px; }
+.recorder.live .levels { display: flex; }
+.levels i { flex: 1; height: 100%; border-radius: 99px; background: var(--red); transform: scaleY(.08); transition: transform 90ms linear; }
+.recorder audio { width: 100%; margin-top: 10px; }
+.file-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-top: 6px; border-radius: 8px; color: var(--brand-ink); font-family: var(--sign); font-weight: 800; cursor: pointer; }
+.reading { display: grid; gap: 8px; margin-top: 12px; color: var(--muted); }
+.reading p { margin: 0; }
+.scan { position: relative; display: block; height: 12px; overflow: hidden; border: 2px solid var(--black); border-radius: 999px; background: var(--track); }
+.scan::after { content: ""; position: absolute; inset: 0 60% 0 0; background: repeating-linear-gradient(135deg, var(--red) 0 6px, var(--marigold) 6px 12px); animation: scan 1.2s var(--ease) infinite; }
+.samples { display: grid; gap: 10px; margin: 8px 0 12px; }
+button.sample { justify-content: flex-start; margin: 0; font-family: var(--plain); font-size: .9375rem; font-weight: 500; text-align: left; }
+.found { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.found > li { padding: 12px; border: 2px solid var(--line-strong); border-radius: 15px; }
+.found-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.found q { display: block; margin: 6px 0; color: var(--muted); }
+.found p { margin: 6px 0; }
+.toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.toggle button { --face: var(--surface); --edge: var(--line-strong); --label: var(--ink); border-color: var(--line-strong); }
+.toggle button[aria-pressed="true"] { --face: var(--green); --edge: var(--green-deep); --label: #fff; border-color: var(--black); animation: pop var(--slow) var(--ease); }
+.toggle button.no[aria-pressed="true"] { --face: var(--ink); --edge: var(--line-strong); --label: var(--surface); }
+
+/* Choices */
+.check { display: flex; align-items: flex-start; gap: 12px; margin: 10px 0; padding: 12px; border: 2px solid var(--line-strong); border-radius: 13px; cursor: pointer; }
+.check:has(input:checked) { border-color: var(--marigold-deep); background: var(--accent-soft); }
+.check input { margin-top: 1px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.tiles.two { grid-template-columns: 1fr 1fr; }
+.tile { position: relative; display: grid; cursor: pointer; }
+.tile input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.tile > span {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 84px; padding: 10px 6px 8px;
+  border: 2px solid var(--line-strong); border-radius: 15px; font-family: var(--sign); font-size: .875rem; font-weight: 800; line-height: 1.25; text-align: center;
+}
+.tile .icon { width: 32px; height: 32px; }
+.tile .art { width: 56px; }
+.tile input:checked + span { border-color: var(--black); background: var(--marigold); box-shadow: 0 4px 0 var(--marigold-deep); color: var(--black); }
+.tile input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Learning */
+.season { margin: 14px 0 0; }
+.season figcaption { margin-bottom: 8px; }
+.months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; margin: 0; padding: 0; list-style: none; }
+.months li { min-width: 0; }
+button.month { --edge: transparent; --label: var(--muted); flex-direction: column; justify-content: flex-end; gap: 4px; width: 100%; min-height: 112px; margin: 0; padding: 0; border: 0; border-radius: 6px; background: none; font-family: var(--plain); font-size: .75rem; font-weight: 600; }
+button.month i { width: 100%; max-width: 24px; height: calc(var(--h) * 88px + 3px); border: 1.5px solid var(--black); border-bottom: 0; border-radius: 5px 5px 0 0; background: var(--deemph); transform-origin: bottom; }
+button.month.quiet i { background: var(--mark); }
+button.month.now span { color: var(--ink); font-weight: 850; text-decoration: underline; text-underline-offset: 3px; }
+.readout { margin: 8px 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0; padding: 0; color: var(--muted); font-size: .8125rem; list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 11px; height: 11px; border: 1.5px solid var(--black); border-radius: 3px; }
+.legend .quiet { background: var(--mark); }
+.legend .busy-month { background: var(--deemph); }
+.s1 { background: var(--s1); }
+.s2 { background: var(--s2); }
+.s3 { background: var(--s3); }
+.s4 { background: var(--s4); }
+.options { display: grid; gap: 14px; margin: 10px 0 0; padding: 0; list-style: none; }
+.options > li { padding: 12px; border: 2px solid var(--line-strong); border-radius: 15px; }
+.options p { margin: 8px 0 6px; }
+.option-head { display: flex; align-items: center; gap: 12px; }
+.option-head strong { font-size: 1.125rem; }
+.score-value { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.score-bar { display: flex; gap: 2px; height: 16px; margin-top: 10px; overflow: hidden; border: 2px solid var(--black); border-radius: 7px; background: var(--track); }
+.score-bar i { display: block; height: 100%; transform-origin: left; }
+.locked { display: flex; align-items: center; gap: 6px; }
+.learning-head { display: flex; align-items: center; gap: 14px; }
+.learning-head h2 { margin: 0; }
+.progress-row { display: flex; align-items: center; gap: 14px; }
+.progress-row p { margin: 0; }
+.ring { position: relative; flex: none; width: 92px; height: 92px; padding: 4px; border: 2.5px solid var(--black); border-radius: 50%; background: var(--surface); color: var(--ink); }
+.ring svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 4; }
+.ring-track { stroke: var(--track); }
+.ring-value { stroke: var(--brand); stroke-linecap: round; }
+.ring span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: .875rem; }
+.ring b { color: var(--ink); font-size: 1.625rem; }
+.skills { margin: 0; padding: 0; list-style: none; }
+.skills li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 2px dashed var(--line-strong); }
+.skills li:first-child { border-top: 0; }
+.skills .state { display: grid; flex: none; place-items: center; width: 30px; height: 30px; border: 2px solid var(--line-strong); border-radius: 50%; background: var(--surface-2); color: var(--muted); }
+.skills .had .state, .skills .practised .state { border-color: var(--black); background: var(--green); color: #fff; }
+.skills .watched .state { border-color: var(--black); background: var(--marigold); color: var(--black); }
+.skills small { color: var(--muted); font-size: .8125rem; white-space: nowrap; }
+.mark-row { margin: 14px 0; }
+.card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.card .card-head h2 { margin: 0; }
+.comments { display: grid; gap: 8px; margin: 10px 0; padding: 0; list-style: none; }
+.comments li { display: flex; align-items: flex-start; gap: 8px; }
+.comments .avatar { width: 32px; height: 32px; font-size: .875rem; }
+.comments li > span:last-child { padding: 7px 12px; border: 1.5px solid var(--line-strong); border-radius: 4px 14px 14px 14px; background: var(--surface-2); }
+
+details { margin: 8px 0; }
+summary { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 1.0625rem; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; flex: none; width: 9px; height: 9px; margin-left: 2px; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(-45deg); transition: transform var(--base) var(--ease); }
+details[open] > summary::before { transform: rotate(45deg); }
+details[open] > :not(summary) { animation: fade-in var(--base) var(--ease); }
+.card > details:first-child:last-child { margin: -6px 0; }
+details.card > summary { margin: -6px 0; }
+details.card[open] > summary { margin-bottom: 6px; }
+
+/* Demo tools */
+.timeline { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.timeline::before { content: ""; position: absolute; top: 22px; right: 16.6%; left: 16.6%; height: 5px; background: var(--line-strong); }
+button.scene { --edge: transparent; --label: var(--muted); position: relative; flex-direction: column; gap: 7px; margin: 0; padding: 4px 2px; border: 0; background: none; font-size: .8125rem; }
+button.scene i { display: grid; place-items: center; width: 42px; height: 42px; padding-top: 3px; border: 2.5px solid var(--line-strong); border-radius: 50%; background: var(--surface); font-size: 1.0625rem; font-style: normal; }
+button.scene[aria-pressed="true"] { --label: var(--ink); }
+button.scene[aria-pressed="true"] i { border-color: var(--black); background: var(--marigold); box-shadow: 0 4px 0 var(--marigold-deep); color: var(--black); }
+.code { margin: 4px 0; color: var(--red); font-size: 2.75rem; letter-spacing: .18em; line-height: 1.2; }
+.qr { display: block; width: 180px; height: 180px; margin: 8px 0 14px; border: 2.5px solid var(--black); border-radius: 14px; background: #fff; }
+
+/* Start page: the shop front */
+body:not(.app) { max-width: 960px; margin: 0 auto; padding: 0 16px calc(40px + env(safe-area-inset-bottom)); }
+body.plain { padding-top: calc(12px + env(safe-area-inset-top)); }
+body.plain header { margin-bottom: 14px; }
+.hero { margin: 0 -16px 24px; }
+.awning { position: relative; height: calc(30px + env(safe-area-inset-top)); background: repeating-linear-gradient(90deg, var(--red) 0 28px, var(--cream) 28px 56px); }
+.awning::after {
+  content: ""; position: absolute; inset: 100% 0 auto; height: 14px;
+  background: radial-gradient(circle at 14px 0, var(--red) 13.5px, transparent 14px) 0 0 / 56px 14px repeat-x,
+    radial-gradient(circle at 42px 0, var(--cream) 13.5px, transparent 14px) 0 0 / 56px 14px repeat-x;
+}
+.board {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; overflow: hidden;
+  margin: 30px 14px 0; padding: 20px 16px 22px; text-align: center;
+  border: 3px solid var(--black); border-radius: 24px; background: var(--marigold); box-shadow: 0 8px 0 var(--depth); color: var(--black);
+}
+.board > :not(.rays) { position: relative; }
+.board::after { content: ""; position: absolute; inset: 7px; border: 2.5px solid var(--red); border-radius: 17px; pointer-events: none; }
+.board .rays {
+  position: absolute; z-index: -1; top: 50%; left: 50%; width: 700px; height: 700px; margin: -350px;
+  background: repeating-conic-gradient(rgb(255 255 255 / .4) 0 8deg, transparent 8deg 18deg);
+  -webkit-mask: radial-gradient(closest-side, #000 30%, transparent); mask: radial-gradient(closest-side, #000 30%, transparent);
+}
+.hero h1 {
+  margin: 0; color: var(--red); font-size: clamp(3.25rem, 17.5vw, 5.75rem); line-height: 1.08;
+  text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff, 3px 3px 0 var(--black), 4px 4px 0 var(--black), 6px 6px 0 var(--black);
+}
+.hero h1 > span, .hero h1 span span { display: inline-block; }
+.hero h1 > span:nth-child(2) { color: var(--blue); }
+.tagline {
+  margin: 8px 0 10px; padding: 5px 24px 2px; background: var(--black); color: #fff; font-family: var(--sign); font-size: 1.0625rem; line-height: 1.4;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%);
+}
+.hero .chip { background: #fff; color: var(--black); }
+.mark { flex: none; width: 72px; height: 72px; }
+.mark .rim { fill: var(--red); stroke: var(--black); stroke-width: 3; }
+.mark .studs { fill: none; stroke: #fff; stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 0 8.168; }
+.mark .face { fill: #fff; stroke: var(--black); stroke-width: 2; }
+.mark .tick { fill: none; stroke: var(--green); stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.in-room .hero { margin-bottom: 14px; }
+.in-room .awning { height: calc(10px + env(safe-area-inset-top)); }
+.in-room .board { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin-top: 26px; padding: 10px 16px; }
+.in-room .hero h1 { font-size: 2.25rem; text-shadow: -1.5px -1.5px 0 #fff, 1.5px -1.5px 0 #fff, -1.5px 1.5px 0 #fff, 1.5px 1.5px 0 #fff, 3px 3px 0 var(--black); }
+.in-room .tagline { display: none; }
+.in-room .mark { width: 46px; height: 46px; }
+.covers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.covers li { display: flex; flex-direction: column; align-items: center; gap: 9px; min-width: 0; font-family: var(--sign); font-size: .75rem; line-height: 1.2; text-align: center; }
+.art-tile { display: grid; place-items: center; width: 100%; max-width: 124px; aspect-ratio: 1; padding: 3px; border: 2.5px solid var(--black); border-radius: 17px; background: var(--trade-soft); box-shadow: 0 6px 0 var(--depth); transform-origin: 50% -20px; }
+.how { display: grid; gap: 14px; margin: 24px 0 0; padding: 0; list-style: none; }
+.how li { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 2.5px solid var(--outline); border-radius: 17px; background: var(--surface); box-shadow: 0 5px 0 var(--depth); }
+.how li > span { display: grid; flex: none; place-items: center; width: 52px; height: 52px; border: 2.5px solid var(--black); border-radius: 50%; background: var(--red); color: #fff; }
+.how li:nth-child(2) > span { background: var(--blue); }
+.how li:nth-child(3) > span { background: var(--green); }
+.how li > span .icon { width: 27px; height: 27px; }
+.how strong { font-size: 1.125rem; }
+.how p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.35; }
+@media (min-width: 700px) { .how { grid-template-columns: repeat(3, 1fr); } }
+input.code-input { font: 800 1.875rem/1.3 var(--sign); letter-spacing: .35em; text-align: center; text-transform: uppercase; }
+.group {
+  display: table; margin: 24px auto 14px; padding: 5px 28px 2px; background: var(--red); color: #fff; font-size: 1.0625rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%);
+}
+#accounts > section:nth-child(2) .group { background: var(--marigold); color: var(--black); }
+#accounts > section:nth-child(3) .group { background: var(--blue); }
+.people { display: grid; gap: 12px; }
+@media (min-width: 700px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+button.person {
+  --face: var(--surface); --edge: var(--depth); --label: var(--ink);
+  justify-content: flex-start; gap: 14px; width: 100%; margin: 0; padding: 12px; border-color: var(--outline); border-radius: var(--radius);
+  font-family: var(--plain); font-size: 1rem; font-weight: 400; line-height: 1.4; text-align: left;
+}
+button.person .grow { display: grid; gap: 1px; }
+button.person strong { font-size: 1.1875rem; }
+button.person .grow > span { font-size: .875rem; }
+button.person small { color: var(--muted); font-size: .75rem; }
+button.person > .icon { width: 32px; height: 32px; padding: 5px; border: 2px solid var(--black); border-radius: 50%; background: var(--marigold); color: var(--black); }
+.face { position: relative; flex: none; }
+.face .avatar { width: 54px; height: 54px; font-size: 1.5625rem; }
+.face .badge { position: absolute; right: -6px; bottom: -6px; display: grid; place-items: center; width: 25px; height: 25px; border: 2px solid var(--black); border-radius: 50%; background: var(--marigold); color: var(--black); }
+.face .badge .icon { width: 14px; height: 14px; }
+#accounts { margin-bottom: 18px; }
+#room > h2 { margin: 6px 0 4px; font-size: 1.625rem; text-align: center; text-shadow: 2px 2px 0 var(--black); }
+#room > h2 + p { margin-top: 0; text-align: center; }
+.share { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.share h2, .share p { margin: 0; }
+.share .qr { width: 132px; height: 132px; margin: 0; }
+
+/* Waiting, messages, dialogs */
+.skeleton { display: grid; gap: 14px; animation: appear 0s linear .35s both; }
+.skeleton i { display: block; height: 108px; border-radius: var(--radius); background: rgb(255 255 255 / .16); animation: pulse 900ms ease-in-out infinite alternate; }
+.skeleton i:first-child { width: 55%; height: 40px; }
+.toasts { position: fixed; bottom: calc(86px + env(safe-area-inset-bottom)); left: 50%; z-index: 40; display: grid; gap: 8px; width: min(92vw, 420px); transform: translateX(-50%); pointer-events: none; }
+@media (min-width: 900px) { .toasts, body:not(.app) .toasts { bottom: 24px; } }
+.toast { display: flex; align-items: center; gap: 10px; padding: 12px 16px 10px; border: 2.5px solid var(--marigold); border-radius: 15px; background: var(--black); box-shadow: 0 8px 24px rgb(0 0 0 / .3); color: #fff; font-family: var(--sign); font-size: 1.0625rem; }
+.toast .icon { width: 1.5rem; height: 1.5rem; color: #7ee2ae; stroke-width: 2.6; }
+.toast.bad .icon { color: #ff9d8f; }
+.toast.out { opacity: 0; transition: opacity var(--base); }
+dialog::backdrop { background: rgb(6 24 28 / .62); }
+dialog.sheet { width: min(100%, 480px); max-width: 100%; margin: auto auto 0; padding: 0; overflow: hidden; border: 3px solid var(--black); border-bottom: 0; border-radius: 24px 24px 0 0; background: var(--surface); box-shadow: 0 -10px 40px rgb(0 0 0 / .3); }
+.sheet-body { display: grid; gap: 12px; padding: 0 20px calc(22px + env(safe-area-inset-bottom)); }
+.sheet-body::before { content: ""; height: 18px; margin: 0 -20px 6px; border-bottom: 2.5px solid var(--black); background: repeating-linear-gradient(90deg, var(--red) 0 24px, var(--cream) 24px 48px); }
+.sheet-body h2, .sheet-body p { margin: 0; }
+.sheet-body:focus, dialog.viewer:focus { outline: none; }
+.sheet-body p { margin-bottom: 6px; }
+@media (min-width: 700px) { dialog.sheet { margin: auto; border-bottom: 3px solid var(--black); border-radius: 24px; } }
+dialog.viewer { width: min(96vw, 900px); max-width: 96vw; padding: 12px; border: 3px solid var(--black); border-radius: 18px; background: var(--surface); }
+dialog.viewer img { display: block; width: 100%; max-height: 72dvh; border-radius: 10px; object-fit: contain; }
+dialog.viewer button { width: 100%; margin-top: 10px; }
+.celebrate { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden; pointer-events: none; }
+.celebrate .rays {
+  position: absolute; top: 50%; left: 50%; width: 560px; height: 560px; margin: -280px; border-radius: 50%; background: repeating-conic-gradient(var(--marigold) 0 9deg, transparent 9deg 20deg);
+  -webkit-mask: radial-gradient(closest-side, #000 36%, transparent); mask: radial-gradient(closest-side, #000 36%, transparent);
+  animation: rays 2s var(--ease) both;
+}
+.celebrate .slam { padding: 8px; border-radius: 50%; background: var(--surface); box-shadow: 0 10px 0 rgb(0 0 0 / .25); animation: slam 2s var(--ease) both; }
+.celebrate .stamp { width: 200px; height: 200px; transform: none; }
+.celebrate i { position: absolute; top: 50%; left: 50%; width: 10px; height: 19px; margin: -9px 0 0 -5px; border: 1.5px solid var(--black); border-radius: 3px; background: var(--marigold); animation: burst 1.3s var(--ease) .25s both; }
+.celebrate i:nth-of-type(3n) { background: var(--red); }
+.celebrate i:nth-of-type(3n + 1) { background: #38c98a; }
+
+/* Motion */
+@keyframes rise { from { opacity: 0; transform: translateY(20px) rotate(-1.4deg); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes pop { 50% { transform: scale(1.1); } }
+@keyframes turn { to { transform: rotate(1turn); } }
+@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+@keyframes ping { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.35); } }
+@keyframes appear { from { visibility: hidden; } to { visibility: visible; } }
+@keyframes pulse { to { opacity: .5; } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes grow-y { from { transform: scaleY(0); } }
+@keyframes ring { from { stroke-dasharray: 0 100; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(24px) scale(.9); } }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(48px); } }
+@keyframes sheet-out { to { opacity: 0; transform: translateY(48px); } }
+@keyframes drop-in { from { transform: translateY(-110%); } }
+@keyframes drop-board { from { opacity: 0; transform: translateY(-30px) rotate(-3deg); } }
+@keyframes letter { from { opacity: 0; transform: translateY(-42px) scale(1.4) rotate(-14deg); } }
+@keyframes swing { 0% { transform: rotate(-12deg); } 30% { transform: rotate(8deg); } 55% { transform: rotate(-5deg); } 78% { transform: rotate(2.5deg); } 100% { transform: rotate(0); } }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+@keyframes blow { from { opacity: 0; transform: translateY(-6px); } 40% { opacity: 1; } to { opacity: 0; transform: translateY(7px); } }
+@keyframes steam { from { opacity: 0; transform: translateY(7px); } 40% { opacity: 1; } to { opacity: 0; transform: translateY(-9px); } }
+@keyframes drip { 0% { opacity: 0; transform: translateY(-3px) scale(.4); } 40% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(13px); } }
+@keyframes wobble { from { transform: rotate(-30deg); } to { transform: rotate(50deg); } }
+@keyframes blink { 50% { opacity: .2; } }
+@keyframes twinkle { 50% { transform: scale(.65) rotate(45deg); } }
+@keyframes slosh { 50% { transform: translate(-2px, 1.5px); } }
+@keyframes float { from { opacity: 0; transform: translateY(9px); } 30% { opacity: 1; } to { opacity: 0; transform: translateY(-16px); } }
+@keyframes slam { 0% { opacity: 0; transform: scale(2.8) rotate(-32deg); } 13% { opacity: 1; transform: scale(.92) rotate(-9deg); } 20%, 82% { opacity: 1; transform: scale(1) rotate(-11deg); } 100% { opacity: 0; transform: scale(1.05) rotate(-11deg); } }
+@keyframes rays { 0% { opacity: 0; transform: scale(.3); } 18% { opacity: .9; transform: scale(1) rotate(10deg); } 78% { opacity: .9; } 100% { opacity: 0; transform: scale(1.08) rotate(45deg); } }
+@keyframes burst { 0% { opacity: 0; transform: rotate(var(--a)) translateY(-70px) scale(.6); } 12% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-230px) scale(1); } }
+@keyframes stamp-on { from { opacity: 0; transform: scale(2.2) rotate(-30deg); } }
+@keyframes thud { 25% { transform: translateY(5px); } 55% { transform: translateY(-3px); } 80% { transform: translateY(1px); } }
+
+::view-transition-old(root) { animation: fade-out 110ms ease-out both; }
+::view-transition-new(root) { animation: fade-in 220ms var(--ease) both; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Screens: boards are hung one after another, then their numbers fill in */
+  .view.enter > :not(.cards), .view.enter > .cards > * { animation: rise var(--slow) var(--spring) both; }
+  .view.enter > :nth-child(3), .view.enter > .cards > :nth-child(2) { animation-delay: 55ms; }
+  .view.enter > :nth-child(4), .view.enter > .cards > :nth-child(3) { animation-delay: 110ms; }
+  .view.enter > :nth-child(n + 5), .view.enter > .cards > :nth-child(n + 4) { animation-delay: 165ms; }
+  .view.enter .meter > span, .view.enter .score-bar i { animation: grow-x .7s var(--ease) .2s both; }
+  .view.enter .ring-value { animation: ring .9s var(--ease) .2s both; }
+  .view.enter .month i { animation: grow-y .6s var(--spring) .2s both; }
+  .view.enter .stamp { animation: stamp-on .45s var(--spring) .5s both; }
+  .steps .now .dot { animation: bob 1.5s ease-in-out infinite; }
+  /* The shop front */
+  .awning { animation: drop-in .55s var(--spring) both; }
+  .board { animation: drop-board .6s var(--spring) .15s both; }
+  .board .rays { animation: turn 60s linear infinite; }
+  .hero h1 span span { animation: letter .6s var(--spring) both; animation-delay: calc(.35s + var(--i) * 65ms); }
+  .mark .tick { animation: draw .6s var(--ease) 1s both; }
+  .in-room .hero h1 span span, .in-room .board, .in-room .awning { animation: none; }
+  .art-tile { animation: swing 1.3s var(--ease) .7s both; }
+  .covers li:nth-child(2) .art-tile { animation-delay: .8s; }
+  .covers li:nth-child(3) .art-tile { animation-delay: .9s; }
+  .covers li:nth-child(4) .art-tile { animation-delay: 1s; }
+  .covers li:nth-child(5) .art-tile { animation-delay: 1.1s; }
+  /* Appliances at work */
+  .art.live .air path { animation: blow 1.3s linear infinite; }
+  .art.live .air path:nth-child(2) { animation-delay: .43s; }
+  .art.live .air path:nth-child(3) { animation-delay: .86s; }
+  .art.live .steam path { animation: steam 2s linear infinite; }
+  .art.live .steam path:nth-child(2) { animation-delay: 1s; }
+  .art.live .drum { animation: turn 2.4s linear infinite; }
+  .art.live .drip { animation: drip 1.5s ease-in infinite; }
+  .art.live .needle { animation: wobble 1.7s ease-in-out infinite alternate; }
+  .art.live .lamp { animation: blink 1.8s steps(1) infinite; }
+  .art.live .spark { animation: twinkle 2.2s ease-in-out infinite; }
+  .art.live .wave { animation: slosh 1.6s ease-in-out infinite; }
+  .art.live .bubbles circle { animation: float 2.2s linear infinite; }
+  .art.live .bubbles circle:nth-child(2) { animation-delay: 1.1s; }
+  /* Messages */
+  .toast { animation: toast-in var(--slow) var(--spring); }
+  .thumbs img, .found > li { animation: rise var(--slow) var(--spring) both; }
+  dialog.sheet[open], dialog.viewer[open] { animation: sheet-in var(--slow) var(--spring); }
+  dialog.sheet.closing { animation: sheet-out var(--base) var(--ease) forwards; }
+  body.thud main { animation: thud .35s ease-out .25s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .recorder.live button.mic::after, .skeleton i, .toggle button { animation: none !important; }
+  .menu .pill { transition: none; }
+  .celebrate i, .celebrate .rays { display: none; }
+  .celebrate .slam { animation: fade-in var(--base); transform: rotate(-11deg); }
+  * { scroll-behavior: auto !important; }
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+</style>
+<style>
+/* The guide's own layout, on top of the app's signboard styles above. */
+:root { --live-shadow: 0 8px 0 var(--depth); }
+html { scroll-padding: 100px 0 24px; }
+body.guide { max-width: 980px; }
+.guide h2.section { margin: 38px 0 16px; }
+.guide section:first-of-type h2.section { margin-top: 26px; }
+.lead { max-width: 56ch; margin: 0 auto 18px; font-size: 1.125rem; text-align: center; text-wrap: pretty; }
+.intro { max-width: 62ch; margin: -4px 0 18px; }
+.cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 0 22px; }
+.cta .button { flex: 1 1 220px; max-width: 320px; }
+.hero .chip { font-size: .875rem; }
+
+.qr-box { flex: none; width: 148px; height: 148px; padding: 4px; border: 2.5px solid var(--black); border-radius: 14px; background: #fff; }
+.qr-box svg { display: block; width: 100%; height: 100%; }
+.url { font-family: var(--sign); font-weight: 800; overflow-wrap: anywhere; }
+
+.award .seal { display: grid; flex: none; place-items: center; width: 62px; height: 62px; border: 2.5px solid var(--black); border-radius: 50%; background: #fff; color: var(--green); }
+.award .seal .icon { width: 36px; height: 36px; stroke-width: 2.2; }
+
+.boards { display: grid; gap: 22px; }
+.boards > .card { margin: 0; }
+@media (min-width: 720px) { .boards.two { grid-template-columns: 1fr 1fr; } }
+.card h3.head { display: flex; align-items: center; gap: 10px; font-size: 1.1875rem; }
+.card > h3.head:first-child {
+  margin: -16px -16px 14px; padding: 11px 16px 10px; border-bottom: 2.5px solid var(--outline); border-radius: 15.5px 15.5px 0 0;
+  background: linear-gradient(to top, transparent 4px, rgb(255 255 255 / .55) 4px 6px, transparent 6px) var(--band); color: var(--band-ink);
+}
+.num { display: inline-grid; flex: none; place-items: center; width: 34px; height: 34px; padding-top: 3px; border: 2.5px solid var(--black); border-radius: 50%; background: #fff; color: var(--black); font-size: 1.0625rem; line-height: 1; }
+
+/* Button and tab names, as they look in the app */
+.k {
+  padding: 0 .45em; border: 1.5px solid var(--black); border-radius: 7px; background: var(--marigold); color: var(--black);
+  box-shadow: 0 2px 0 var(--marigold-deep); font-family: var(--sign); font-weight: 800; font-size: .95em; line-height: 1.6;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.tn {
+  padding: 0 .55em; border: 1.5px solid var(--black); border-radius: 999px; background: #fff; color: var(--black);
+  font-family: var(--sign); font-weight: 800; font-size: .95em; line-height: 1.6; white-space: nowrap;
+}
+.tn .icon { width: 1.05em; height: 1.05em; margin-right: 3px; }
+
+ol.do { margin: 0 0 14px; padding: 0; list-style: none; counter-reset: do; }
+ol.do > li { position: relative; min-height: 30px; padding: 1px 0 13px 40px; line-height: 1.6; counter-increment: do; }
+ol.do > li::before {
+  content: counter(do); position: absolute; top: 1px; left: 0; display: grid; place-items: center; width: 27px; height: 27px; padding-top: 2px;
+  border: 2px solid var(--black); border-radius: 50%; background: var(--marigold); color: var(--black); font-family: var(--sign); font-weight: 800; font-size: .875rem; line-height: 1;
+}
+ol.do > li:not(:last-child)::after { content: ""; position: absolute; top: 32px; bottom: 2px; left: 12.5px; border-left: 2px solid var(--line-strong); }
+
+.say { position: relative; margin: 2px 0 14px; padding: 11px 14px 12px 56px; border: 2.5px solid var(--black); border-radius: 16px; background: var(--accent-soft); color: var(--accent-ink); }
+.say > .icon { position: absolute; top: 14px; left: 12px; width: 32px; height: 32px; padding: 5px; border: 2px solid var(--black); border-radius: 50%; background: var(--red); color: #fff; }
+.say small { display: block; font-family: var(--sign); font-weight: 800; font-size: .8125rem; }
+.say q { display: block; font-size: 1.0625rem; line-height: 1.45; }
+
+.who-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.whochip { display: inline-flex; align-items: center; gap: 8px; padding: 3px 6px 3px 3px; border: 2px solid var(--black); border-radius: 999px; background: var(--surface-2); color: var(--ink); font-family: var(--sign); font-weight: 800; font-size: .9375rem; }
+.whochip .avatar { width: 30px; height: 30px; padding-top: 2px; border-width: 2px; font-size: .9375rem; }
+.device { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 0; border-radius: 999px; background: var(--black); color: #fff; font-size: .75rem; line-height: 1.7; }
+.device .icon { width: 13px; height: 13px; }
+.then { color: var(--muted); font-family: var(--sign); font-weight: 800; }
+
+.step-body { display: grid; gap: 20px; }
+@media (min-width: 760px) { .step-body { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } }
+.step-body .note { margin: 0 0 12px; }
+.step-body details { margin: 0; }
+.step-foot { display: flex; justify-content: flex-end; margin-top: 16px; }
+button.done-btn[aria-pressed="true"] { --face: var(--green); --edge: var(--green-deep); --label: #fff; }
+.card.step.is-done { box-shadow: 0 0 0 4px var(--green), 0 9px 0 4px var(--depth); }
+.done-stamp { position: absolute; top: -20px; right: -4px; z-index: 4; width: 96px; height: 96px; border-radius: 50%; background: var(--surface); }
+.done-stamp .stamp { width: 100%; height: 100%; }
+html:not(.js) .done-btn, html:not(.js) .tracker-foot { display: none; }
+
+.tracker {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; margin: 0 -16px 24px; padding: 12px 10px 8px;
+  border-bottom: 3px solid var(--marigold); background: var(--wall) radial-gradient(var(--wall-dot) 1.2px, transparent 1.8px) 0 0 / 16px 16px;
+}
+.tracker .steps { margin: 0; }
+.tracker .steps .now { color: var(--wall-ink); }
+.tracker .steps a.dot { color: var(--ink); text-decoration: none; }
+.tracker .steps .done a.dot { color: #fff; }
+.tracker .steps .now a.dot { color: var(--black); }
+.tracker-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 20px 0 0; padding: 0 4px; font-family: var(--sign); font-weight: 800; }
+.tracker-foot button { margin: 0 0 3px; }
+
+/* A small phone screen that shows where to tap */
+.screen {
+  position: relative; width: 100%; max-width: 310px; margin: 0 auto; padding: 10px 10px 12px; overflow: hidden; pointer-events: none;
+  border: 3.5px solid var(--black); border-radius: 30px; box-shadow: var(--live-shadow); color: var(--wall-ink); font-size: .875rem; line-height: 1.4;
+  background: var(--wall) radial-gradient(var(--wall-dot) 1.2px, transparent 1.8px) 0 0 / 16px 16px;
+}
+.screen-top { display: flex; align-items: center; gap: 9px; margin: -10px -10px 12px; padding: 9px 14px 7px; border-bottom: 3px solid var(--marigold); background: var(--bar); color: #fff; }
+.screen-top .avatar { width: 30px; height: 30px; padding-top: 2px; border-width: 2px; box-shadow: 0 0 0 2px var(--marigold); font-size: .9375rem; }
+.screen-top .who { display: grid; flex: 1; min-width: 0; line-height: 1.15; }
+.screen-top .who b { font-family: var(--sign); font-size: 1rem; }
+.screen-top .who span { color: #ffe9bd; font-size: .6875rem; }
+.screen .card { margin: 0 0 10px; padding: 12px; border-width: 2px; box-shadow: 0 4px 0 var(--depth); }
+.screen .card:last-child { margin-bottom: 4px; }
+.screen .card > .band:first-child {
+  margin: -12px -12px 10px; padding: 7px 12px 5px; border-bottom: 2px solid var(--outline); border-radius: 16px 16px 0 0;
+  background: var(--band); color: var(--band-ink); font-family: var(--sign); font-weight: 800; font-size: 1rem;
+}
+.screen .card p { margin: 0 0 8px; }
+.screen button, .screen .button { min-height: 36px; margin: 0 0 3px; padding: 4px 10px 2px; border-width: 2px; border-radius: 10px; box-shadow: 0 3px 0 var(--edge); font-size: .875rem; }
+.screen .hit { position: relative; display: grid; }
+.screen .toggle { margin-top: 6px; gap: 8px; }
+.screen .toggle button { --edge: var(--line-strong); border-color: var(--line-strong); }
+.screen .toggle button.picked { --face: var(--green); --edge: var(--green-deep); --label: #fff; border-color: var(--black); }
+.screen .fake { display: block; min-height: 36px; padding: 7px 10px 5px; border: 2px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.screen .code { display: block; margin: 0; font-size: 1.75rem; line-height: 1.15; letter-spacing: .16em; }
+.screen .chip { font-size: .6875rem; }
+.screen q { display: block; margin: 5px 0 2px; color: var(--muted); font-size: .8125rem; }
+.screen .meter { height: 12px; }
+.screen .meter > span { display: block; height: 100%; }
+.screen .pair-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.screen .identity { margin-bottom: 8px; }
+.screen .tile-icon { width: 44px; height: 44px; border-width: 2px; border-radius: 11px; }
+.screen .art-tile { width: 56px; border-width: 2px; border-radius: 13px; box-shadow: 0 3px 0 var(--depth); }
+.screen .score-bar { height: 13px; margin-top: 8px; }
+.screen .facts { gap: 2px 12px; font-size: .8125rem; }
+.screen .facts dd { font-size: .9375rem; }
+.screen .stamp { width: 78px; height: 78px; }
+.screen .stamp-row { margin: -6px 0 2px; }
+.screen .steps { margin: 8px 0 0; }
+.screen .steps li { gap: 4px; font-size: .625rem; }
+.screen .steps .dot { width: 24px; height: 24px; border-width: 2px; font-size: .6875rem; }
+.screen .steps li::before { top: 9px; height: 5px; }
+.screen .steps .dot .icon { width: 12px; height: 12px; }
+.screen .countdown { margin: 0 0 10px; padding: 7px 9px; }
+.screen .countdown b { font-size: .875rem; }
+.screen .countdown .meter { height: 10px; }
+.screen .countdown .meter > span { width: 92%; }
+.screen .note { margin: 0 0 8px; padding: 9px 10px; font-size: .8125rem; }
+.screen .toast { justify-content: center; margin-top: 8px; padding: 9px 12px 7px; border-width: 2px; font-size: .875rem; }
+.screen .group { margin: 0 auto 10px; padding: 3px 22px 1px; font-size: .875rem; }
+.screen .person { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 8px 10px; border: 2px solid var(--outline); border-radius: 15px; background: var(--surface); box-shadow: 0 4px 0 var(--depth); }
+.screen .person .avatar { width: 40px; height: 40px; font-size: 1.125rem; }
+.screen .person b { display: block; font-family: var(--sign); font-size: 1rem; line-height: 1.15; }
+.screen .person small { display: block; color: var(--muted); font-size: .75rem; line-height: 1.3; }
+.screen .tick-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 7px; font-size: .8125rem; line-height: 1.35; }
+.screen .tick-box { display: grid; flex: none; place-items: center; width: 20px; height: 20px; border: 2px solid var(--black); border-radius: 6px; background: var(--green); color: #fff; }
+.screen .tick-box .icon { width: 13px; height: 13px; stroke-width: 3.4; }
+.screen .timeline::before { top: 16px; }
+.screen .timeline .scene { display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; font-family: var(--sign); font-weight: 800; font-size: .6875rem; }
+.screen .timeline .scene i { display: grid; place-items: center; width: 34px; height: 34px; border: 2.5px solid var(--line-strong); border-radius: 50%; background: var(--surface); font-style: normal; }
+.screen .timeline .scene.on i { border-color: var(--black); background: var(--marigold); box-shadow: 0 3px 0 var(--marigold-deep); color: var(--black); }
+.screen .timeline .scene.on i .icon { width: 18px; height: 18px; stroke-width: 3; }
+.hand { position: absolute; top: 54%; left: 58%; z-index: 3; width: 40px; height: 40px; margin-left: -18px; filter: drop-shadow(0 3px 0 rgb(0 0 0 / .25)); }
+
+/* The two devices for the walkthrough */
+.devices { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto 14px; }
+.devices .l { stroke: var(--black); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.devices .shell { fill: #fff; }
+.devices .base { fill: var(--marigold); }
+.devices .glass { fill: var(--wall); }
+.devices .tab { fill: var(--cream); }
+.devices .link { fill: none; stroke: var(--red); stroke-width: 3.5; stroke-dasharray: 7 7; stroke-linecap: round; }
+.devices text { font-family: var(--sign); font-weight: 800; text-anchor: middle; }
+
+/* Who's who */
+.cast { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.member { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 2.5px solid var(--outline); border-radius: var(--radius); background: var(--surface); box-shadow: 0 5px 0 var(--depth); color: var(--ink); }
+.member .avatar { width: 52px; height: 52px; font-size: 1.5rem; }
+.member b { display: block; font-family: var(--sign); font-size: 1.1875rem; line-height: 1.2; }
+.member span.about { display: block; color: var(--board-muted); font-size: .875rem; line-height: 1.35; }
+.others { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; }
+.others .avatar { width: 32px; height: 32px; padding-top: 2px; border-width: 2px; font-size: .9375rem; }
+.others p { flex: 1 1 260px; margin: 0; color: var(--muted); font-size: .9375rem; }
+
+.faq details.card { margin: 0 0 14px; }
+.faq details.card > p, .faq details.card > ul { margin: 4px 0; }
+.faq summary { color: var(--ink); }
+.know { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 720px) { .know { grid-template-columns: 1fr 1fr; } }
+.know li { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 2.5px solid var(--outline); border-radius: 17px; background: var(--surface); box-shadow: 0 5px 0 var(--depth); color: var(--ink); }
+.know li > span:first-child { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border: 2.5px solid var(--black); border-radius: 50%; background: var(--marigold); color: var(--black); }
+.know li .icon { width: 23px; height: 23px; }
+.know li > span:last-child { line-height: 1.4; }
+.guide .toasts { bottom: calc(18px + env(safe-area-inset-bottom)); }
+.foot { margin: 34px 0 0; text-align: center; }
+.foot .button { min-width: min(100%, 300px); }
+.foot p { color: var(--muted); font-size: .875rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hang.settle { animation: hang .7s var(--spring) both; }
+  .done-stamp { animation: stamp-on .45s var(--spring) both; }
+  .screen .hand { animation: hand 4.2s var(--ease) infinite; }
+  .screen .hit > button, .screen .hit > .button { animation: push 4.2s ease infinite; }
+  .screen .hit > button.picked { animation: push 4.2s ease infinite, pick 4.2s steps(1) infinite; }
+  .screen .after { animation: after 4.2s ease infinite; }
+  .screen .after-stamp { animation: after-stamp 4.2s ease infinite; }
+  .screen .fill-up > span { animation: fill-up 4.2s var(--ease) infinite; }
+}
+@keyframes hang { from { transform: translateY(22px) rotate(-1.3deg); } }
+@keyframes hand {
+  0% { opacity: 0; transform: translate(34px, 44px); } 16% { opacity: 1; }
+  36% { transform: translate(0, 0) scale(1); } 43% { transform: translate(-1px, -2px) scale(.84); } 52% { transform: translate(0, 0) scale(1); }
+  84% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(34px, 44px); }
+}
+@keyframes push { 0%, 37%, 52%, 100% { translate: none; box-shadow: 0 3px 0 var(--edge); } 43% { translate: 0 3px; box-shadow: 0 0 0 var(--edge); } }
+@keyframes pick { 0%, 42.9% { background: var(--surface); color: var(--ink); border-color: var(--line-strong); } 43%, 100% { background: var(--green); color: #fff; border-color: var(--black); } }
+@keyframes after { 0%, 44% { transform: none; } 52% { transform: scale(1.09); } 62%, 100% { transform: none; } }
+@keyframes after-stamp { 0%, 45% { opacity: 0; transform: scale(2.1) rotate(-30deg); } 55%, 100% { opacity: 1; transform: rotate(-12deg); } }
+@keyframes fill-up { 0%, 46% { width: 40%; } 66%, 100% { width: 70%; } }
+
+@media print { .tracker { position: static; } .hand { display: none; } }
+
+</style>
+</head>
+<body class="home guide">
+<script>document.documentElement.classList.add('js');</script>
+
+<header class="hero">
+  <div class="awning" aria-hidden="true"></div>
+  <div class="board">
+    <div class="rays" aria-hidden="true"></div>
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle class="rim" cx="32" cy="32" r="30"/><circle class="studs" cx="32" cy="32" r="26"/><circle class="face" cx="32" cy="32" r="21.5"/><path class="tick" d="M22 33l7 7 13-14" pathLength="1"/></svg>
+    <h1 aria-label="SureHand"><span aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">u</span><span style="--i:2">r</span><span style="--i:3">e</span></span><span aria-hidden="true"><span style="--i:4">H</span><span style="--i:5">a</span><span style="--i:6">n</span><span style="--i:7">d</span></span></h1>
+    <p class="tagline">How to use the demo</p>
+    <span class="chip">Demo · sample data</span>
+  </div>
+</header>
+
+<main>
+  <ul class="covers">
+    <li class="t-ac"><span class="art-tile"><svg class="art art-ac live" viewBox="0 0 96 96" aria-hidden="true">
+    <rect class="l body" x="5" y="12" width="86" height="40" rx="12"/>
+    <path class="trade" d="M6.600 37h82.800v5a8.400 8.400 0 0 1-8.400 8.400H15A8.400 8.400 0 0 1 6.600 42z"/>
+    <path class="l none" d="M5 37h86"/>
+    <rect class="ink" x="18" y="41.500" width="60" height="4.500" rx="2.250"/>
+    <circle class="l pop lamp" cx="77" cy="24" r="4.500"/>
+    <path class="glint" d="M14 21h26"/>
+    <g class="air">
+      <path d="M26 60q-6 7 0 13t0 13"/><path d="M48 60q-6 8 0 15t0 15"/><path d="M70 60q6 7 0 13t0 13"/>
+    </g></svg></span><span>AC</span></li>
+    <li class="t-geyser"><span class="art-tile"><svg class="art art-geyser live" viewBox="0 0 96 96" aria-hidden="true">
+    <path class="pipe" d="M37 74v12M59 74v12"/>
+    <rect class="l trade" x="31" y="84" width="12" height="8" rx="2.500"/>
+    <rect class="l water" x="53" y="84" width="12" height="8" rx="2.500"/>
+    <path class="pipe" d="M74 61h9v7"/>
+    <rect class="l body" x="21" y="4" width="54" height="72" rx="17"/>
+    <rect class="trade" x="22.600" y="30" width="50.800" height="21"/>
+    <path class="l none" d="M21 30h54M21 51h54"/>
+    <circle class="l body" cx="48" cy="40.500" r="12"/>
+    <path class="l none needle" d="M48 40.500l6-6" style="transform-box:view-box;transform-origin:48px 40.5px"/>
+    <circle class="l pop lamp" cx="48" cy="63" r="4.500"/>
+    <path class="glint" d="M29 18q2-8 11-9"/>
+    <g class="steam"><path d="M83 36q7-5 1-11t3-11"/><path d="M13 36q-7-5-1-11t-3-11"/></g>
+    <path class="l water drip" d="M83 70c2.600 3.200 3.800 5 3.800 6.800a3.800 3.800 0 0 1-7.600 0c0-1.800 1.200-3.600 3.800-6.800z"/></svg></span><span>Geyser</span></li>
+    <li class="t-washer"><span class="art-tile"><svg class="art art-washer live" viewBox="0 0 96 96" aria-hidden="true">
+    <rect class="l body" x="13" y="6" width="70" height="84" rx="13"/>
+    <path class="l none" d="M13 28h70"/>
+    <circle class="l trade" cx="26" cy="17" r="5"/><circle class="l pop" cx="40" cy="17" r="5"/>
+    <rect class="l soft" x="53" y="13" width="22" height="8" rx="4"/>
+    <circle class="l trade" cx="48" cy="59" r="25"/><circle class="l water" cx="48" cy="59" r="17"/>
+    <g class="drum" style="transform-box:view-box;transform-origin:48px 59px">
+      <path class="pop" d="M37 55c4-8 14-6 13 1s-11 9-13-1z"/>
+      <path class="trade" d="M50 66c4-6 13-2 9 3s-12 3-9-3z"/>
+      <circle class="body" cx="57" cy="50" r="4"/>
+    </g>
+    <path class="glint" d="M36 51q3-8 11-9"/>
+    <g class="bubbles"><circle class="l water" cx="86" cy="62" r="5"/><circle class="l water" cx="90" cy="46" r="3"/></g></svg></span><span>Washing machine</span></li>
+    <li class="t-purifier"><span class="art-tile"><svg class="art art-purifier live" viewBox="0 0 96 96" aria-hidden="true">
+    <rect class="l body" x="19" y="4" width="58" height="61" rx="13"/>
+    <rect class="l soft" x="27" y="12" width="42" height="31" rx="9"/>
+    <path class="water wave" d="M28.500 28q10-6 19.500 0t19.500 0v8a6 6 0 0 1-6 6h-27a6 6 0 0 1-6-6z"/>
+    <circle class="l pop" cx="48" cy="54" r="5"/>
+    <path class="l none" d="M48 65v4"/>
+    <path class="l water drip" d="M48 69c2.600 3.200 3.800 5 3.800 6.800a3.800 3.800 0 0 1-7.600 0c0-1.800 1.200-3.600 3.800-6.800z"/>
+    <path class="l body" d="M34 79h28l-3.500 13a3 3 0 0 1-2.900 2.200H40.400a3 3 0 0 1-2.900-2.200z"/>
+    <path class="water" d="M39.500 85h17l-1.800 6.600H41.300z"/></svg></span><span>Water purifier</span></li>
+    <li class="t-fridge"><span class="art-tile"><svg class="art art-fridge live" viewBox="0 0 96 96" aria-hidden="true">
+    <path class="l none" d="M32 90v4M64 90v4"/>
+    <rect class="l trade" x="21" y="3" width="54" height="88" rx="13"/>
+    <path class="l none" d="M21 36h54"/>
+    <rect class="l body" x="29" y="12" width="7" height="17" rx="3.500"/>
+    <rect class="l body" x="29" y="43" width="7" height="23" rx="3.500"/>
+    <path class="l pop" d="M51 48l15 2-1.800 12-15-2z"/>
+    <path class="frost spark" d="M57 10v18M48 19h18M50.600 12.600l12.800 12.800M63.400 12.600L50.600 25.400" style="transform-box:view-box;transform-origin:57px 19px"/>
+    <path class="glint" d="M67 70v10"/></svg></span><span>Refrigerator</span></li>
+  </ul>
+
+  <p class="lead">SureHand is a demo app for appliance repair workers in Pune. A worker shows what they can already do, learns the next skill from a proven worker, and gets job offers for it.</p>
+  <div class="cta">
+    <a class="button big" href="https://surehand-six.vercel.app" target="_blank" rel="noopener">Open SureHand <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12h15M13.500 6l6 6-6 6"/></svg></a>
+    <a class="button secondary big" href="#walkthrough">See the walkthrough</a>
+  </div>
+
+  <div class="card share">
+    <div>
+      <h2>On your phone</h2>
+      <p class="muted">Scan this with your camera, or type the address.</p>
+      <p class="url"><a href="https://surehand-six.vercel.app" target="_blank" rel="noopener">surehand-six.vercel.app</a></p>
+    </div>
+    <div class="qr-box" role="img" aria-label="QR code that opens surehand-six.vercel.app"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#000000" d="M1 1.5h7m3 0h1m3 0h1m3 0h2m2 0h7M1 2.5h1m5 0h1m1 0h4m1 0h1m3 0h3m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h1m3 0h1m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h1m1 0h3m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m3 0h2m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h1m2 0h1m1 0h3m2 0h1m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 8.5h2m4 0h1m1 0h1m2 0h1M1 9.5h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m3 0h2m1 0h2m3 0h1m2 0h1M1 10.5h2m1 0h1m5 0h1m3 0h1m1 0h3m3 0h2m2 0h1m2 0h1M1 11.5h1m2 0h4m1 0h1m3 0h1m1 0h5m1 0h1m2 0h2m1 0h3M1 12.5h4m1 0h1m5 0h1m1 0h2m1 0h4m1 0h1m5 0h1M7 13.5h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2M2 14.5h1m5 0h1m1 0h4m1 0h2m1 0h1m2 0h3m2 0h1m2 0h1M1 15.5h2m1 0h1m1 0h2m1 0h2m2 0h2m8 0h1m2 0h1m1 0h2M1 16.5h1m2 0h2m3 0h5m2 0h1m1 0h3m3 0h1m1 0h1m1 0h1M4 17.5h2m1 0h2m2 0h1m1 0h1m3 0h2m1 0h5m1 0h1m1 0h2M2 18.5h1m2 0h1m2 0h1m1 0h1m2 0h2m1 0h2m3 0h3m2 0h2m1 0h1M1 19.5h1m2 0h2m1 0h3m1 0h1m3 0h3m4 0h1m1 0h2m2 0h2M2 20.5h1m1 0h1m1 0h1m2 0h2m1 0h4m1 0h2m3 0h2m2 0h1m1 0h1M1 21.5h1m1 0h3m1 0h2m2 0h2m2 0h5m1 0h5M9 22.5h3m3 0h2m4 0h1m3 0h1m1 0h3M1 23.5h7m3 0h1m2 0h1m2 0h2m1 0h2m1 0h1m1 0h2m1 0h2M1 24.5h1m5 0h1m2 0h1m1 0h1m3 0h1m1 0h1m2 0h1m3 0h2m2 0h1M1 25.5h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h1m2 0h5m2 0h1M1 26.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h2m6 0h1m1 0h1M1 27.5h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h1m1 0h2m3 0h3m2 0h1M1 28.5h1m5 0h1m5 0h4m1 0h4m3 0h1m2 0h1M1 29.5h7m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m1 0h2m1 0h2"/></svg>
+</div>
+  </div>
+
+  <section>
+    <h2 class="section"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l2.600 5.300 5.900.9-4.300 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.300-4.100 5.900-.9z"/></svg> What SureHand does</h2>
+    <ol class="how">
+      <li><span><svg class="icon icon-mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3h0a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3v-5a3 3 0 0 1 3 -3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/></svg></span><div><strong>Show your work</strong><p>Say it, type it or add photos. The app lists the skills it finds and you confirm each one.</p></div></li>
+      <li><span><svg class="icon icon-lesson" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg></span><div><strong>Learn the next skill</strong><p>Read a short lesson, pass a quiz, then join real jobs with a proven worker.</p></div></li>
+      <li><span><svg class="icon icon-approve" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.800V11c0 4.500-3 8.200-7 10-4-1.800-7-5.500-7-10V5.800zM8.800 11.800l2.300 2.300 4.200-4.400"/></svg></span><div><strong>Get verified jobs</strong><p>An assessor approves you. You are paid once the customer says the repair worked and the contractor releases the money.</p></div></li>
+    </ol>
+    <div class="award" style="margin-top:22px">
+      <span class="seal"><svg class="icon icon-approve" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.800V11c0 4.500-3 8.200-7 10-4-1.800-7-5.500-7-10V5.800zM8.800 11.800l2.300 2.300 4.200-4.400"/></svg></span>
+      <p>The AI reads what you show. The app's own rules make every decision. A person approves anything about safety or money.</p>
+    </div>
+  </section>
+
+  <section id="get-in">
+    <h2 class="section"><svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12h15M13.500 6l6 6-6 6"/></svg> Get in</h2>
+    <div class="boards two">
+      <article class="card hang">
+        <h3 class="head"><span class="num">1</span> Start a demo</h3>
+        <p>On your laptop, open SureHand and press <span class="k">Start a demo</span>. You get a room of your own with a six-letter code.</p>
+        <div class="screen" aria-hidden="true">
+          <div class="card">
+            <div class="band">New demo</div>
+            <p class="muted">Creates a fresh room that only you and your devices use.</p>
+            <span class="hit"><button type="button" tabindex="-1">Start a demo</button><svg class="hand" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 15V5.5a2.5 2.5 0 0 1 5 0V13l1-.2a2.3 2.3 0 0 1 2.7 1.4l.6-.1a2.3 2.3 0 0 1 2.7 1.6h.6a2.3 2.3 0 0 1 2.4 2.5l-.6 5.3c-.4 3.700-3 6.400-7 6.400h-3c-2.600 0-4.300-1-5.800-3.100l-4.900-6.800a2.3 2.3 0 0 1 3.500-2.900L12 20z" fill="#fff" stroke="#231a14" stroke-width="2" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="card after">
+            <span class="muted">Room code (example)</span>
+            <b class="code">KMXQRT</b>
+          </div>
+        </div>
+      </article>
+
+      <article class="card hang">
+        <h3 class="head"><span class="num">2</span> Add your phone</h3>
+        <p>Scan the QR code on the laptop screen. Or open SureHand on the phone, type the code under Join a demo and press <span class="k">Join</span>.</p>
+        <div class="screen" aria-hidden="true">
+          <div class="card">
+            <div class="band">Join a demo</div>
+            <p class="muted">Room code from your other device</p>
+            <p><span class="fake"><b class="code">KMXQRT</b></span></p>
+            <span class="hit"><button type="button" class="secondary" tabindex="-1">Join</button><svg class="hand" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 15V5.5a2.5 2.5 0 0 1 5 0V13l1-.2a2.3 2.3 0 0 1 2.7 1.4l.6-.1a2.3 2.3 0 0 1 2.7 1.6h.6a2.3 2.3 0 0 1 2.4 2.5l-.6 5.3c-.4 3.700-3 6.400-7 6.400h-3c-2.600 0-4.300-1-5.800-3.100l-4.900-6.800a2.3 2.3 0 0 1 3.500-2.900L12 20z" fill="#fff" stroke="#231a14" stroke-width="2" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card hang">
+        <h3 class="head"><span class="num">3</span> Pick who to be</h3>
+        <p>Tap a name and you are signed in. All the people are made up. The ID form asks for a PIN, which is <b>1234</b> for everyone.</p>
+        <div class="screen" aria-hidden="true">
+          <div class="group">Workers</div>
+          <span class="hit">
+            <span class="person"><span class="avatar tone-1" aria-hidden="true">R</span><span><b>Ramesh</b><small>Main story: learns geyser repair</small></span></span>
+            <svg class="hand" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 15V5.5a2.5 2.5 0 0 1 5 0V13l1-.2a2.3 2.3 0 0 1 2.7 1.4l.6-.1a2.3 2.3 0 0 1 2.7 1.6h.6a2.3 2.3 0 0 1 2.4 2.5l-.6 5.3c-.4 3.700-3 6.400-7 6.400h-3c-2.600 0-4.300-1-5.800-3.100l-4.900-6.800a2.3 2.3 0 0 1 3.500-2.900L12 20z" fill="#fff" stroke="#231a14" stroke-width="2" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="person"><span class="avatar tone-0" aria-hidden="true">S</span><span><b>Suresh</b><small>Trains Ramesh, then learns AC</small></span></span>
+        </div>
+      </article>
+
+      <article class="card hang">
+        <h3 class="head"><span class="num">4</span> Switch people</h3>
+        <p>Each browser tab holds one person, so you can be several at once. To become someone else in the same tab, press <span class="k">Log out</span> at the top right.</p>
+        <div class="screen" aria-hidden="true">
+          <div class="screen-top"><span class="avatar tone-1" aria-hidden="true">R</span><span class="who"><b>Ramesh</b><span>Worker</span></span><span class="hit"><button type="button" class="secondary" tabindex="-1"><svg class="icon icon-logout" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15.500 8l4 4-4 4M19.500 12H9"/></svg> Log out</button><svg class="hand" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 15V5.5a2.5 2.5 0 0 1 5 0V13l1-.2a2.3 2.3 0 0 1 2.7 1.4l.6-.1a2.3 2.3 0 0 1 2.7 1.6h.6a2.3 2.3 0 0 1 2.4 2.5l-.6 5.3c-.4 3.700-3 6.400-7 6.400h-3c-2.600 0-4.300-1-5.800-3.100l-4.900-6.800a2.3 2.3 0 0 1 3.500-2.900L12 20z" fill="#fff" stroke="#231a14" stroke-width="2" stroke-linejoin="round"/></svg></span></div>
+          <div class="card">
+            <div class="identity"><span class="avatar tone-1" aria-hidden="true">R</span><div><b>Ramesh</b><br><span class="muted">AC technician · Wakad</span></div></div>
+            <div class="pair-line t-ac"><span class="tile-icon"><svg class="art art-ac live" viewBox="0 0 96 96" aria-hidden="true">
+    <rect class="l body" x="5" y="12" width="86" height="40" rx="12"/>
+    <path class="trade" d="M6.600 37h82.800v5a8.400 8.400 0 0 1-8.400 8.400H15A8.400 8.400 0 0 1 6.600 42z"/>
+    <path class="l none" d="M5 37h86"/>
+    <rect class="ink" x="18" y="41.500" width="60" height="4.500" rx="2.250"/>
+    <circle class="l pop lamp" cx="77" cy="24" r="4.500"/>
+    <path class="glint" d="M14 21h26"/>
+    <g class="air">
+      <path d="M26 60q-6 7 0 13t0 13"/><path d="M48 60q-6 8 0 15t0 15"/><path d="M70 60q6 7 0 13t0 13"/>
+    </g></svg></span><span class="grow"><b>AC</b><br><span class="muted">45 verified jobs</span></span><span class="chip good">Proven</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="people">
+    <h2 class="section"><svg class="icon icon-profile" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg> Who's who</h2>
+    <div class="group">Workers</div>
+    <ul class="cast">
+      <li class="member"><span class="avatar tone-1" aria-hidden="true">R</span><span><b>Ramesh</b><span class="about">AC technician who learns geyser repair. The main story.</span></span></li>
+      <li class="member"><span class="avatar tone-0" aria-hidden="true">S</span><span><b>Suresh</b><span class="about">Geyser technician who teaches Ramesh.</span></span></li>
+    </ul>
+    <div class="others">
+      <span class="avatar tone-2" aria-hidden="true">I</span><span class="avatar tone-3" aria-hidden="true">V</span><span class="avatar tone-4" aria-hidden="true">S</span><span class="avatar tone-3" aria-hidden="true">D</span><span class="avatar tone-1" aria-hidden="true">G</span><span class="avatar tone-3" aria-hidden="true">A</span><span class="avatar tone-1" aria-hidden="true">N</span><span class="avatar tone-5" aria-hidden="true">F</span>
+      <p>Eight more workers (Imran, Vijay, Sanjay, Deepak, Ganesh, Akash, Nilesh and Farhan) show why the app picks one worker and leaves another out.</p>
+    </div>
+    <div class="group">Supervisors</div>
+    <ul class="cast">
+      <li class="member"><span class="avatar tone-5" aria-hidden="true">P</span><span><b>Prakash</b><span class="about">Field assessor. Approves a learner to work alone.</span></span></li>
+      <li class="member"><span class="avatar tone-5" aria-hidden="true">M</span><span><b>Meena</b><span class="about">Approves the skill lists.</span></span></li>
+      <li class="member"><span class="avatar tone-3" aria-hidden="true">J</span><span><b>Joseph</b><span class="about">Approves lessons and quizzes.</span></span></li>
+    </ul>
+    <div class="group">Contractor and customer</div>
+    <ul class="cast">
+      <li class="member"><span class="avatar tone-3" aria-hidden="true">P</span><span><b>Patil</b><span class="about">Contractor. Posts jobs and picks a worker.</span></span></li>
+      <li class="member"><span class="avatar tone-4" aria-hidden="true">K</span><span><b>Kulkarni</b><span class="about">Customer. Lets a learner come along and says if the repair worked.</span></span></li>
+    </ul>
+  </section>
+
+  <section id="walkthrough">
+    <h2 class="section"><svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM18.500 15l.9 2.100 2.100.9-2.100.9-.9 2.100-.9-2.100-2.100-.9 2.100-.9z"/></svg> The walkthrough</h2>
+    <p class="intro">Seven steps take Ramesh from AC technician to a first geyser job. Use a laptop and a phone, and tick each step off as you go.</p>
+
+    <article class="card hang" id="setup">
+      <h3 class="head"><svg class="icon icon-wrench" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 4.500a5 5 0 0 0-4.600 6.900L4.500 16.800a1.900 1.900 0 0 0 2.700 2.700l5.400-5.400a5 5 0 0 0 6.6-6.300L16 11l-3-3 3.2-3.200a5 5 0 0 0-1.700-.3z"/></svg> Before you start</h3>
+      <svg class="devices" viewBox="0 0 380 190" role="img" aria-label="A laptop with four tabs, for Suresh, Prakash, Patil and Kulkarni, and a phone for Ramesh">
+  <rect class="l shell" x="18" y="14" width="236" height="144" rx="14"/>
+  <rect class="l glass" x="30" y="26" width="212" height="120" rx="7"/>
+  <rect class="l tab" x="38" y="38" width="44" height="30" rx="8"/><circle class="l" cx="60" cy="53" r="10" style="fill:var(--green)"/><text x="60" y="57.5" font-size="12" fill="#fff">S</text><rect class="l tab" x="89" y="38" width="44" height="30" rx="8"/><circle class="l" cx="111" cy="53" r="10" style="fill:var(--marigold)"/><text x="111" y="57.5" font-size="12" fill="#fff">P</text><rect class="l tab" x="140" y="38" width="44" height="30" rx="8"/><circle class="l" cx="162" cy="53" r="10" style="fill:#5b45b5"/><text x="162" y="57.5" font-size="12" fill="#fff">P</text><rect class="l tab" x="191" y="38" width="44" height="30" rx="8"/><circle class="l" cx="213" cy="53" r="10" style="fill:#b3245e"/><text x="213" y="57.5" font-size="12" fill="#fff">K</text>
+  <text x="136" y="104" font-size="12" fill="#fff">ROOM CODE</text>
+  <text x="136" y="132" font-size="26" fill="#ffd45c" letter-spacing="4">KMXQRT</text>
+  <path class="l base" d="M4 158h264l-14 18H18z"/>
+  <path class="link" d="M258 80q22-26 44-8"/>
+  <rect class="l shell" x="298" y="40" width="72" height="142" rx="16"/>
+  <rect class="l glass" x="306" y="54" width="56" height="112" rx="8"/>
+  <circle class="l" cx="334" cy="96" r="18" style="fill:var(--blue)"/>
+  <text x="334" y="103" font-size="20" fill="#fff">R</text>
+  <text x="334" y="138" font-size="11" fill="#fff">Ramesh</text>
+</svg>
+      <ol class="do">
+        <li>On the laptop, press <span class="k">Start a demo</span>.</li>
+        <li>On the phone, scan the QR code and tap <b>Ramesh</b>.</li>
+        <li>On the phone, open <span class="tn"><svg class="icon icon-demo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M13.5 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M5.5 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/></svg>Demo</span>, press <span class="k">Prepare the walkthrough</span> and confirm. This marks Ramesh's quiz as passed and books two training visits.</li>
+        <li>On the laptop, tap <b>Suresh</b>. Then open <span class="tn"><svg class="icon icon-demo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M13.5 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M5.5 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/></svg>Demo</span>, press <span class="k">Log in as someone else in a new tab</span> and sign in as <b>Prakash</b>. Do the same for <b>Patil</b> and <b>Kulkarni</b>.</li>
+      </ol>
+      <p class="muted">Keep the laptop tabs in that order. You will use them from left to right.</p>
+    </article>
+
+    <nav class="tracker" aria-label="Walkthrough steps">
+      <ol class="steps">
+        <li class="now"><a class="dot" href="#s1" aria-label="Step 1">1</a><span class="step-label">Show</span></li>
+        <li><a class="dot" href="#s2" aria-label="Step 2">2</a><span class="step-label">Learn</span></li>
+        <li><a class="dot" href="#s3" aria-label="Step 3">3</a><span class="step-label">Train</span></li>
+        <li><a class="dot" href="#s4" aria-label="Step 4">4</a><span class="step-label">Approve</span></li>
+        <li><a class="dot" href="#s5" aria-label="Step 5">5</a><span class="step-label">Post</span></li>
+        <li><a class="dot" href="#s6" aria-label="Step 6">6</a><span class="step-label">Work</span></li>
+        <li><a class="dot" href="#s7" aria-label="Step 7">7</a><span class="step-label">Pay</span></li>
+      </ol>
+    </nav>
+
+    <div class="boards cards walk" style="grid-template-columns:minmax(0,1fr)">
+
+      <article class="card step hang" id="s1" data-step="1">
+        <h3 class="head"><span class="num">1</span> Show some work</h3>
+        <div class="who-row"><span class="whochip"><span class="avatar tone-1" aria-hidden="true">R</span>Ramesh <span class="device"><svg class="icon icon-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM11 18.5h2"/></svg>phone</span></span></div>
+        <div class="step-body">
+          <div>
+            <ol class="do">
+              <li>Open <span class="tn"><svg class="icon icon-add" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 8v8M8 12h8"/></svg>Add work</span>.</li>
+              <li>Press the red mic, read the note below aloud, then press it again to stop. Or press <span class="k">Use the sample note</span>.</li>
+              <li>Press <span class="k">Read my work</span>.</li>
+              <li>Press <span class="k">Yes</span> or <span class="k">No</span> on every skill found, then <span class="k">Save</span>. Nothing is saved before that.</li>
+            </ol>
+            <div class="say"><svg class="icon icon-mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3h0a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3v-5a3 3 0 0 1 3 -3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/></svg><small>Say or type this</small><q>The AC was not cooling. I switched off the main supply first, checked the capacitor with a multimeter, and fixed a loose earth wire.</q></div>
+            <div class="note good"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><b>You should see:</b> the geyser match go from 40% to 70%. Each skill shows the words that prove it.</div></div>
+            <div class="note warn"><svg class="icon icon-alert" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4.500M12 17.500h.01"/></svg><div><b>Say Yes to these three.</b> Later steps need them: Switch off and unplug before opening; Test supply, voltage and current; Check and repair wiring and earth. If one is missing, open <b>Add skills by hand</b> and tick it.</div></div>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <div class="screen-top"><span class="avatar tone-1" aria-hidden="true">R</span><span class="who"><b>Add work</b><span>Ramesh</span></span></div>
+            <div class="card">
+              <div class="band">Skills found</div>
+              <b>Switch off and unplug before opening</b>
+              <q>I switched off the main supply first</q>
+              <div class="toggle"><span class="hit"><button type="button" class="picked" tabindex="-1"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg> Yes</button><svg class="hand" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 15V5.5a2.5 2.5 0 0 1 5 0V13l1-.2a2.3 2.3 0 0 1 2.7 1.4l.6-.1a2.3 2.3 0 0 1 2.7 1.6h.6a2.3 2.3 0 0 1 2.4 2.5l-.6 5.3c-.4 3.700-3 6.400-7 6.400h-3c-2.600 0-4.300-1-5.800-3.100l-4.900-6.800a2.3 2.3 0 0 1 3.500-2.900L12 20z" fill="#fff" stroke="#231a14" stroke-width="2" stroke-linejoin="round"/></svg></span><button type="button" tabindex="-1"><svg class="icon icon-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg> No</button></div>
+            </div>
+            <div class="card after">
+              <div class="pair-line t-geyser"><span class="tile-icon"><svg class="art art-geyser live" viewBox="0 0 96 96" aria-hidden="true">
+    <path class="pipe" d="M37 74v12M59 74v12"/>
+    <rect class="l trade" x="31" y="84" width="12" height="8" rx="2.500"/>
+    <rect class="l water" x="53" y="84" width="12" height="8" rx="2.500"/>
+    <path class="pipe" d="M74 61h9v7"/>
+    <rect class="l body" x="21" y="4" width="54" height="72" rx="17"/>
+    <rect class="trade" x="22.600" y="30" width="50.800" height="21"/>
+    <path class="l none" d="M21 30h54M21 51h54"/>
+    <circle class="l body" cx="48" cy="40.500" r="12"/>
+    <path class="l none needle" d="M48 40.500l6-6" style="transform-box:view-box;transform-origin:48px 40.5px"/>
+    <circle class="l pop lamp" cx="48" cy="63" r="4.500"/>
+    <path class="glint" d="M29 18q2-8 11-9"/>
+    <g class="steam"><path d="M83 36q7-5 1-11t3-11"/><path d="M13 36q-7-5-1-11t-3-11"/></g>
+    <path class="l water drip" d="M83 70c2.600 3.200 3.800 5 3.800 6.800a3.800 3.800 0 0 1-7.600 0c0-1.800 1.200-3.600 3.800-6.800z"/></svg></span><b class="grow">Geyser</b><b>40% → 70%</b></div>
+              <div class="meter fill-up"><span style="width:70%;background:var(--green)"></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="step-foot"><button type="button" class="secondary done-btn" id="done-1" aria-pressed="false"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg> <span>Mark step 1 done</span></button></div>
+      </article>
+
+      <article class="card step hang" id="s2" data-step="2">
+        <h3 class="head"><span class="num">2</span> See what to learn next</h3>
+        <div class="who-row"><span class="whochip"><span class="avatar tone-1" aria-hidden="true">R</span>Ramesh <span class="device"><svg class="icon icon-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM11 18.5h2"/></svg>phone</span></span></div>
+        <div class="step-body">
+          <div>
+            <ol class="do">
+              <li>Open <span class="tn"><svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM18.500 15l.9 2.100 2.100.9-2.100.9-.9 2.100-.9-2.100-2.100-.9 2.100-.9z"/></svg>Next skill</span> and scroll down.</li>
+              <li>Point out the quiet season warning, then the geyser card with its lesson and its two booked training visits.</li>
+              <li>Open <b>How the trades compared</b> at the bottom to show why geyser scores highest.</li>
+            </ol>
+            <div class="note good"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><b>You should see:</b> a warning that AC work has a quiet season coming, three geyser skills still to practise, and geyser scoring 0.74.</div></div>
+            <p class="muted small">The score adds up skill match, demand, how easy the trade is to learn and pay. The app works it out; the AI does not.</p>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <div class="screen-top"><span class="avatar tone-1" aria-hidden="true">R</span><span class="who"><b>Next skill</b><span>Ramesh</span></span></div>
+            <div class="note warn"><svg class="icon icon-ac" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4h15a2.5 2.5 0 0 1 2.5 2.5v4a2.5 2.5 0 0 1 -2.5 2.5h-15a2.5 2.5 0 0 1 -2.5 -2.5v-4a2.5 2.5 0 0 1 2.5 -2.5zM5 10h14M7 16.500c0 1.200-.8 1.800-1 3M12 16.500v3.5M17 16.500c0 1.200.8 1.800 1 3"/></svg><div>Your quiet season is coming: AC work is usually low from November to January.</div></div>
+            <div class="card t-geyser after">
+              <div class="pair-line"><span class="tile-icon"><svg class="art art-geyser live" viewBox="0 0 96 96" aria-hidden="true">
+    <path class="pipe" d="M37 74v12M59 74v12"/>
+    <rect class="l trade" x="31" y="84" width="12" height="8" rx="2.500"/>
+    <rect class="l water" x="53" y="84" width="12" height="8" rx="2.500"/>
+    <path class="pipe" d="M74 61h9v7"/>
+    <rect class="l body" x="21" y="4" width="54" height="72" rx="17"/>
+    <rect class="trade" x="22.600" y="30" width="50.800" height="21"/>
+    <path class="l none" d="M21 30h54M21 51h54"/>
+    <circle class="l body" cx="48" cy="40.500" r="12"/>
+    <path class="l none needle" d="M48 40.500l6-6" style="transform-box:view-box;transform-origin:48px 40.5px"/>
+    <circle class="l pop lamp" cx="48" cy="63" r="4.500"/>
+    <path class="glint" d="M29 18q2-8 11-9"/>
+    <g class="steam"><path d="M83 36q7-5 1-11t3-11"/><path d="M13 36q-7-5-1-11t-3-11"/></g>
+    <path class="l water drip" d="M83 70c2.600 3.200 3.800 5 3.800 6.800a3.800 3.800 0 0 1-7.600 0c0-1.800 1.200-3.600 3.800-6.800z"/></svg></span><b class="grow">Geyser</b><b class="score-value">0.74</b></div>
+              <div class="score-bar"><i class="s1" style="width:28%"></i><i class="s2" style="width:24%"></i><i class="s3" style="width:16%"></i><i class="s4" style="width:6%"></i></div>
+              <p class="muted small" style="margin:8px 0 0">Match 70% · Demand 0.8 · Ease 0.8 · Pay 0.6</p>
+            </div>
+          </div>
+        </div>
+        <div class="step-foot"><button type="button" class="secondary done-btn" id="done-2" aria-pressed="false"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg> <span>Mark step 2 done</span></button></div>
+      </article>
+
+      <article class="card step hang" id="s3" data-step="3">
+        <h3 class="head"><span class="num">3</span> Train with Suresh</h3>
+        <div class="who-row"><span class="whochip"><span class="avatar tone-0" aria-hidden="true">S</span>Suresh <span class="device"><svg class="icon icon-laptop" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1 1 0 0 1 1 1V16H4V6.500a1 1 0 0 1 1-1zM2 19h20"/></svg>laptop</span></span><span class="then">then</span><span class="whochip"><span class="avatar tone-1" aria-hidden="true">R</span>Ramesh <span class="device"><svg class="icon icon-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM11 18.5h2"/></svg>phone</span></span></div>
+        <div class="step-body">
+          <div>
+            <ol class="do">
+              <li>Laptop: open <span class="tn"><svg class="icon icon-demo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M13.5 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M5.5 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/></svg>Demo</span> and tap <span class="k">5 Oct 2026</span>. The date moves for everyone in the room.</li>
+              <li>Open <span class="tn"><svg class="icon icon-teach" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M2.500 20c.9-3.500 3.4-5 6.500-5s5.600 1.500 6.500 5M14.5 9a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M17.500 14.500c2.200.200 3.600 1.500 4 3.500"/></svg>Teach</span>. On both visits, press <span class="k">Practised</span> for every skill, then <span class="k">Finish the visit</span>.</li>
+              <li>Phone: open <span class="tn"><svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM18.500 15l.9 2.100 2.100.9-2.100.9-.9 2.100-.9-2.100-2.100-.9 2.100-.9z"/></svg>Next skill</span> and press <span class="k">Ask the assessor to approve me</span>.</li>
+            </ol>
+            <div class="note good"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><b>You should see:</b> Suresh with 2 teaching credits, and Ramesh with no skills left to practise.</div></div>
+            <p class="muted small">Only <b>Practised</b> counts. A skill marked Watched is still to learn.</p>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <div class="screen-top"><span class="avatar tone-0" aria-hidden="true">S</span><span class="who"><b>Teach</b><span>Suresh</span></span></div>
+            <div class="card">
+              <div class="identity"><span class="avatar tone-1" aria-hidden="true">R</span><div><b>Learner: Ramesh</b><br><span class="muted">Geyser: Not heating</span></div></div>
+              <b>Test and replace the heating element</b>
+              <div class="toggle"><button type="button" tabindex="-1"><svg class="icon icon-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg> Watched</button><span class="hit"><button type="button" class="picked" tabindex="-1"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg> Practised</button><svg class="hand" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 15V5.5a2.5 2.5 0 0 1 5 0V13l1-.2a2.3 2.3 0 0 1 2.7 1.4l.6-.1a2.3 2.3 0 0 1 2.7 1.6h.6a2.3 2.3 0 0 1 2.4 2.5l-.6 5.3c-.4 3.700-3 6.400-7 6.400h-3c-2.600 0-4.300-1-5.800-3.100l-4.900-6.800a2.3 2.3 0 0 1 3.500-2.900L12 20z" fill="#fff" stroke="#231a14" stroke-width="2" stroke-linejoin="round"/></svg></span></div>
+            </div>
+            <div class="toast after"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg> Visit marked.</div>
+          </div>
+        </div>
+        <div class="step-foot"><button type="button" class="secondary done-btn" id="done-3" aria-pressed="false"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg> <span>Mark step 3 done</span></button></div>
+      </article>
+
+      <article class="card step hang" id="s4" data-step="4">
+        <h3 class="head"><span class="num">4</span> Get approved</h3>
+        <div class="who-row"><span class="whochip"><span class="avatar tone-5" aria-hidden="true">P</span>Prakash <span class="device"><svg class="icon icon-laptop" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1 1 0 0 1 1 1V16H4V6.500a1 1 0 0 1 1-1zM2 19h20"/></svg>laptop</span></span></div>
+        <div class="step-body">
+          <div>
+            <ol class="do">
+              <li>Open <span class="tn"><svg class="icon icon-approve" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.800V11c0 4.500-3 8.200-7 10-4-1.800-7-5.500-7-10V5.800zM8.800 11.800l2.300 2.300 4.200-4.400"/></svg>Approvals</span> and find the card <b>Ramesh · Geyser</b>. Sanjay is waiting too.</li>
+              <li>Tick every item on Ramesh's list.</li>
+              <li>Press <span class="k">Approve as field-trained</span>.</li>
+            </ol>
+            <div class="note good"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><b>You should see:</b> an Approved stamp. Ramesh's phone now says field-trained in Geyser.</div></div>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <div class="screen-top"><span class="avatar tone-5" aria-hidden="true">P</span><span class="who"><b>Approvals</b><span>Prakash</span></span></div>
+            <div class="card">
+              <div class="band">Ramesh · Geyser</div>
+              <div class="tick-row"><span class="tick-box"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span><span>Drains the tank before removing the element</span></div>
+              <div class="tick-row"><span class="tick-box"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span><span>Checks the earth connection before switching on</span></div>
+              <span class="hit"><button type="button" tabindex="-1">Approve as field-trained</button><svg class="hand" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 15V5.5a2.5 2.5 0 0 1 5 0V13l1-.2a2.3 2.3 0 0 1 2.7 1.4l.6-.1a2.3 2.3 0 0 1 2.7 1.6h.6a2.3 2.3 0 0 1 2.4 2.5l-.6 5.3c-.4 3.700-3 6.400-7 6.400h-3c-2.600 0-4.300-1-5.800-3.100l-4.900-6.800a2.3 2.3 0 0 1 3.500-2.900L12 20z" fill="#fff" stroke="#231a14" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            </div>
+            <div class="stamp-row"><span class="after-stamp"><svg class="stamp green" viewBox="0 0 200 200" aria-hidden="true"><circle class="outer" cx="100" cy="100" r="92"/><circle class="inner" cx="100" cy="100" r="78"/><path id="ring-1" d="M37 100a63 63 0 0 1 126 0" fill="none"/><text class="around"><textPath href="#ring-1" startOffset="50%">SureHand</textPath></text><text class="around" x="100" y="163">★ ★ ★</text><rect class="band" x="7" y="74" width="186" height="52" rx="11"/><text class="word" x="100" y="113" textLength="164" lengthAdjust="spacingAndGlyphs">Approved</text></svg></span></div>
+          </div>
+        </div>
+        <div class="step-foot"><button type="button" class="secondary done-btn" id="done-4" aria-pressed="false"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg> <span>Mark step 4 done</span></button></div>
+      </article>
+
+      <article class="card step hang" id="s5" data-step="5">
+        <h3 class="head"><span class="num">5</span> Post a geyser job</h3>
+        <div class="who-row"><span class="whochip"><span class="avatar tone-3" aria-hidden="true">P</span>Patil <span class="device"><svg class="icon icon-laptop" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1 1 0 0 1 1 1V16H4V6.500a1 1 0 0 1 1-1zM2 19h20"/></svg>laptop</span></span></div>
+        <div class="step-body">
+          <div>
+            <ol class="do">
+              <li>Open <span class="tn"><svg class="icon icon-demo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M13.5 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M5.5 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/></svg>Demo</span> and tap <span class="k">10 Nov 2026</span>.</li>
+              <li>Open <span class="tn"><svg class="icon icon-post" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-8a4 4 0 0 1 4 -4zM12 8v8M8 12h8"/></svg>Post a job</span>. Say the job note with the mic, or press the sample that ends “Labour is 1000 rupees.”</li>
+              <li>Press <span class="k">Read the job</span>, check every field on the job card, then press <span class="k">Post job</span>.</li>
+            </ol>
+            <div class="say"><svg class="icon icon-mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3h0a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3v-5a3 3 0 0 1 3 -3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/></svg><small>Say or type this</small><q>I need a geyser repair person in Wakad today at 11. The water is not heating. Labour is 1000 rupees.</q></div>
+            <div class="note good"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><b>You should see:</b> three workers to choose from, each with a reason: Suresh, Imran, and Ramesh marked <b>New</b>.</div></div>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <div class="screen-top"><span class="avatar tone-3" aria-hidden="true">P</span><span class="who"><b>Post a job</b><span>Patil</span></span></div>
+            <div class="card">
+              <div class="band">Say or type the job</div>
+              <p><span class="fake">I need a geyser repair person in Wakad today at 11…</span></p>
+              <span class="hit"><button type="button" tabindex="-1"><svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM18.500 15l.9 2.100 2.100.9-2.100.9-.9 2.100-.9-2.100-2.100-.9 2.100-.9z"/></svg> Read the job</button><svg class="hand" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 15V5.5a2.5 2.5 0 0 1 5 0V13l1-.2a2.3 2.3 0 0 1 2.7 1.4l.6-.1a2.3 2.3 0 0 1 2.7 1.6h.6a2.3 2.3 0 0 1 2.4 2.5l-.6 5.3c-.4 3.700-3 6.400-7 6.400h-3c-2.600 0-4.300-1-5.800-3.100l-4.900-6.800a2.3 2.3 0 0 1 3.500-2.900L12 20z" fill="#fff" stroke="#231a14" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            </div>
+            <div class="card t-geyser after">
+              <div class="pair-line" style="margin:0"><span class="tile-icon"><svg class="art art-geyser live" viewBox="0 0 96 96" aria-hidden="true">
+    <path class="pipe" d="M37 74v12M59 74v12"/>
+    <rect class="l trade" x="31" y="84" width="12" height="8" rx="2.500"/>
+    <rect class="l water" x="53" y="84" width="12" height="8" rx="2.500"/>
+    <path class="pipe" d="M74 61h9v7"/>
+    <rect class="l body" x="21" y="4" width="54" height="72" rx="17"/>
+    <rect class="trade" x="22.600" y="30" width="50.800" height="21"/>
+    <path class="l none" d="M21 30h54M21 51h54"/>
+    <circle class="l body" cx="48" cy="40.500" r="12"/>
+    <path class="l none needle" d="M48 40.500l6-6" style="transform-box:view-box;transform-origin:48px 40.5px"/>
+    <circle class="l pop lamp" cx="48" cy="63" r="4.500"/>
+    <path class="glint" d="M29 18q2-8 11-9"/>
+    <g class="steam"><path d="M83 36q7-5 1-11t3-11"/><path d="M13 36q-7-5-1-11t-3-11"/></g>
+    <path class="l water drip" d="M83 70c2.600 3.200 3.800 5 3.800 6.800a3.800 3.800 0 0 1-7.600 0c0-1.800 1.200-3.600 3.800-6.800z"/></svg></span><span class="grow"><b>Geyser: Not heating</b><br><span class="muted">Wakad · 11:00 · ₹1,000</span></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="step-foot"><button type="button" class="secondary done-btn" id="done-5" aria-pressed="false"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg> <span>Mark step 5 done</span></button></div>
+      </article>
+
+      <article class="card step hang" id="s6" data-step="6">
+        <h3 class="head"><span class="num">6</span> Do the job</h3>
+        <div class="who-row"><span class="whochip"><span class="avatar tone-3" aria-hidden="true">P</span>Patil <span class="device"><svg class="icon icon-laptop" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1 1 0 0 1 1 1V16H4V6.500a1 1 0 0 1 1-1zM2 19h20"/></svg>laptop</span></span><span class="then">then</span><span class="whochip"><span class="avatar tone-1" aria-hidden="true">R</span>Ramesh <span class="device"><svg class="icon icon-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM11 18.5h2"/></svg>phone</span></span></div>
+        <div class="step-body">
+          <div>
+            <ol class="do">
+              <li>Laptop: press <span class="k">Offer job</span> on Ramesh's card.</li>
+              <li>Phone: open <span class="tn"><svg class="icon icon-profile" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>My profile</span> and press <span class="k">Accept</span> under Offers for you. You have 15 minutes.</li>
+              <li>Press <span class="k">Use the sample photo</span> for the before photo, then <span class="k">Start work</span>.</li>
+              <li>Press <span class="k">Use the sample photo</span> for the after photo, then <span class="k">Send to the customer</span>.</li>
+            </ol>
+            <div class="note good"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><b>You should see:</b> a photo check beside the job. It only advises. It never decides or moves money.</div></div>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <div class="screen-top"><span class="avatar tone-1" aria-hidden="true">R</span><span class="who"><b>My profile</b><span>Ramesh</span></span></div>
+            <div class="card t-geyser" style="--band:var(--trade);--band-ink:#fff">
+              <div class="band">Geyser: Not heating</div>
+              <div class="countdown"><svg class="icon icon-clock" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7v5.500l3.500 2"/></svg><b>14:59 left to answer</b><div class="meter"><span></span></div></div>
+              <div class="pair"><span class="hit"><button type="button" tabindex="-1"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg> Accept</button><svg class="hand" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 15V5.5a2.5 2.5 0 0 1 5 0V13l1-.2a2.3 2.3 0 0 1 2.7 1.4l.6-.1a2.3 2.3 0 0 1 2.7 1.6h.6a2.3 2.3 0 0 1 2.4 2.5l-.6 5.3c-.4 3.700-3 6.400-7 6.400h-3c-2.600 0-4.300-1-5.800-3.100l-4.900-6.800a2.3 2.3 0 0 1 3.500-2.900L12 20z" fill="#fff" stroke="#231a14" stroke-width="2" stroke-linejoin="round"/></svg></span><button type="button" class="secondary" tabindex="-1"><svg class="icon icon-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg> Decline</button></div>
+              <ol class="steps"><li class="now"><span class="dot">1</span><span class="step-label">Offer</span></li><li><span class="dot">2</span><span class="step-label">Booked</span></li><li><span class="dot">3</span><span class="step-label">Work</span></li><li><span class="dot">4</span><span class="step-label">Check</span></li><li><span class="dot">5</span><span class="step-label">Paid</span></li></ol>
+            </div>
+          </div>
+        </div>
+        <div class="step-foot"><button type="button" class="secondary done-btn" id="done-6" aria-pressed="false"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg> <span>Mark step 6 done</span></button></div>
+      </article>
+
+      <article class="card step hang" id="s7" data-step="7">
+        <h3 class="head"><span class="num">7</span> Confirm and pay</h3>
+        <div class="who-row"><span class="whochip"><span class="avatar tone-4" aria-hidden="true">K</span>Kulkarni <span class="device"><svg class="icon icon-laptop" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1 1 0 0 1 1 1V16H4V6.500a1 1 0 0 1 1-1zM2 19h20"/></svg>laptop</span></span><span class="then">then</span><span class="whochip"><span class="avatar tone-3" aria-hidden="true">P</span>Patil <span class="device"><svg class="icon icon-laptop" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1 1 0 0 1 1 1V16H4V6.500a1 1 0 0 1 1-1zM2 19h20"/></svg>laptop</span></span></div>
+        <div class="step-body">
+          <div>
+            <ol class="do">
+              <li>Kulkarni: on <span class="tn"><svg class="icon icon-confirm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M8 12.500l2.700 2.700L16.200 9.500"/></svg>Confirm</span>, press <span class="k">Yes</span> under “Is it working now?”</li>
+              <li>Patil: open <span class="tn"><svg class="icon icon-jobs" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-8.5a2 2 0 0 1 2 -2zM9 7.500V5.500a1.500 1.500 0 0 1 1.500-1.500h3a1.500 1.500 0 0 1 1.500 1.500v2M3 13h18"/></svg>Jobs</span> and press <span class="k">Approve and release payment (simulated)</span>.</li>
+              <li>Press <span class="k">Release payment</span> to confirm.</li>
+            </ol>
+            <div class="note good"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><div><b>You should see:</b> Contractor paid ₹1,100, Worker ₹1,000, SureHand ₹100, and a Paid stamp.</div></div>
+            <details>
+              <summary>Why these amounts?</summary>
+              <p>The contractor pays the labour plus 10%. Ramesh keeps the whole ₹1,000 because a learner pays no worker fee on the first ten jobs, and repays Suresh with a skill swap.</p>
+            </details>
+          </div>
+          <div class="screen" aria-hidden="true">
+            <div class="screen-top"><span class="avatar tone-4" aria-hidden="true">K</span><span class="who"><b>Confirm</b><span>Kulkarni</span></span></div>
+            <div class="card">
+              <div class="band">Is it working now?</div>
+              <span class="hit"><button type="button" tabindex="-1"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg> Yes</button><svg class="hand" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 15V5.5a2.5 2.5 0 0 1 5 0V13l1-.2a2.3 2.3 0 0 1 2.7 1.4l.6-.1a2.3 2.3 0 0 1 2.7 1.6h.6a2.3 2.3 0 0 1 2.4 2.5l-.6 5.3c-.4 3.700-3 6.400-7 6.400h-3c-2.600 0-4.300-1-5.800-3.100l-4.900-6.800a2.3 2.3 0 0 1 3.500-2.900L12 20z" fill="#fff" stroke="#231a14" stroke-width="2" stroke-linejoin="round"/></svg></span>
+              <button type="button" class="quiet-danger" tabindex="-1">No, there is a problem</button>
+            </div>
+            <div class="card after">
+              <dl class="facts"><dt>Contractor paid</dt><dd>₹1,100</dd><dt>Worker</dt><dd>₹1,000</dd><dt>SureHand</dt><dd>₹100</dd></dl>
+            </div>
+            <div class="stamp-row"><span class="after-stamp"><svg class="stamp green" viewBox="0 0 200 200" aria-hidden="true"><circle class="outer" cx="100" cy="100" r="92"/><circle class="inner" cx="100" cy="100" r="78"/><path id="ring-2" d="M37 100a63 63 0 0 1 126 0" fill="none"/><text class="around"><textPath href="#ring-2" startOffset="50%">SureHand</textPath></text><text class="around" x="100" y="163">★ ★ ★</text><rect class="band" x="7" y="74" width="186" height="52" rx="11"/><text class="word" x="100" y="113">Paid</text></svg></span></div>
+          </div>
+        </div>
+        <div class="step-foot"><button type="button" class="secondary done-btn" id="done-7" aria-pressed="false"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg> <span>Mark step 7 done</span></button></div>
+      </article>
+    </div>
+
+    <div class="tracker-foot">
+      <span><b id="done-count">0</b> of 7 steps done</span>
+      <button type="button" class="secondary small" id="restart"><svg class="icon icon-refresh" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300M19.500 3.500V8H15"/></svg> Clear ticks</button>
+    </div>
+
+    <article class="card hang" id="extra" style="margin-top:22px">
+      <h3 class="head"><svg class="icon icon-lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2zM8 11V7.500a4 4 0 0 1 8 0V11"/></svg> One more minute: unlock a trade</h3>
+      <div class="who-row"><span class="whochip"><span class="avatar tone-5" aria-hidden="true">M</span>Meena <span class="device"><svg class="icon icon-laptop" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1 1 0 0 1 1 1V16H4V6.500a1 1 0 0 1 1-1zM2 19h20"/></svg>laptop</span></span></div>
+      <ol class="do">
+        <li>Log in as <b>Meena</b> and open <span class="tn"><svg class="icon icon-lists" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6h9M11 12h9M11 18h9M4 6l1.500 1.500L8 5M4 12l1.500 1.500L8 11M4 18l1.500 1.500L8 17"/></svg>Skill lists</span>.</li>
+        <li>Find the washing machine list and press <span class="k">Approve</span>.</li>
+        <li>On Ramesh's <span class="tn"><svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM18.500 15l.9 2.100 2.100.9-2.100.9-.9 2.100-.9-2.100-2.100-.9 2.100-.9z"/></svg>Next skill</span> screen, washing machine is now unlocked.</li>
+      </ol>
+    </article>
+  </section>
+
+  <section id="demo-tab">
+    <h2 class="section"><svg class="icon icon-demo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M13.5 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M5.5 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/></svg> The Demo tab</h2>
+    <div class="boards two">
+      <article class="card hang">
+        <h3 class="head">What the buttons do</h3>
+        <p>Everyone has a Demo tab. What you change there changes the whole room.</p>
+        <ul class="rows">
+          <li><b>15 Sept, 5 Oct, 10 Nov</b><br><span class="muted">Move the room between the three dates of the story.</span></li>
+          <li><b>Prepare the walkthrough</b><br><span class="muted">Starts the room again with Ramesh part-way through learning.</span></li>
+          <li><b>Reset this room</b><br><span class="muted">Empties the room and starts from the beginning.</span></li>
+          <li><b>Log in as someone else in a new tab</b><br><span class="muted">Opens the same room so you can sign in as another person.</span></li>
+        </ul>
+        <p class="muted small">Both buttons that wipe the room ask you to confirm first.</p>
+      </article>
+      <div class="screen hang" aria-hidden="true" style="align-self:center">
+        <div class="screen-top"><span class="avatar tone-1" aria-hidden="true">R</span><span class="who"><b>Demo</b><span>Ramesh</span></span></div>
+        <div class="card">
+          <div class="band">Demo date</div>
+          <div class="timeline"><span class="scene"><i>1</i>15 Sept</span><span class="scene on"><i><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i>5 Oct</span><span class="scene"><i>3</i>10 Nov</span></div>
+        </div>
+        <div class="card">
+          <div class="band">Walkthrough</div>
+          <span class="hit"><button type="button" class="secondary" tabindex="-1"><svg class="icon icon-next" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM18.500 15l.9 2.100 2.100.9-2.100.9-.9 2.100-.9-2.100-2.100-.9 2.100-.9z"/></svg> Prepare the walkthrough</button><svg class="hand" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 15V5.5a2.5 2.5 0 0 1 5 0V13l1-.2a2.3 2.3 0 0 1 2.7 1.4l.6-.1a2.3 2.3 0 0 1 2.7 1.6h.6a2.3 2.3 0 0 1 2.4 2.5l-.6 5.3c-.4 3.700-3 6.400-7 6.400h-3c-2.600 0-4.300-1-5.800-3.100l-4.900-6.800a2.3 2.3 0 0 1 3.500-2.900L12 20z" fill="#fff" stroke="#231a14" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="toast after"><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg> Ready.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="help" class="faq">
+    <h2 class="section"><svg class="icon icon-alert" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4.500M12 17.500h.01"/></svg> If something goes wrong</h2>
+    <details class="card">
+      <summary>I want to start again</summary>
+      <p>Open <b>Demo</b>, press <b>Prepare the walkthrough</b> and confirm.</p>
+    </details>
+    <details class="card">
+      <summary>“Ask the assessor to approve me” is not there</summary>
+      <p>Check that the three safety skills were saved in step 1 and that every skill was marked <b>Practised</b> in step 3.</p>
+    </details>
+    <details class="card">
+      <summary>The AI is slow or says the limit is used up</summary>
+      <p>Use the sample note and the sample photos. Their saved answers are labelled <b>Recorded result</b>. Each demo room gets eight live AI reads.</p>
+    </details>
+    <details class="card">
+      <summary>The phone and laptop show different things</summary>
+      <p>Wait a few seconds, or reload the page.</p>
+    </details>
+    <details class="card">
+      <summary>The mic does not work</summary>
+      <p>Allow the microphone in your browser, or type the note, or press the sample.</p>
+    </details>
+    <details class="card">
+      <summary>My room is gone</summary>
+      <p>A room is deleted 48 hours after you make it. Start a new demo.</p>
+    </details>
+  </section>
+
+  <section id="know">
+    <h2 class="section"><svg class="icon icon-info" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 11v6M12 7.500h.01"/></svg> Good to know</h2>
+    <ul class="know">
+      <li><span><svg class="icon icon-profile" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span><span>Every person, job and amount is made up.</span></li>
+      <li><span><svg class="icon icon-rupee" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10M7 9h10M7 5h3a4 4 0 0 1 0 8H7l7.500 6.500"/></svg></span><span>Payments are simulated. No money moves.</span></li>
+      <li><span><svg class="icon icon-lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2zM8 11V7.500a4 4 0 0 1 8 0V11"/></svg></span><span>Never enter real names, faces, addresses or phone numbers. Google may review what you send to the AI.</span></li>
+      <li><span><svg class="icon icon-wrench" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 4.500a5 5 0 0 0-4.600 6.900L4.500 16.800a1.900 1.900 0 0 0 2.700 2.700l5.400-5.400a5 5 0 0 0 6.6-6.300L16 11l-3-3 3.2-3.200a5 5 0 0 0-1.700-.3z"/></svg></span><span>The safety lessons are demo content. Do not use them for real repairs.</span></li>
+    </ul>
+  </section>
+
+  <div class="foot">
+    <a class="button big" href="https://surehand-six.vercel.app" target="_blank" rel="noopener">Open SureHand <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12h15M13.500 6l6 6-6 6"/></svg></a>
+    <p>surehand-six.vercel.app</p>
+  </div>
+</main>
+
+<template id="done-stamp"><span class="done-stamp" aria-hidden="true"><svg class="stamp green" viewBox="0 0 200 200" aria-hidden="true"><circle class="outer" cx="100" cy="100" r="92"/><circle class="inner" cx="100" cy="100" r="78"/><path id="ring-3" d="M37 100a63 63 0 0 1 126 0" fill="none"/><text class="around"><textPath href="#ring-3" startOffset="50%">SureHand</textPath></text><text class="around" x="100" y="163">★ ★ ★</text><rect class="band" x="7" y="74" width="186" height="52" rx="11"/><text class="word" x="100" y="113">Done</text></svg></span></template>
+<template id="ready-stamp"><svg class="stamp green" viewBox="0 0 200 200" aria-hidden="true"><circle class="outer" cx="100" cy="100" r="92"/><circle class="inner" cx="100" cy="100" r="78"/><path id="ring-4" d="M37 100a63 63 0 0 1 126 0" fill="none"/><text class="around"><textPath href="#ring-4" startOffset="50%">SureHand</textPath></text><text class="around" x="100" y="163">★ ★ ★</text><rect class="band" x="7" y="74" width="186" height="52" rx="11"/><text class="word" x="100" y="113">Ready</text></svg></template>
+<script>
+// Ticks off walkthrough steps, stamps them, and gives boards a swing as they appear.
+(() => {
+  const KEY = 'surehand-guide-done';
+  const $ = (selector) => document.querySelector(selector);
+  const cards = [...document.querySelectorAll('.step[data-step]')];
+  const dots = [...document.querySelectorAll('.tracker li')];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let done = new Set();
+
+  const load = (list) => {
+    if (Array.isArray(list)) done = new Set(list.filter((n) => Number.isInteger(n) && n >= 1 && n <= cards.length));
+  };
+  try { load(JSON.parse(localStorage.getItem(KEY))); } catch { /* storage may be blocked */ }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch { /* ignore */ } };
+
+  // Each copy of a stamp needs its own id for the text that runs round it.
+  let copies = 0;
+  function stampFrom(id) {
+    const copy = document.getElementById(id).content.firstElementChild.cloneNode(true);
+    const path = copy.querySelector('path[id]');
+    const around = copy.querySelector('textPath');
+    if (path && around) {
+      path.id = `${id}-${++copies}`;
+      around.setAttribute('href', `#${path.id}`);
+    }
+    return copy;
+  }
+
+  const toasts = document.createElement('div');
+  toasts.className = 'toasts';
+  toasts.setAttribute('role', 'status');
+  toasts.setAttribute('aria-live', 'polite');
+  document.body.append(toasts);
+  function toast(message) {
+    const node = document.createElement('div');
+    node.className = 'toast';
+    node.innerHTML = tick;
+    node.append(message);
+    toasts.replaceChildren(node); // one at a time, so ticking quickly does not pile them up
+    setTimeout(() => { node.classList.add('out'); setTimeout(() => node.remove(), 250); }, 3500);
+  }
+
+  // The same stamp slam and flying paper the app uses for its big moments.
+  function celebrate() {
+    const box = document.createElement('div');
+    box.className = 'celebrate';
+    box.setAttribute('aria-hidden', 'true');
+    const rays = document.createElement('div');
+    rays.className = 'rays';
+    box.append(rays);
+    for (let i = 0; i < 18; i += 1) {
+      const scrap = document.createElement('i');
+      scrap.style.setProperty('--a', `${i * 20}deg`);
+      box.append(scrap);
+    }
+    const slam = document.createElement('div');
+    slam.className = 'slam';
+    slam.append(stampFrom('ready-stamp'));
+    box.append(slam);
+    document.body.append(box);
+    document.body.classList.add('thud');
+    setTimeout(() => { box.remove(); document.body.classList.remove('thud'); }, 2100);
+  }
+
+  const tick = $('.done-btn .icon').outerHTML;
+
+  function paint() {
+    for (const card of cards) {
+      const n = Number(card.dataset.step);
+      const on = done.has(n);
+      card.classList.toggle('is-done', on);
+      const button = card.querySelector('.done-btn');
+      button.setAttribute('aria-pressed', String(on));
+      button.querySelector('span').textContent = on ? `Step ${n} done` : `Mark step ${n} done`;
+      const stamp = card.querySelector(':scope > .done-stamp');
+      if (on && !stamp) card.append(stampFrom('done-stamp'));
+      if (!on && stamp) stamp.remove();
+    }
+    const next = cards.findIndex((card) => !done.has(Number(card.dataset.step)));
+    dots.forEach((item, i) => {
+      const on = done.has(i + 1);
+      item.className = on ? 'done' : i === next ? 'now' : '';
+      const dot = item.querySelector('.dot');
+      if (on) dot.innerHTML = tick; else dot.textContent = String(i + 1);
+      dot.setAttribute('aria-label', `Step ${i + 1}${on ? ', done' : ''}`);
+    });
+    $('#done-count').textContent = String(done.size);
+  }
+
+  for (const card of cards) {
+    card.querySelector('.done-btn').addEventListener('click', () => {
+      const n = Number(card.dataset.step);
+      const adding = !done.has(n);
+      if (adding) done.add(n); else done.delete(n);
+      paint();
+      save();
+      if (!adding) return;
+      if (done.size === cards.length) {
+        celebrate();
+        toast('All seven steps done. You are ready to show it.');
+      } else {
+        toast(`Step ${n} done.`);
+      }
+    });
+  }
+  $('#restart').addEventListener('click', () => {
+    done.clear();
+    paint();
+    save();
+    toast('Ticks cleared.');
+  });
+
+  // Keep the ticks when the page is republished while someone has it open.
+  window.claude?.hot?.snapshot?.(() => ({ done: [...done] }));
+  const start = (data) => { load(data?.done); paint(); };
+  if (window.claude?.hot?.ready) window.claude.hot.ready(start);
+  else start(window.claude?.hot?.data ?? {});
+
+  // Boards swing into place as they come into view. They are visible either way.
+  if (!reduced.matches && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('settle');
+        seen.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    for (const board of document.querySelectorAll('.hang')) seen.observe(board);
+  }
+})();
+
+</script>
+</body>
+</html>
