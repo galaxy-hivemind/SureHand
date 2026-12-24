@@ -1,5 +1,6 @@
 // A job as one person sees it on screen.
 import { areas } from './data.js';
+import { OFFER_MINUTES } from './domain/job-states.js';
 import { RADIUS_KM, canWorkSolo, distanceKm, isFree, topWorkers } from './domain/rank-workers.js';
 import { roomFaults, roomWorkers } from './room-data.js';
 import { areaName, jobView, skillName, tradeName } from './views.js';
@@ -88,6 +89,10 @@ export function jobFor(job, person, state, now, code) {
     photos: { before: url(job.photos.before) ?? null, after: url(job.photos.after) ?? null },
     photoCheck: job.photoCheck ? { result: job.photoCheck, reasons: job.photoReasons, from: job.photoFrom } : null,
     heldReason: job.heldReason ?? null,
+    // Counted here, because the demo's date is not the phone's.
+    ...(job.status === 'offered' && {
+      offerSecondsLeft: Math.max(0, OFFER_MINUTES * 60 - Math.floor((Date.parse(now) - Date.parse(job.offeredAt)) / 1000)),
+    }),
     // Money is for the contractor and the worker, not the customer.
     held: person.role !== 'customer' && ['accepted', 'started', 'proof_sent', 'customer_ok'].includes(job.status)
       ? Math.round(job.labourPaise * 1.1) : null,

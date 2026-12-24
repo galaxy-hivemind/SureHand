@@ -44,7 +44,7 @@ export function applyText() {
   for (const node of document.querySelectorAll('[data-text]')) node.textContent = t(node.dataset.text);
 }
 
-const india = (options) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', ...options });
+export const india = (options) => new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', ...options });
 export const formatDate = (iso) => india({ day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso));
 export const formatWhen = (iso) =>
   india({ day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(iso));

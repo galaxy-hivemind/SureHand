@@ -4,17 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SureHand</title>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18201b" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="preload" href="/text/en.json" as="fetch" crossorigin>
+  <link rel="modulepreload" href="/js/actions.js">
+  <link rel="modulepreload" href="/js/common.js">
+  <link rel="modulepreload" href="/js/icons.js">
+  <link rel="modulepreload" href="/js/job-card.js">
+  <link rel="modulepreload" href="/js/jobs.js">
+  <link rel="modulepreload" href="/js/photo.js">
+  <link rel="modulepreload" href="/js/post-job.js">
+  <link rel="modulepreload" href="/js/record.js">
+  <link rel="modulepreload" href="/js/shell.js">
+  <link rel="modulepreload" href="/js/ui.js">
   <script type="module" src="/js/contractor.js"></script>
 </head>
 <body class="app">
-  <div id="bar" class="bar"></div>
+  <header id="bar" class="bar"></header>
   <div class="layout">
     <nav id="menu" class="menu"></nav>
     <main>
-      <p id="error" class="error" role="alert" hidden></p>
-      <div id="view"></div>
+      <p id="error" class="note bad" role="alert" hidden></p>
+      <div id="view" class="view"></div>
     </main>
   </div>
 </body>

@@ -2,55 +2,84 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SureHand demo</title>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18201b" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="preload" href="/text/en.json" as="fetch" crossorigin>
+  <link rel="modulepreload" href="/js/actions.js">
+  <link rel="modulepreload" href="/js/common.js">
+  <link rel="modulepreload" href="/js/icons.js">
+  <link rel="modulepreload" href="/js/ui.js">
   <script type="module" src="/js/home.js"></script>
 </head>
-<body>
-  <header>
-    <h1 data-text="app.name">SureHand</h1>
-    <p class="muted" data-text="app.tagline">Skilled hands you can trust.</p>
-    <span class="tag" data-text="app.sample">Demo · sample data</span>
+<body class="home">
+  <header class="hero">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="18"/>
+      <path class="tick" d="M17 34l10 10 20-22" pathLength="1"/>
+      <circle class="spark" cx="50" cy="15" r="5"/>
+    </svg>
+    <div>
+      <h1 data-text="app.name">SureHand</h1>
+      <p class="tagline" data-text="app.tagline">Skilled hands you can trust.</p>
+      <span class="chip warn" data-text="app.sample">Demo · sample data</span>
+    </div>
   </header>
   <main>
-    <p id="error" class="error" role="alert" hidden></p>
+    <p id="error" class="note bad" role="alert" hidden></p>
 
-    <section id="start" class="grid two" hidden>
-      <div class="card">
-        <h2 data-text="start.new">New demo</h2>
-        <p data-text="start.new_help">Creates a fresh room that only you and your devices use.</p>
-        <button id="create" data-text="start.create">Start a demo</button>
+    <section id="start" hidden>
+      <ol class="how">
+        <li><span data-icon="mic"></span><div><strong data-text="start.step1">Show your work</strong><p data-text="start.step1_help">Say it, type it or send a photo.</p></div></li>
+        <li><span data-icon="lesson"></span><div><strong data-text="start.step2">Learn the next skill</strong><p data-text="start.step2_help">Lessons, then visits with a proven worker.</p></div></li>
+        <li><span data-icon="approve"></span><div><strong data-text="start.step3">Get verified jobs</strong><p data-text="start.step3_help">Paid after the customer confirms.</p></div></li>
+      </ol>
+      <div class="cards two">
+        <div class="card">
+          <h2 data-text="start.new">New demo</h2>
+          <p class="muted" data-text="start.new_help">Creates a fresh room that only you and your devices use.</p>
+          <button id="create" class="block big" data-text="start.create">Start a demo</button>
+        </div>
+        <form id="join" class="card">
+          <h2 data-text="start.join">Join a demo</h2>
+          <label class="field" for="code" data-text="start.join_label">Room code from your other device</label>
+          <input id="code" class="code-input" type="text" maxlength="6" minlength="6" required
+                 autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
+          <button class="secondary block" data-text="start.join_button">Join</button>
+        </form>
       </div>
-      <form id="join" class="card">
-        <h2 data-text="start.join">Join a demo</h2>
-        <label for="code" data-text="start.join_label">Room code from your other device</label>
-        <input id="code" class="code-input" type="text" maxlength="6" minlength="6" required
-               autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false">
-        <button class="secondary" data-text="start.join_button">Join</button>
-      </form>
+      <ul id="covers" class="covers"></ul>
     </section>
 
-    <section id="room" class="room-layout" hidden>
-      <form id="login" class="card">
-        <h2 data-text="login.title">Log in</h2>
-        <p class="muted" data-text="login.help">Tap a card to fill in the ID and PIN.</p>
-        <a class="button secondary" id="continue" hidden></a>
-        <label for="id" data-text="login.id">Demo ID</label>
-        <input id="id" type="text" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
-        <label for="pin" data-text="login.pin">PIN</label>
-        <input id="pin" type="text" inputmode="numeric" required autocomplete="off">
-        <button id="login-button" data-text="login.button">Log in</button>
-      </form>
-      <div id="accounts" class="grid"></div>
-      <div id="share" class="card">
-        <h2 data-text="start.room_code">Room code</h2>
-        <p class="code" id="room-code"></p>
-        <img id="qr" class="qr" alt="QR code that opens this room">
-        <p class="muted" data-text="start.scan">Scan it, or type the code, on your other device.</p>
+    <section id="room" hidden>
+      <div id="signed-in" class="card highlight" hidden></div>
+      <h2 data-text="login.who">Who do you want to be?</h2>
+      <p class="muted" data-text="login.help">One tap signs you in. Each browser tab can hold a different person.</p>
+      <div id="accounts"></div>
+      <details class="card">
+        <summary data-text="login.manual">Sign in with ID and PIN</summary>
+        <form id="login">
+          <label class="field" for="id" data-text="login.id">Demo ID</label>
+          <input id="id" type="text" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+          <label class="field" for="pin" data-text="login.pin">PIN</label>
+          <input id="pin" type="text" inputmode="numeric" required autocomplete="off">
+          <button id="login-button" class="block" data-text="login.button">Log in</button>
+        </form>
+      </details>
+      <div class="card share">
+        <div>
+          <h2 data-text="start.room_code">Room code</h2>
+          <p class="code" id="room-code"></p>
+          <p class="muted" data-text="start.scan">Scan it, or type the code, on your other device.</p>
+        </div>
+        <img id="qr" class="qr" alt="QR code that opens this room" width="160" height="160">
       </div>
-      <div class="grid wide">
+      <div class="pair">
         <a class="button secondary" id="recorder-link" data-text="start.mic">Microphone test</a>
         <a class="button secondary" href="/index.html" data-text="start.leave">Leave this room</a>
       </div>

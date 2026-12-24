@@ -1,9 +1,11 @@
 // The three supervisors: approve, edit or send back, and approve learners.
 import { button, doing } from './actions.js';
 import { el, formatDate, formatWhen, post, showError, t } from './common.js';
-import { card, startShell } from './shell.js';
+import { appliance, icon } from './icons.js';
+import { startShell } from './shell.js';
+import { avatar, chip, empty, heading, meter, note, statusChip } from './ui.js';
 
-const area = (value, rows) => el('textarea', { rows }, value);
+const area = (value, rows, label) => el('textarea', { rows, 'aria-label': label }, value);
 const lines = (box) => box.value.split('\n');
 const tick = (text, checked, value) => {
   const box = el('input', { type: 'checkbox', checked, value });
@@ -15,7 +17,7 @@ const PREVIEW = {
   skillList: (item) => el('ul', {}, item.lines.map((line) => el('li', {}, line))),
   checklist: (item) => el('ul', {}, item.lines.map((line) => el('li', {}, line))),
   lesson: (item) => [
-    el('p', { class: 'warn' }, item.warning),
+    note('warn', 'alert', item.warning),
     item.sections.map((s) => [el('h3', {}, s.title), el('ul', {}, s.points.map((p) => el('li', {}, p)))]),
     el('h3', {}, t('review.quiz', { passMark: item.passMark, total: item.quiz.length })),
     el('ol', {}, item.quiz.map((q) =>
@@ -45,82 +47,100 @@ const EDITOR = {
     const boxes = item.sections.map((s) => ({ section: s, box: area(s.points.join('\n'), 8) }));
     return {
       fields: [el('p', { class: 'muted' }, t('review.one_per_line')),
-        boxes.map(({ section, box }) => el('label', {}, section.title, box))],
+        boxes.map(({ section, box }) => el('label', { class: 'field' }, section.title, box))],
       read: () => ({ sections: boxes.map(({ section, box }) => ({ skill: section.skill, points: lines(box) })) }),
     };
   },
   checklist(item) {
     const box = area(item.lines.join('\n'), 10);
     return {
-      fields: [el('label', {}, t('review.one_per_line'), box)],
+      fields: [el('label', { class: 'field' }, t('review.one_per_line'), box)],
       read: () => ({ items: lines(box) }),
     };
   },
 };
 
 function reviewCard(item, context) {
-  const comment = area('', 2);
-  const decide = (action, changes) => doing(context, () =>
-    context.call(`/reviews/${item.id}`, post({ action, comment: comment.value, changes: changes?.() })));
+  const comment = area('', 2, t('review.comment'));
+  const decide = (action, changes) => doing(context,
+    () => context.call(`/reviews/${item.id}`, post({ action, comment: comment.value, changes: changes?.() })),
+    t(action === 'approve' ? 'toast.approved' : 'toast.sent_back'));
   const editor = EDITOR[item.kind](item);
-  return card(item.title,
-    el('p', {}, el('span', { class: `status ${item.status}` }, t(`status.${item.status}`))),
+  return el('section', { class: 'card' },
+    el('div', { class: 'card-head' }, el('h2', {}, item.title), statusChip(item.status, t(`status.${item.status}`))),
     item.decidedBy && item.status === 'approved' &&
       el('p', { class: 'muted' }, t('review.approved_by', { name: item.decidedBy })),
-    item.comments.length > 0 && el('ul', {}, item.comments.map((c) => el('li', {}, t('review.said', { name: c.by, text: c.text })))),
+    item.comments.length > 0 && el('ul', { class: 'comments' }, item.comments.map((c) =>
+      el('li', {}, avatar(c.by), el('span', {}, t('review.said', { name: c.by, text: c.text }))))),
     el('details', {}, el('summary', {}, t('review.read')), PREVIEW[item.kind](item)),
-    el('details', {}, el('summary', {}, t('review.edit')), editor.fields, button('review.save', decide('approve', editor.read))),
-    el('label', {}, t('review.comment'), comment),
-    el('div', { class: 'answer' },
-      item.status !== 'approved' && button('review.approve', decide('approve')),
-      button('review.send_back', decide('send_back'), true)));
+    el('details', {}, el('summary', {}, t('review.edit')), editor.fields,
+      button('review.save', decide('approve', editor.read), 'block', 'check')),
+    el('label', { class: 'field' }, t('review.comment'), comment),
+    el('div', { class: 'pair' },
+      item.status !== 'approved' && button('review.approve', decide('approve'), '', 'check'),
+      button('review.send_back', decide('send_back'), 'secondary', 'refresh')));
 }
 
 const list = (data, context) => [el('div', { class: 'cards' }, data.items.map((item) => reviewCard(item, context)))];
 
 function learnerCard(r, context) {
   const ticks = r.checklist.map((i) => tick(i.text, false, i.id));
-  const note = area('', 2);
-  const send = (action) => doing(context, () => context.call(`/approvals/${r.id}`,
-    post({ action, note: note.value, ticked: ticks.filter((x) => x.box.checked).map((x) => x.box.value) })));
-  const approve = button('review.approve_learner', send('approve'));
+  const remark = area('', 2, t('review.note'));
+  const send = (action) => doing(context,
+    () => context.call(`/approvals/${r.id}`,
+      post({ action, note: remark.value, ticked: ticks.filter((x) => x.box.checked).map((x) => x.box.value) })),
+    t(action === 'approve' ? 'toast.learner_approved' : 'toast.not_ready'));
+  const approve = button('review.approve_learner', send('approve'), 'block', 'approve');
   approve.disabled = true;
+  const counted = el('p', { class: 'muted small' }, t('review.ticked', { done: 0, total: ticks.length }));
+  const bar = meter(0, t('review.tick'));
   for (const { box } of ticks) {
     box.addEventListener('change', () => {
-      approve.disabled = r.missing.length > 0 || !ticks.every((x) => x.box.checked);
+      const done = ticks.filter((x) => x.box.checked).length;
+      counted.textContent = t('review.ticked', { done, total: ticks.length });
+      bar.firstChild.style.width = `${(done / ticks.length) * 100}%`;
+      bar.setAttribute('aria-valuenow', Math.round((done / ticks.length) * 100));
+      approve.disabled = r.missing.length > 0 || done < ticks.length;
     });
   }
-  return card(t('review.request', { name: r.name, trade: r.trade }),
+  return el('section', { class: 'card' },
+    el('div', { class: 'identity' }, avatar(r.name),
+      el('h2', { class: 'grow' }, t('review.request', { name: r.name, trade: r.trade })),
+      el('span', { class: 'tile-icon' }, appliance(r.trade))),
     el('p', { class: 'muted' }, t('review.asked', { date: formatDate(r.requestedAt) })),
-    el('p', {}, t(r.quizPassed ? 'review.quiz_passed' : 'review.quiz_not_passed')),
+    el('p', {}, chip(t(r.quizPassed ? 'review.quiz_passed' : 'review.quiz_not_passed'),
+      r.quizPassed ? 'good' : 'warn', r.quizPassed ? 'check' : 'clock')),
     el('p', {}, t('review.practised', { trainer: r.trainer, skills: r.practised.join(', ') })),
-    r.visits.length > 0 && el('ul', {}, r.visits.map((v) =>
+    r.visits.length > 0 && el('ul', { class: 'rows' }, r.visits.map((v) =>
       el('li', {}, t('review.visit', { fault: v.fault, date: formatWhen(v.when), trainer: v.trainer }),
         el('div', { class: 'muted' }, v.marks.map((m) => `${m.name}: ${t(`learn.state.${m.mark}`)}`).join(', '))))),
-    r.missing.map((key) => el('p', { class: 'warn' }, t(`review.missing.${key}`))),
+    r.missing.map((key) => note('warn', 'alert', t(`review.missing.${key}`))),
     el('h3', {}, t('review.tick')),
     ticks.map((x) => x.node),
-    el('label', {}, t('review.note'), note),
+    bar, counted,
+    el('label', { class: 'field' }, t('review.note'), remark),
     approve,
-    button('review.not_ready', send('not_ready'), true));
+    button('review.not_ready', send('not_ready'), 'secondary block'));
 }
 
 const approvals = (data, context) => [
-  el('h2', {}, t('review.requests')),
-  el('div', { class: 'cards' }, data.requests.length
-    ? data.requests.map((r) => learnerCard(r, context))
-    : card(null, el('p', {}, t('review.no_requests')))),
-  data.approved.length > 0 && el('ul', {}, data.approved.map((a) => el('li', {}, t('review.approved_learner', a)))),
-  el('h2', {}, t('review.checklists')),
+  heading('approve', t('review.requests')),
+  data.requests.length
+    ? el('div', { class: 'cards' }, data.requests.map((r) => learnerCard(r, context)))
+    : empty('medal', t('review.no_requests')),
+  data.approved.length > 0 && el('ul', { class: 'chips' }, data.approved.map((a) =>
+    el('li', {}, icon('medal'), t('review.approved_learner', a)))),
+  heading('lists', t('review.checklists')),
   el('div', { class: 'cards' }, data.items.map((item) => reviewCard(item, context))),
 ];
 
 const SECTIONS = {
-  skill_reviewer: { id: 'lists', label: 'menu.skill_lists', load: (call) => call('/reviews'), render: list },
-  lesson_reviewer: { id: 'lessons', label: 'menu.lessons', load: (call) => call('/reviews'), render: list },
+  skill_reviewer: { id: 'lists', label: 'menu.skill_lists', icon: 'lists', load: (call) => call('/reviews'), render: list },
+  lesson_reviewer: { id: 'lessons', label: 'menu.lessons', icon: 'lesson', load: (call) => call('/reviews'), render: list },
   assessor: {
     id: 'approvals',
     label: 'menu.approvals',
+    icon: 'approve',
     load: async (call) => ({ ...(await call('/approvals')), ...(await call('/reviews')) }),
     render: approvals,
   },

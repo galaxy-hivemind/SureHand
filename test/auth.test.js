@@ -179,7 +179,7 @@ test('every piece of screen text the pages ask for exists', () => {
   const used = [
     ...source.matchAll(/\bt\('([a-z_]+\.[a-z_0-9]+)'/g),
     ...source.matchAll(/data-text="([^"]+)"/g),
-    ...source.matchAll(/'((?:menu|login|review|record|work|jobs|post|learn|visit|teach)\.[a-z_]+)'/g),
+    ...source.matchAll(/'((?:menu|login|logout|review|record|work|jobs|post|learn|visit|teach|worker|customer|demo|start|app|toast|confirm)\.[a-z_0-9]+)'/g),
   ].map((match) => match[1]);
   const dynamic = [
     ...[...new Set(accounts.map((a) => a.role))].map((role) => `role.${role}`),
@@ -199,6 +199,10 @@ test('every piece of screen text the pages ask for exists', () => {
     ...['trade', 'area', 'date', 'time', 'labour'].map((f) => `post.${f}`),
     ...['most_proven', 'closest', 'on_time', 'new_close', 'new'].map((r) => `reason.${r}`),
     ...['voice', 'text', 'photo', 'manual'].map((source) => `work.source.${source}`),
+    ...['ac', 'geyser', 'washing_machine', 'water_purifier', 'refrigerator'].map((id) => `trade.${id}`),
+    ...['offer', 'booked', 'work', 'check', 'paid'].map((step) => `jobs.step.${step}`),
+    ...['lesson', 'quiz', 'visits', 'approval'].map((step) => `learn.journey.${step}`),
+    ...['reset', 'prepare'].flatMap((q) => [`confirm.${q}_title`, `confirm.${q}_body`]),
   ];
   assert.ok(used.length > 50);
   assert.deepEqual([...used, ...dynamic].filter((key) => !(key in en)), []);

@@ -1,22 +1,41 @@
 // "Post a job": say or type it, check the card that comes back, post it.
+import { busy } from './actions.js';
 import { el, post, showError, t } from './common.js';
+import { applianceName, icon } from './icons.js';
 import { recorderWidget } from './record.js';
 import { card } from './shell.js';
+import { note, toast } from './ui.js';
 
 const option = (value, text) => el('option', { value }, text);
 
+// A choice shown as picture tiles. It behaves enough like a <select> for the form.
+function tiles(legend, name, choices) {
+  const inputs = choices.map((choice) => el('input', { type: 'radio', name, value: choice.value }));
+  const node = el('fieldset', { class: 'field' }, el('legend', {}, legend),
+    el('div', { class: 'tiles' }, choices.map((choice, i) =>
+      el('label', { class: 'tile' }, inputs[i], el('span', {}, icon(choice.iconName), choice.label)))));
+  return {
+    node,
+    classList: node.classList,
+    addEventListener: (type, listener) => node.addEventListener(type, listener),
+    get value() { return inputs.find((input) => input.checked)?.value ?? ''; },
+    set value(next) { for (const input of inputs) input.checked = input.value === next; },
+  };
+}
+
 // The job card. Filled by hand, or from a note; either way the person checks it.
 function jobForm(data) {
-  const trade = el('select', {}, option('', t('post.choose')), data.trades.map((x) => option(x.id, x.name)));
+  const trade = tiles(t('post.trade'), 'trade',
+    data.trades.map((x) => ({ value: x.id, label: x.name, iconName: applianceName(x.id) })));
   const fault = el('select', {});
   const area = el('select', {}, option('', t('post.choose')), data.areas.map((x) => option(x.id, x.name)));
   const date = el('input', { type: 'date', min: data.today });
   const time = el('input', { type: 'time' });
   const labour = el('input', { type: 'number', inputmode: 'numeric', min: 100, max: 100000, step: 50 });
   const notes = el('textarea', { rows: 2, maxlength: 500 });
-  const info = el('p', { class: 'muted', hidden: true });
-  const missing = el('p', { class: 'warn', role: 'alert', hidden: true });
-  const button = el('button', { type: 'button' }, t('post.post'));
+  const info = el('p', { class: 'note info', hidden: true });
+  const missing = el('p', { class: 'note warn', role: 'alert', hidden: true });
+  const submit = el('button', { type: 'button', class: 'block' }, icon('arrow'), t('post.post'));
   const required = { trade, area, date, time, labour };
 
   const faults = () => fault.replaceChildren(
@@ -59,46 +78,48 @@ function jobForm(data) {
     showMissing();
   }
 
-  button.addEventListener('click', async () => {
+  submit.addEventListener('click', async () => {
     if (showMissing()) return;
-    button.disabled = true;
+    busy(submit, true);
     try {
       await data.call('/jobs', post({
         trade: trade.value, fault: fault.value || null, area: area.value,
         date: date.value, time: time.value, labourRupees: Number(labour.value), notes: notes.value,
       }));
       showError(null);
+      toast(t('toast.posted'));
       location.hash = '#jobs';
     } catch (error) {
-      showError(error);
-      button.disabled = false;
+      toast(error.message, 'bad');
+      busy(submit, false);
     }
   });
 
-  const field = (name, input) => el('label', {}, t(`post.${name}`), input);
+  const field = (name, input) => el('label', { class: 'field' }, t(`post.${name}`), input);
   const node = card(t('post.card'), info,
-    field('trade', trade), field('fault', fault), field('area', area),
+    trade.node, field('fault', fault), field('area', area),
     el('div', { class: 'pair' }, field('date', date), field('time', time)),
-    field('labour', labour), field('notes', notes), missing, button);
+    field('labour', labour), field('notes', notes), missing, submit);
   return { node, fill };
 }
 
 function render(data, context) {
   const recorder = recorderWidget(() => update());
-  const note = el('textarea', { rows: 3, maxlength: 1000, oninput: () => update() });
-  const read = el('button', { type: 'button', disabled: true }, t('post.read'));
-  const status = el('p', { class: 'muted', hidden: true }, t('work.reading'));
-  const failed = el('p', { class: 'warn', role: 'alert', hidden: true });
-  const update = () => { read.disabled = !(recorder.blob || note.value.trim()); };
+  const typed = el('textarea', { rows: 3, maxlength: 1000, oninput: () => update() });
+  const read = el('button', { type: 'button', class: 'block', disabled: true }, icon('next'), t('post.read'));
+  const reading = el('div', { class: 'reading', role: 'status', hidden: true },
+    el('span', { class: 'scan' }), el('p', {}, t('work.reading')));
+  const failed = el('p', { class: 'note warn', role: 'alert', hidden: true });
+  const update = () => { read.disabled = !(recorder.blob || typed.value.trim()); };
   const form = jobForm({ ...data, call: context.call });
 
   read.addEventListener('click', async () => {
-    read.disabled = true;
-    status.hidden = false;
+    busy(read, true);
+    reading.hidden = false;
     failed.hidden = true;
     try {
       const body = new FormData();
-      if (note.value.trim()) body.append('note', note.value.trim());
+      if (typed.value.trim()) body.append('note', typed.value.trim());
       if (recorder.blob) body.append('audio', recorder.blob, 'voice');
       const result = await context.call('/jobs/read', { method: 'POST', body });
       showError(null);
@@ -110,23 +131,24 @@ function render(data, context) {
         form.node.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     } catch (error) {
-      showError(error);
+      toast(error.message, 'bad');
     }
-    status.hidden = true;
+    reading.hidden = true;
+    busy(read, false);
     update();
   });
 
   return [
-    el('p', { class: 'warn' }, t('work.privacy')),
+    note('warn', 'lock', t('work.privacy')),
     el('div', { class: 'cards' },
       card(t('post.say'), recorder.node,
-        el('label', {}, el('h3', {}, t('work.type')), note),
-        data.samples.map((sample) =>
+        el('label', { class: 'field' }, t('work.type'), typed),
+        el('div', { class: 'samples' }, data.samples.map((sample) =>
           el('button', {
-            type: 'button', class: 'secondary sample',
-            onclick: () => { note.value = sample.text; update(); },
-          }, t('post.sample', { text: sample.text }))),
-        read, status, failed),
+            type: 'button', class: 'ghost sample',
+            onclick: () => { typed.value = sample.text; update(); },
+          }, t('post.sample', { text: sample.text })))),
+        read, reading, failed),
       form.node),
   ];
 }
@@ -134,6 +156,7 @@ function render(data, context) {
 export const postJob = {
   id: 'post',
   label: 'menu.post_job',
+  icon: 'post',
   load: (call) => call('/jobs/new'),
   render,
 };

@@ -33,6 +33,11 @@ router.get('/workers/me/next-skill', worker, async (req, res) => {
     const warn = quietAhead({ season: trade.season, month, climate: climate.averageC, history: history[me.id]?.[id] });
     return warn ? [{ trade: trade.name, from: (month + 2) % 12, to: (month + 4) % 12 }] : [];
   });
+  // Last year's jobs by month for each warned trade, so the screen can draw them.
+  const seasons = Object.keys(me.trades).flatMap((id) => {
+    const warned = warnings.find((w) => w.trade === tradeName(id));
+    return warned ? [{ trade: warned.trade, months: history[me.id][id], from: warned.from, to: warned.to }] : [];
+  });
   const options = rankOptions({
     confirmed: me.skills,
     // The trade being learned stays listed, so its score is still on screen.
@@ -42,7 +47,9 @@ router.get('/workers/me/next-skill', worker, async (req, res) => {
   const current = learningOf(me);
   const approved = Object.entries(me.trades).filter(([, t]) => t.approvedBy)
     .map(([id, t]) => ({ trade: tradeName(id), by: personName(t.approvedBy) }));
-  res.json({ warnings, options, approved, learning: current && learningView(state, me, current[0], now) });
+  res.json({
+    warnings, seasons, month, options, approved, learning: current && learningView(state, me, current[0], now),
+  });
 });
 
 router.post('/workers/me/learning', worker, async (req, res) => {

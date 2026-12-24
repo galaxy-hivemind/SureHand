@@ -2,16 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SureHand: health</title>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18201b" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="modulepreload" href="/js/common.js">
   <script type="module" src="/js/health.js"></script>
 </head>
-<body>
+<body class="plain">
   <header><h1>Health</h1></header>
   <main>
-    <p id="error" class="error" role="alert" hidden></p>
+    <p id="error" class="note bad" role="alert" hidden></p>
     <div class="card"><dl class="facts" id="facts"></dl></div>
   </main>
 </body>

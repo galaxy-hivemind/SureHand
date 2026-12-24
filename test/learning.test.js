@@ -25,6 +25,7 @@ test('Ramesh is warned in September and offered geyser first, at 0.74', async ()
   const { me, view } = await ramesh({ learning: false });
   const first = await view();
   assert.deepEqual(first.warnings, [{ trade: 'AC', from: 10, to: 0 }]);
+  assert.deepEqual([first.month, first.seasons], [8, [{ trade: 'AC', months: [1, 3, 6, 8, 8, 6, 4, 3, 3, 2, 1, 0], from: 10, to: 0 }]]);
   assert.deepEqual(first.options.map((o) => [o.trade, o.score, o.locked]), [
     ['geyser', 0.74, false], ['washing_machine', 0.69, true], ['refrigerator', 0.6, true], ['water_purifier', 0.56, true],
   ]);

@@ -1,24 +1,32 @@
 // The start page: start or join a demo, then pick who to be.
+import { busy } from './actions.js';
 import {
   $, api, applyText, el, homeUrl, loadText, post, roomFromUrl, session, showError, t,
 } from './common.js';
+import { appliance, icon } from './icons.js';
+import { avatar, confirmSheet, skeleton, toast } from './ui.js';
 
 const GROUPS = [
   ['login.workers', ['worker']],
   ['login.supervisors', ['skill_reviewer', 'lesson_reviewer', 'assessor']],
   ['login.others', ['contractor', 'customer']],
 ];
+const ROLE_ICONS = {
+  skill_reviewer: 'lists', lesson_reviewer: 'lesson', assessor: 'approve', contractor: 'jobs', customer: 'home',
+};
+const TRADES = ['ac', 'geyser', 'washing_machine', 'water_purifier', 'refrigerator'];
 
 const code = roomFromUrl();
 const openRoom = (room) => location.assign(`/index.html?room=${encodeURIComponent(room)}`);
 
 $('#create').addEventListener('click', async (event) => {
-  event.target.disabled = true;
+  const control = event.currentTarget;
+  busy(control, true);
   try {
     openRoom((await api('/rooms', { method: 'POST' })).code);
   } catch (error) {
     showError(error);
-    event.target.disabled = false;
+    busy(control, false);
   }
 });
 
@@ -27,65 +35,102 @@ $('#join').addEventListener('submit', (event) => {
   openRoom($('#code').value.trim().toUpperCase());
 });
 
-function accountCard(account) {
-  return el('button', {
-    type: 'button',
-    class: 'account',
-    onclick: () => {
-      $('#id').value = account.id;
-      $('#pin').value = account.pin;
-      $('#login').scrollIntoView({ behavior: 'smooth' });
-      $('#login-button').focus({ preventScroll: true });
-    },
+// The browser's "back" can bring the page back with a spinner still turning.
+window.addEventListener('pageshow', (event) => { if (event.persisted) location.reload(); });
+
+async function signIn(room, id, pin, control) {
+  busy(control, true);
+  try {
+    const { token, person } = await api('/login', post({ room, id, pin }));
+    session.set(room, { token, name: person.name, role: person.role });
+    location.assign(homeUrl(person.role, room));
+  } catch (error) {
+    toast(error.message, 'bad');
+    busy(control, false);
+  }
+}
+
+const accountCard = (room) => (account) =>
+  el('button', {
+    type: 'button', class: 'person',
+    onclick: (event) => signIn(room, account.id, account.pin, event.currentTarget),
   },
-  el('strong', {}, account.name),
-  el('span', {}, account.role === 'worker' ? account.purpose : t(`role.${account.role}`)),
-  el('span', { class: 'muted' }, t('login.card_id', account)));
+  el('span', { class: 'face' }, avatar(account.name),
+    ROLE_ICONS[account.role] && el('span', { class: 'badge' }, icon(ROLE_ICONS[account.role]))),
+  el('span', { class: 'grow' },
+    el('strong', {}, account.name),
+    el('span', {}, account.role === 'worker' ? account.purpose : t(`role.${account.role}`)),
+    el('small', {}, t('login.card_id', account))),
+  icon('chevron'));
+
+// Whoever this tab is signed in as, with a way to carry on or log out.
+function signedIn(room) {
+  const me = session.get(room);
+  const box = $('#signed-in');
+  box.hidden = !me;
+  if (!me) return box.replaceChildren();
+  return box.replaceChildren(
+    el('div', { class: 'identity' }, avatar(me.name),
+      el('div', {}, el('strong', {}, t('login.signed_in', me)), el('p', { class: 'muted' }, t(`role.${me.role}`)))),
+    el('div', { class: 'stack' },
+      el('a', { class: 'button', href: homeUrl(me.role, room) }, t('login.continue', me), icon('arrow')),
+      el('button', {
+        type: 'button', class: 'secondary',
+        onclick: async () => {
+          const agreed = await confirmSheet({
+            title: t('logout.title', me), body: t('logout.body'), yes: t('app.logout'), no: t('logout.stay'),
+          });
+          if (!agreed) return;
+          session.clear(room);
+          signedIn(room);
+          toast(t('logout.done'));
+        },
+      }, icon('logout'), t('app.logout'))));
 }
 
 async function showRoom() {
+  document.body.classList.add('in-room');
+  $('#room').hidden = false;
+  $('#accounts').replaceChildren(skeleton());
   const room = await api(`/rooms/${encodeURIComponent(code)}`);
   const accounts = await api('/accounts');
-  $('#room').hidden = false;
   $('#room-code').textContent = room.code;
   $('#qr').src = `/api/rooms/${room.code}/qr.svg`;
   $('#recorder-link').href = `/recorder.html?room=${room.code}`;
-
-  const signedIn = session.get(room.code);
-  if (signedIn) {
-    $('#continue').hidden = false;
-    $('#continue').href = homeUrl(signedIn.role, room.code);
-    $('#continue').textContent = t('login.continue', signedIn);
-  }
+  signedIn(room.code);
 
   $('#accounts').replaceChildren(...GROUPS.map(([title, roles]) =>
-    el('div', {},
-      el('h2', {}, t(title)),
-      el('div', { class: 'accounts' }, accounts.filter((a) => roles.includes(a.role)).map(accountCard)))));
+    el('section', {},
+      el('h3', { class: 'group' }, t(title)),
+      el('div', { class: 'people' }, accounts.filter((a) => roles.includes(a.role)).map(accountCard(room.code))))));
 
-  $('#login').addEventListener('submit', async (event) => {
+  $('#login').addEventListener('submit', (event) => {
     event.preventDefault();
-    const button = $('#login-button');
-    button.disabled = true;
-    try {
-      const { token, person } = await api('/login', post({ room: room.code, id: $('#id').value, pin: $('#pin').value }));
-      session.set(room.code, { token, name: person.name, role: person.role });
-      location.assign(homeUrl(person.role, room.code));
-    } catch (error) {
-      showError(error);
-      $('#error').scrollIntoView({ behavior: 'smooth' });
-      button.disabled = false;
-    }
+    signIn(room.code, $('#id').value, $('#pin').value, $('#login-button'));
   });
+}
+
+function showStart() {
+  document.body.classList.remove('in-room');
+  $('#room').hidden = true;
+  $('#start').hidden = false;
+  $('#covers').replaceChildren(...TRADES.map((trade) =>
+    el('li', {}, appliance(trade), el('span', {}, t(`trade.${trade}`)))));
 }
 
 await loadText();
 applyText();
+for (const spot of document.querySelectorAll('[data-icon]')) spot.append(icon(spot.dataset.icon));
+const notice = sessionStorage.getItem('surehand:notice');
+if (notice) {
+  sessionStorage.removeItem('surehand:notice');
+  toast(t(notice));
+}
 if (code) {
   showRoom().catch((error) => {
-    $('#start').hidden = false;
+    showStart();
     showError(error);
   });
 } else {
-  $('#start').hidden = false;
+  showStart();
 }

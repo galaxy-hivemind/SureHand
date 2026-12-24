@@ -59,6 +59,7 @@ test('Suresh completes Patil\'s job and the split is ₹1,100 / ₹950 / ₹150'
   assert.equal((await patil.post(`/jobs/${id}/offers`, { workerId: 'suresh' })).status, 201);
   const offer = (await suresh.get('/workers/me/profile')).body.offers[0];
   assert.deepEqual([offer.id, offer.actions], [id, ['accept', 'decline']]);
+  assert.ok(offer.offerSecondsLeft > 890 && offer.offerSecondsLeft <= 900, 'fifteen minutes to answer');
   assert.equal((await suresh.post(`/offers/${id}/respond`, { accept: true })).status, 200);
   assert.equal((await job()).held, 110_000);
 
