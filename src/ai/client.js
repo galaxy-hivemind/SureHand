@@ -3,7 +3,7 @@
 import { GoogleGenAI } from '@google/genai';
 import fs from 'node:fs';
 import recordings from '../../data/ai-recordings/index.json' with { type: 'json' };
-import { MODELS, TIMEOUT_MS } from './settings.js';
+import { MODELS } from './settings.js';
 import { reserveDaily } from './usage.js';
 
 // 'live' calls Gemini; 'record' also saves the reply (on this computer only);
@@ -13,17 +13,18 @@ export function aiMode(env = process.env) {
   return env.AI_MODE === 'record' && !env.VERCEL ? 'record' : 'live'; // Vercel's disk is read-only
 }
 
-async function ask(model, { system, input, schema }) {
+async function ask({ id, thinking, timeoutMs }, { system, input, schema }) {
   const client = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
   const interaction = await client.interactions.create(
     {
-      model,
+      model: id,
+      ...(thinking && { generation_config: { thinking_level: thinking } }),
       store: false, // do not keep the request in the project's logs
       system_instruction: system,
       input,
       response_format: { type: 'text', mime_type: 'application/json', schema },
     },
-    { maxRetries: 0, timeout: TIMEOUT_MS },
+    { maxRetries: 0, timeout: timeoutMs },
   );
   return interaction.output_text;
 }
@@ -44,7 +45,7 @@ async function askModels(request) {
     while (unreadable < 2 && (await reserveDaily(model))) {
       let text;
       try {
-        text = await ask(model.id, { ...request, schema: request.jsonSchema });
+        text = await ask(model, { ...request, schema: request.jsonSchema });
       } catch (err) {
         console.error(`Gemini ${model.id} failed: ${err.status ?? err.name}`);
         reason = err.status === 429 ? 'limit' : 'unavailable';

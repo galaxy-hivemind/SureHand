@@ -1,6 +1,9 @@
 // The sample data is consistent and matches the plan.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { SkillsReply, recordingKey } from '../src/ai/read-skills.js';
+import recordings from '../data/ai-recordings/index.json' with { type: 'json' };
+import samples from '../data/samples/notes.json' with { type: 'json' };
 import * as data from '../src/data.js';
 import { gap } from '../src/domain/match.js';
 import { distanceKm } from '../src/domain/rank-workers.js';
@@ -92,4 +95,16 @@ test('what each supervisor finds approved and waiting', () => {
   assert.deepEqual([checklists.geyser.review, checklists.ac.review], ['approved', 'waiting']);
   const waiting = workers.filter((w) => Object.values(w.trades).some((t) => t.approvalRequested));
   assert.deepEqual(ids(waiting), ['sanjay']);
+});
+
+test('each sample note has a recorded result from a real reply', () => {
+  for (const sample of samples) {
+    const saved = recordings.find((r) => r.kind === 'skills' && r.key === recordingKey({ note: sample.text }));
+    assert.ok(saved, `${sample.id}: record it again, its text has changed`);
+    assert.ok(SkillsReply.safeParse(saved.reply).success, sample.id);
+    const found = saved.reply.skills.map((s) => s.skill);
+    for (const skill of ['power_isolation', 'multimeter_testing', 'wiring_earthing']) {
+      assert.ok(found.includes(skill), `${sample.id}: ${skill}`);
+    }
+  }
 });

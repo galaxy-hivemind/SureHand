@@ -121,7 +121,7 @@
   "work.sample": "Use the sample note",
   "work.photos": "Photos (up to {count})",
   "work.read": "Read my work",
-  "work.reading": "Reading… this can take up to a minute.",
+  "work.reading": "Reading… usually a few seconds, up to two minutes if the AI is busy.",
   "work.found": "Skills found",
   "work.confirm_help": "Tick each skill you really used. Nothing is saved until you press Save.",
   "work.nothing_new": "No new skills were found. You can add skills by hand.",

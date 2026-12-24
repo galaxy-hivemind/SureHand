@@ -191,6 +191,7 @@ test('when the first model is used up, the second answers', async () => {
   const { body } = await (await as('ramesh')).show({ note: NOTE });
   assert.equal(body.draft.model, SECOND);
   assert.deepEqual(calls.map((c) => c.model), [FIRST, SECOND]);
+  assert.deepEqual(calls.map((c) => c.generation_config), [undefined, { thinking_level: 'low' }]);
 });
 
 test('when both fail, the reason is given and the manual list opens', async () => {

@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "kind": "skills",
+    "key": "34c8966028ced63a162058c7e49572ecc58f93c953203785336931c49d0529e0",
+    "model": "gemini-3.5-flash-lite",
+    "reply": {
+      "skills": [
+        {
+          "skill": "power_isolation",
+          "proof": "I switched off the main supply first",
+          "source": "text",
+          "confidence": "high"
+        },
+        {
+          "skill": "multimeter_testing",
+          "proof": "checked the capacitor with a multimeter",
+          "source": "text",
+          "confidence": "high"
+        },
+        {
+          "skill": "wiring_earthing",
+          "proof": "fixed a loose earth wire",
+          "source": "text",
+          "confidence": "high"
+        },
+        {
+          "skill": "compressor_capacitor_fan",
+          "proof": "checked the capacitor",
+          "source": "text",
+          "confidence": "high"
+        }
+      ],
+      "transcript": "The AC was not cooling. I switched off the main supply first, checked the capacitor with a multimeter, and fixed a loose earth wire.",
+      "language": "English"
+    }
+  }
+]
