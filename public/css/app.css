@@ -110,7 +110,11 @@ label textarea { display: block; }
 .photos figure { margin: 0; }
 .photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.5rem; }
 .card > button, .card > .answer, .card > div > button { margin-top: 0.5rem; }
-.status.completed, .status.customer_ok { background: #dff1e6; color: #0d4a2d; }
+.status.completed, .status.customer_ok, .status.visit-agreed, .status.visit-done,
+.status.skill-had, .status.skill-practised { background: #dff1e6; color: #0d4a2d; }
+.card + .cards { margin-top: 0.75rem; }
+fieldset { margin: 0 0 0.75rem; padding: 0; border: 0; }
+legend { padding: 0; font-weight: 600; }
 ol.rows { padding-left: 1.25rem; list-style: decimal; }
 textarea {
   width: 100%;

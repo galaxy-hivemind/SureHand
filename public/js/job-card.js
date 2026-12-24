@@ -1,39 +1,9 @@
 // One live job: where it has got to, and what this person can do with it.
-import { el, post, rupees, showError, t } from './common.js';
+import { button, careful, doing } from './actions.js';
+import { el, post, rupees, t } from './common.js';
 import { jobLine, jobTitle } from './jobs.js';
 import { shrink } from './photo.js';
 import { card } from './shell.js';
-
-// Runs one request, then redraws. The buttons stay off while it runs.
-function doing(context, request) {
-  return async (event) => {
-    const control = event.currentTarget;
-    control.disabled = true;
-    try {
-      await request();
-      showError(null);
-      await context.refresh();
-    } catch (error) {
-      showError(error);
-      control.disabled = false;
-    }
-  };
-}
-
-const button = (label, onclick, secondary = false) =>
-  el('button', { type: 'button', class: secondary ? 'secondary' : '', onclick }, t(label));
-
-// Two taps, for steps that cannot be undone.
-function careful(label, onclick) {
-  let armed = false;
-  const node = button(label, (event) => {
-    if (armed) return onclick(event);
-    armed = true;
-    node.textContent = t('jobs.tap_again');
-    setTimeout(() => { armed = false; node.textContent = t(label); }, 4000);
-  }, true);
-  return node;
-}
 
 function candidate(person, job, context) {
   return el('li', {},

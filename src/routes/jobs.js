@@ -11,6 +11,7 @@ import { roomNow } from '../clock.js';
 import { areas, faults, trades } from '../data.js';
 import { moveJob } from '../domain/job-states.js';
 import { advance, findJob, settledRoom } from '../job-moves.js';
+import { visitView } from '../learning.js';
 import { actionsFor, jobFor } from '../job-view.js';
 import { HttpError, changeRoom, readMedia, readRoom, saveMedia } from '../store.js';
 import { PHOTO_TYPES, checkedFile, memoryUpload, noteAndAudio } from '../uploads.js';
@@ -56,7 +57,11 @@ router.get('/jobs', requireRole('contractor', 'customer'), async (req, res) => {
   const view = (job) => jobFor(job, req.person, state, now, code);
   // A customer hears of a job only once a worker has accepted it.
   const hidden = contractorView ? ['cancelled'] : ['cancelled', 'posted', 'offered'];
+  // Learners asking to come along, for the customer to allow or refuse.
+  const visits = state.visits.filter((v) => v.status === 'requested' && v.consent.customer === null
+    && mine.some((j) => j.id === v.jobId));
   res.json({
+    visits: contractorView ? [] : visits.map((v) => visitView(state, v)),
     active: mine
       .filter((j) => j.live && !hidden.includes(j.status))
       .sort((a, b) => Number(a.status === 'completed') - Number(b.status === 'completed'))

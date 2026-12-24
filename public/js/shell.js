@@ -4,7 +4,6 @@ import {
 } from './common.js';
 
 export const card = (title, ...children) => el('div', { class: 'card' }, title && el('h2', {}, title), ...children);
-export const soon = () => [card(null, el('p', {}, t('app.soon')))];
 
 function demoControls({ room, call, apply }) {
   const scenes = room.scenes.map((scene) =>
@@ -96,7 +95,7 @@ export async function startShell(folder, sections) {
     drawn = key;
     const apply = async (next) => { room = next; showError(null); await draw(true); };
     const refresh = async () => { room = await call('/room'); await draw(true); };
-    const parts = tab.render(data, { room, call, apply, refresh }).flat().filter(Boolean);
+    const parts = tab.render(data, { room, call, apply, refresh }).flat(Infinity).filter(Boolean);
     $('#view').replaceChildren(el('h1', {}, t(tab.label)), ...parts);
     document.title = `${t(tab.label)} · ${t('app.name')}`;
   }

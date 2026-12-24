@@ -2,7 +2,9 @@ import { addWork } from './add-work.js';
 import { el, rupees, showError, t } from './common.js';
 import { jobCard } from './job-card.js';
 import { jobList } from './jobs.js';
-import { card, soon, startShell } from './shell.js';
+import { nextSkill } from './next-skill.js';
+import { card, startShell } from './shell.js';
+import { teach } from './teach.js';
 
 function profile(me, context) {
   const mine = (title, list) => list.length > 0 && [
@@ -44,6 +46,6 @@ function profile(me, context) {
 startShell('worker', () => [
   { id: 'profile', label: 'menu.profile', load: (call) => call('/workers/me/profile'), render: profile },
   addWork,
-  { id: 'next-skill', label: 'menu.next_skill', render: soon },
-  { id: 'teach', label: 'menu.teach', render: soon },
+  nextSkill,
+  teach,
 ]).catch(showError);

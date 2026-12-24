@@ -8,6 +8,7 @@ import evidence from './routes/evidence.js';
 import jobs from './routes/jobs.js';
 import reviews from './routes/reviews.js';
 import room from './routes/room.js';
+import training from './routes/training.js';
 import workers from './routes/workers.js';
 import { MAX_UPLOAD_BYTES } from './uploads.js';
 
@@ -23,7 +24,7 @@ app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store'); // answers differ by room and person
   next();
 });
-app.use('/api', express.json({ limit: '32kb' }), rooms, auth, room, workers, evidence, jobs, reviews, system);
+app.use('/api', express.json({ limit: '32kb' }), rooms, auth, room, workers, evidence, jobs, training, reviews, system);
 app.use('/api', (req, res) => res.status(404).json({ error: 'Not found.' }));
 
 // Locally Express serves public/. On Vercel the CDN does, and ignores this line.

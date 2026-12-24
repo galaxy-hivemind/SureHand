@@ -179,7 +179,7 @@ test('every piece of screen text the pages ask for exists', () => {
   const used = [
     ...source.matchAll(/\bt\('([a-z_]+\.[a-z_0-9]+)'/g),
     ...source.matchAll(/data-text="([^"]+)"/g),
-    ...source.matchAll(/'((?:menu|login|review|record|work|jobs|post)\.[a-z_]+)'/g),
+    ...source.matchAll(/'((?:menu|login|review|record|work|jobs|post|learn|visit|teach)\.[a-z_]+)'/g),
   ].map((match) => match[1]);
   const dynamic = [
     ...[...new Set(accounts.map((a) => a.role))].map((role) => `role.${role}`),
@@ -190,6 +190,10 @@ test('every piece of screen text the pages ask for exists', () => {
     ...['complaint', 'mismatch', 'unsafe_site'].map((r) => `jobs.held.${r}`),
     ...['match', 'missing', 'mismatch', 'not_checked'].map((r) => `jobs.check.${r}`),
     ...['paid', 'worker', 'trainer', 'platform', 'yours'].map((r) => `jobs.split.${r}`),
+    ...['match', 'demand', 'ease', 'pay'].map((r) => `learn.part.${r}`),
+    ...['had', 'practised', 'watched', 'missing'].map((r) => `learn.state.${r}`),
+    ...['swap', 'cash'].map((r) => `learn.deal.${r}`),
+    ...['requested', 'agreed', 'done', 'declined'].map((r) => `visit.status.${r}`),
     ...['draft', 'posted', 'offered', 'accepted', 'started', 'proof_sent', 'customer_ok', 'completed', 'cancelled', 'held'].map((s) => `jobs.status.${s}`),
     ...['trade', 'area', 'date', 'time', 'labour'].map((f) => `post.${f}`),
     ...['most_proven', 'closest', 'on_time', 'new_close', 'new'].map((r) => `reason.${r}`),
