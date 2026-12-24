@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SureHand: microphone test</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/recorder.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Microphone test</h1>
+    <span class="tag">Demo · sample data</span>
+  </header>
+  <main>
+    <p class="warn">Demo only. Do not say real names, addresses or phone numbers. Recordings are deleted after 48 hours.</p>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <div class="grid two" id="tools" hidden>
+      <div class="card">
+        <h2>Record</h2>
+        <p class="timer" id="timer">0:00 / 0:30</p>
+        <button id="record">Start recording</button>
+        <p id="mic-note" class="muted" hidden></p>
+        <label for="file">Or choose an audio file</label>
+        <input type="file" id="file" accept="audio/*">
+        <div id="preview" hidden>
+          <audio id="player" controls></audio>
+          <p class="muted" id="info"></p>
+          <button id="save">Save to this room</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Saved in this room</h2>
+        <p class="muted" id="empty">Nothing saved yet.</p>
+        <ul class="recordings" id="list"></ul>
+      </div>
+    </div>
+    <p><a class="button secondary" id="back" href="/index.html">Back to the room</a></p>
+  </main>
+</body>
+</html>

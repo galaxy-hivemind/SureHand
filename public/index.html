@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SureHand demo</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/home.js"></script>
+</head>
+<body>
+  <header>
+    <h1>SureHand</h1>
+    <p class="muted">Skilled hands you can trust.</p>
+    <span class="tag">Demo · sample data</span>
+  </header>
+  <main>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="start" class="grid two" hidden>
+      <div class="card">
+        <h2>New demo</h2>
+        <p>Creates a fresh room that only you and your devices use.</p>
+        <button id="create">Start a demo</button>
+      </div>
+      <form id="join" class="card">
+        <h2>Join a demo</h2>
+        <label for="code">Room code from your other device</label>
+        <input id="code" type="text" maxlength="6" minlength="6" required
+               autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="secondary">Join</button>
+      </form>
+    </section>
+
+    <section id="room" hidden>
+      <div class="grid two">
+        <div class="card">
+          <h2>Room code</h2>
+          <p class="code" id="room-code"></p>
+          <img id="qr" class="qr" alt="QR code that opens this room">
+          <p class="muted">Scan it, or type the code, on your other device.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <h2>Sync test</h2>
+            <p id="sync-status"></p>
+            <button id="sync">Tap, then watch the other device</button>
+          </div>
+          <div class="card">
+            <h2>Microphone test</h2>
+            <p>Record a note here and play it on the other device.</p>
+            <a class="button secondary" id="recorder-link">Open the recorder</a>
+          </div>
+          <button id="reset" class="secondary">Reset this room</button>
+          <a class="button secondary" href="/index.html">Leave this room</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
