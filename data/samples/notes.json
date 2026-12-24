@@ -1,7 +1,20 @@
 [
   {
     "id": "ramesh-ac",
+    "kind": "skills",
     "worker": "ramesh",
     "text": "The AC was not cooling. I switched off the main supply first, checked the capacitor with a multimeter, and fixed a loose earth wire."
+  },
+  {
+    "id": "job-no-price",
+    "kind": "job",
+    "contractor": "patil",
+    "text": "I need a geyser repair person in Wakad today at 11."
+  },
+  {
+    "id": "job-full",
+    "kind": "job",
+    "contractor": "patil",
+    "text": "I need a geyser repair person in Wakad today at 11. The water is not heating. Labour is 1000 rupees."
   }
 ]

@@ -1,62 +1,33 @@
 // "Add work": read a worker's evidence, then save only what the worker confirms.
 import crypto from 'node:crypto';
 import express from 'express';
-import multer from 'multer';
 import samples from '../../data/samples/notes.json' with { type: 'json' };
 import { readSkills } from '../ai/read-skills.js';
-import { ROOM_LIVE_READS } from '../ai/settings.js';
+import { takeLiveRead } from '../ai/room-reads.js';
 import { requireRole } from '../auth.js';
 import { roomNow } from '../clock.js';
 import { skills, trades } from '../data.js';
 import { matchScore } from '../domain/match.js';
 import { HttpError, changeRoom, readRoom } from '../store.js';
 import { skillName } from '../views.js';
-import { AUDIO_TYPES, MAX_UPLOAD_BYTES } from './rooms.js';
+import { PHOTO_TYPES, checkedFile, memoryUpload, noteAndAudio } from '../uploads.js';
 
-const PHOTO_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const MAX_TOTAL_BYTES = 4_000_000; // Vercel refuses requests over 4.5 MB
-const MAX_NOTE = 1000;
 
 // Kept in memory and dropped after reading: recordings and photos are not stored.
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: MAX_UPLOAD_BYTES, files: 4, fields: 1, fieldSize: 8000 },
-}).fields([{ name: 'audio', maxCount: 1 }, { name: 'photos', maxCount: 3 }]);
+const upload = memoryUpload({ files: 4, fields: 1 })
+  .fields([{ name: 'audio', maxCount: 1 }, { name: 'photos', maxCount: 3 }]);
 
 const router = express.Router();
 const worker = requireRole('worker');
 
-const file = ({ mimetype, buffer }, allowed, message) => {
-  const mime = mimetype.split(';')[0].trim().toLowerCase();
-  if (!allowed.has(mime)) throw new HttpError(415, message);
-  return { mime, bytes: buffer };
-};
-
 function readEvidence(req) {
-  const note = String(req.body?.note ?? '').trim();
-  const audio = req.files?.audio?.[0] && file(req.files.audio[0], AUDIO_TYPES, 'That is not an audio file we can read.');
-  const photos = (req.files?.photos ?? []).map((p) => file(p, PHOTO_TYPES, 'Photos must be JPEG, PNG or WebP.'));
+  const { note, audio } = noteAndAudio(req, req.files?.audio?.[0]);
+  const photos = (req.files?.photos ?? []).map((p) => checkedFile(p, PHOTO_TYPES, 'Photos must be JPEG, PNG or WebP.'));
   if (!note && !audio && photos.length === 0) throw new HttpError(400, 'Record, type or photograph some work first.');
-  if (note.length > MAX_NOTE) throw new HttpError(400, `Keep the note under ${MAX_NOTE} characters.`);
   const total = [audio, ...photos].reduce((sum, f) => sum + (f?.bytes.length ?? 0), 0);
   if (total > MAX_TOTAL_BYTES) throw new HttpError(413, 'Those files are too big together. Send fewer photos.');
   return { note, audio, photos };
-}
-
-// Takes one of this room's live reads. Reset does not give them back.
-async function takeLiveRead(code) {
-  const used = new Error('room limit');
-  try {
-    await changeRoom(code, (state) => {
-      const reads = state.ai?.liveReads ?? 0;
-      if (reads >= ROOM_LIVE_READS) throw used;
-      return { ...state, ai: { liveReads: reads + 1 } };
-    });
-    return true;
-  } catch (err) {
-    if (err === used) return false;
-    throw err;
-  }
 }
 
 const view = (state, id) => {
@@ -67,7 +38,7 @@ const view = (state, id) => {
       suggestions: draft.suggestions.map((s) => ({ ...s, name: skillName(s.skill), already: held.includes(s.skill) })),
     },
     missing: skills.filter((s) => !held.includes(s.id)).map(({ id: skill, name }) => ({ skill, name })),
-    sample: samples.find((s) => s.worker === id)?.text ?? null,
+    sample: samples.find((s) => s.kind === 'skills' && s.worker === id)?.text ?? null,
   };
 };
 

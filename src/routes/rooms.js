@@ -1,29 +1,18 @@
 import express from 'express';
-import multer from 'multer';
 import QRCode from 'qrcode';
 import {
   HttpError, createRoom, readMedia, readRoom, roomVersion, saveMedia,
 } from '../store.js';
+import { AUDIO_TYPES, checkedFile, memoryUpload } from '../uploads.js';
 
-// Vercel refuses requests over 4.5 MB; a 30-second voice note is far smaller.
-export const MAX_UPLOAD_BYTES = 2_000_000;
-
-// What browsers call recordings. Gemini's docs list audio/webm and audio/m4a but
-// not audio/mp4, so the AI step must send MP4 recordings as audio/m4a.
-export const AUDIO_TYPES = new Set([
-  'audio/webm', 'audio/mp4', 'audio/m4a', 'audio/x-m4a', 'audio/aac',
-  'audio/ogg', 'audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/x-wav',
-]);
-
-const upload = multer({
-  storage: multer.memoryStorage(), // Vercel has no lasting disk
-  limits: { fileSize: MAX_UPLOAD_BYTES, files: 1, fields: 0 },
-});
+const upload = memoryUpload({ files: 1, fields: 0 });
 
 const router = express.Router();
 
 // Anyone with the code may see these. The rest of the room needs a login.
-const summary = ({ code, version, state, media }) => ({ code, version, scene: state.clock.scene, media });
+// Only the microphone test's recordings are listed; job photos are not.
+const summary = ({ code, version, state, media }) =>
+  ({ code, version, scene: state.clock.scene, media: media.filter((m) => m.kind === 'voice') });
 
 router.post('/rooms', async (req, res) => {
   res.status(201).json(summary(await createRoom()));
@@ -45,9 +34,8 @@ router.get('/rooms/:code/qr.svg', async (req, res) => {
 
 router.post('/rooms/:code/media', upload.single('file'), async (req, res) => {
   if (!req.file) throw new HttpError(400, 'Send one audio file in the "file" field.');
-  const mime = req.file.mimetype.split(';')[0].trim().toLowerCase();
-  if (!AUDIO_TYPES.has(mime)) throw new HttpError(415, 'That is not an audio file we can play.');
-  const id = await saveMedia(req.params.code, { kind: 'voice', mime, bytes: req.file.buffer });
+  const audio = checkedFile(req.file, AUDIO_TYPES, 'That is not an audio file we can play.');
+  const id = await saveMedia(req.params.code, { kind: 'voice', ...audio });
   res.status(201).json({ id });
 });
 

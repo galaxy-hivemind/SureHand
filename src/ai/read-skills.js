@@ -1,8 +1,8 @@
 // Voice, typed note and photos -> suggested skills. A person confirms each one.
-import crypto from 'node:crypto';
 import { z } from 'zod';
 import { skills } from '../data.js';
 import { readWithAi } from './client.js';
+import { audioPart, hash, imagePart, inputKey, textPart } from './parts.js';
 
 export const SkillsReply = z.object({
   skills: z.array(
@@ -31,19 +31,14 @@ Rules:
 Skills (id: meaning):
 ${skills.map((s) => `${s.id}: ${s.name}`).join('\n')}`;
 
-// Docs list audio/m4a but not audio/mp4, which browsers call the same thing.
-const GEMINI_AUDIO = { 'audio/mp4': 'audio/m4a', 'audio/x-m4a': 'audio/m4a', 'audio/x-wav': 'audio/wav' };
-const hash = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');
-const media = (type, file, mime = file.mime) => ({ type, data: file.bytes.toString('base64'), mime_type: mime });
-
 export const recordingKey = ({ note = '', audio, photos = [] }) =>
-  hash(JSON.stringify(['skills', note, audio ? hash(audio.bytes) : '', photos.map((p) => hash(p.bytes))]));
+  inputKey('skills', note, audio ? hash(audio.bytes) : '', photos.map((p) => hash(p.bytes)));
 
 export async function readSkills({ note = '', audio, photos = [] }, allowLive) {
-  const input = [{ type: 'text', text: 'Here is the evidence.' }];
-  if (note) input.push({ type: 'text', text: `Typed note from the worker:\n"""\n${note}\n"""` });
-  if (audio) input.push(media('audio', audio, GEMINI_AUDIO[audio.mime] ?? audio.mime));
-  input.push(...photos.map((photo) => media('image', photo)));
+  const input = [textPart('Here is the evidence.')];
+  if (note) input.push(textPart(`Typed note from the worker:\n"""\n${note}\n"""`));
+  if (audio) input.push(audioPart(audio));
+  input.push(...photos.map(imagePart));
 
   const result = await readWithAi(
     { kind: 'skills', key: recordingKey({ note, audio, photos }), system: SYSTEM, input, schema: SkillsReply, jsonSchema },

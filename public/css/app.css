@@ -90,6 +90,23 @@ input[type='text'] {
 .code-input { letter-spacing: 0.2em; text-transform: uppercase; }
 
 input[type='file'] { width: 100%; margin: 0.5rem 0; }
+select, input[type='date'], input[type='time'], input[type='number'] {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+}
+label textarea { display: block; }
+.needed { border: 2px solid var(--error) !important; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.sample { margin-bottom: 0.5rem; text-align: left; }
+ol.rows { padding-left: 1.25rem; list-style: decimal; }
 textarea {
   width: 100%;
   margin: 0.25rem 0 0.75rem;

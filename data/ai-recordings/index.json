@@ -33,5 +33,37 @@
       "transcript": "The AC was not cooling. I switched off the main supply first, checked the capacitor with a multimeter, and fixed a loose earth wire.",
       "language": "English"
     }
+  },
+  {
+    "kind": "job",
+    "key": "2f25ee57dc71446b0d9273317560c1c0abe3ebf00471b512607aa5a8a814b1b2",
+    "model": "gemini-3.5-flash-lite",
+    "reply": {
+      "trade": "geyser",
+      "fault": null,
+      "area": "wakad",
+      "daysFromToday": 0,
+      "time": "11:00",
+      "labourRupees": null,
+      "notes": "Geyser repair needed",
+      "transcript": "I need a geyser repair person in Wakad today at 11.",
+      "language": "English"
+    }
+  },
+  {
+    "kind": "job",
+    "key": "cf4f6b08e1fbdb91e627c3a2afc905201ba882cf7510ff1da81a392f99efa38d",
+    "model": "gemini-3.5-flash-lite",
+    "reply": {
+      "trade": "geyser",
+      "fault": "geyser_not_heating",
+      "area": "wakad",
+      "daysFromToday": 0,
+      "time": "11:00",
+      "labourRupees": 1000,
+      "notes": "",
+      "transcript": "I need a geyser repair person in Wakad today at 11. The water is not heating. Labour is 1000 rupees.",
+      "language": "English"
+    }
   }
 ]

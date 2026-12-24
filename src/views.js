@@ -11,7 +11,7 @@ export const faultName = nameIn(faults);
 export const jobView = (job) => ({
   id: job.id,
   trade: tradeName(job.trade),
-  fault: faultName(job.fault),
+  fault: job.fault ? faultName(job.fault) : null,
   area: areaName(job.area),
   when: job.when,
   labourPaise: job.labourPaise,

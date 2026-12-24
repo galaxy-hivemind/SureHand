@@ -1,7 +1,7 @@
 // The Express app. Vercel finds and runs this file; scripts/dev.js runs it locally.
 import express from 'express';
 import { fileURLToPath } from 'node:url';
-import rooms, { MAX_UPLOAD_BYTES } from './routes/rooms.js';
+import rooms from './routes/rooms.js';
 import system from './routes/system.js';
 import auth from './routes/auth.js';
 import evidence from './routes/evidence.js';
@@ -9,6 +9,7 @@ import jobs from './routes/jobs.js';
 import reviews from './routes/reviews.js';
 import room from './routes/room.js';
 import workers from './routes/workers.js';
+import { MAX_UPLOAD_BYTES } from './uploads.js';
 
 const app = express();
 app.disable('x-powered-by');

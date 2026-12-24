@@ -179,12 +179,16 @@ test('every piece of screen text the pages ask for exists', () => {
   const used = [
     ...source.matchAll(/\bt\('([a-z_]+\.[a-z_0-9]+)'/g),
     ...source.matchAll(/data-text="([^"]+)"/g),
-    ...source.matchAll(/'((?:menu|login|review|record|work)\.[a-z_]+)'/g),
+    ...source.matchAll(/'((?:menu|login|review|record|work|jobs|post)\.[a-z_]+)'/g),
   ].map((match) => match[1]);
   const dynamic = [
     ...[...new Set(accounts.map((a) => a.role))].map((role) => `role.${role}`),
     ...['approved', 'waiting', 'sent_back', 'proven', 'field_trained', 'learning'].map((s) => `status.${s}`),
-    ...['limit', 'room_limit', 'unavailable', 'unreadable', 'no_key'].map((r) => `work.reason.${r}`),
+    ...['limit', 'room_limit', 'unavailable', 'unreadable', 'no_key'].flatMap((r) => [`work.reason.${r}`, `post.reason.${r}`]),
+    ...['far', 'busy', 'learning', 'declined'].map((why) => `jobs.why.${why}`),
+    ...['draft', 'posted', 'offered', 'accepted', 'started', 'proof_sent', 'customer_ok', 'completed', 'cancelled', 'held'].map((s) => `jobs.status.${s}`),
+    ...['trade', 'area', 'date', 'time', 'labour'].map((f) => `post.${f}`),
+    ...['most_proven', 'closest', 'on_time', 'new_close', 'new'].map((r) => `reason.${r}`),
     ...['voice', 'text', 'photo', 'manual'].map((source) => `work.source.${source}`),
   ];
   assert.ok(used.length > 50);

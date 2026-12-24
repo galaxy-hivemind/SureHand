@@ -1,6 +1,7 @@
 // The sample data is consistent and matches the plan.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { JobReply, cardFrom, jobKey } from '../src/ai/read-job.js';
 import { SkillsReply, recordingKey } from '../src/ai/read-skills.js';
 import recordings from '../data/ai-recordings/index.json' with { type: 'json' };
 import samples from '../data/samples/notes.json' with { type: 'json' };
@@ -98,7 +99,7 @@ test('what each supervisor finds approved and waiting', () => {
 });
 
 test('each sample note has a recorded result from a real reply', () => {
-  for (const sample of samples) {
+  for (const sample of samples.filter((s) => s.kind === 'skills')) {
     const saved = recordings.find((r) => r.kind === 'skills' && r.key === recordingKey({ note: sample.text }));
     assert.ok(saved, `${sample.id}: record it again, its text has changed`);
     assert.ok(SkillsReply.safeParse(saved.reply).success, sample.id);
@@ -107,4 +108,16 @@ test('each sample note has a recorded result from a real reply', () => {
       assert.ok(found.includes(skill), `${sample.id}: ${skill}`);
     }
   }
+});
+
+test('each sample job note has a recorded card that says what the note says', () => {
+  const cards = samples.filter((s) => s.kind === 'job').map((sample) => {
+    const saved = recordings.find((r) => r.kind === 'job' && r.key === jobKey({ note: sample.text }));
+    assert.ok(saved, `${sample.id}: record it again, its text has changed`);
+    return cardFrom(JobReply.parse(saved.reply));
+  });
+  const [short, full] = cards;
+  for (const card of cards) assert.deepEqual([card.trade, card.area, card.daysFromToday, card.time], ['geyser', 'wakad', 0, '11:00']);
+  assert.deepEqual([short.fault, short.labourRupees], [null, null], 'no fault or price is said');
+  assert.deepEqual([full.fault, full.labourRupees], ['geyser_not_heating', 1000]);
 });

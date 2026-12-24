@@ -1,9 +1,9 @@
 // What a new or reset room holds: the parts of the sample data that can change.
 import { startScene } from './clock.js';
-import { checklists, lessons, trades, workers } from './data.js';
+import { checklists, jobs, lessons, trades, workers } from './data.js';
 
 // Raise this when the shape changes. Older rooms are then asked to start again.
-export const STATE_SHAPE = 1;
+export const STATE_SHAPE = 2;
 
 const reviewed = (status, reviewer) => ({
   status,
@@ -29,4 +29,7 @@ export const initialState = () =>
     ),
     lessons: byTrade(lessons, 'joseph'),
     checklists: byTrade(checklists, 'prakash'),
+    jobs,
+    visits: [], // training visits
+    ledger: [], // simulated payments
   });
