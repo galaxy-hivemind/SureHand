@@ -24,6 +24,7 @@
   "start.join": "Join a demo",
   "start.join_label": "Room code from your other device",
   "start.join_button": "Join",
+  "start.guide": "How to use",
   "start.room_code": "Room code",
   "start.scan": "Scan it, or type the code, on your other device.",
   "start.qr_alt": "QR code that opens this room",

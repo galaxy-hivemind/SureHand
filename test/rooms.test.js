@@ -208,7 +208,7 @@ test('the QR code and the pages are served', async () => {
   const qr = await call(`/api/rooms/${code}/qr.svg`);
   assert.match(qr.headers.get('content-type'), /image\/svg\+xml/);
   assert.match(await qr.text(), /<svg/);
-  const pages = ['/', '/recorder.html', '/health.html', '/js/home.js', '/js/shell.js', '/css/app.css', '/text/en.json',
+  const pages = ['/', '/guide.html', '/recorder.html', '/health.html', '/js/home.js', '/js/shell.js', '/css/app.css', '/text/en.json',
     ...['worker', 'contractor', 'supervisor', 'customer'].map((role) => `/${role}/index.html`)];
   for (const path of pages) assert.equal((await call(path)).status, 200, path);
 });

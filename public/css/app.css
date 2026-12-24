@@ -532,6 +532,10 @@ body.plain header { margin-bottom: 14px; }
   clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%);
 }
 .hero .chip { background: #fff; color: var(--black); }
+.board-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; }
+.hero .guide-link { --face: #fff; --edge: var(--marigold-deep); --label: var(--black); margin: 0 0 3px; border-color: var(--black); }
+.guide-link [data-icon] { display: grid; }
+.in-room .guide-link { display: none; }
 .mark { flex: none; width: 72px; height: 72px; }
 .mark .rim { fill: var(--red); stroke: var(--black); stroke-width: 3; }
 .mark .studs { fill: none; stroke: #fff; stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 0 8.168; }
