@@ -1,6 +1,6 @@
 // The room as the rules see it: fixed facts joined with what has changed.
 import { roomNow } from './clock.js';
-import { workers } from './data.js';
+import { faults, workers } from './data.js';
 import { isVerified } from './domain/job-states.js';
 
 // Jobs done in this demo count as proof 7 days after completion. The sample
@@ -21,3 +21,7 @@ export function roomWorkers(state, now = roomNow(state)) {
 }
 
 export const roomWorker = (state, id, now) => roomWorkers(state, now).find((w) => w.id === id);
+
+// Job types, with any the skill reviewer has marked simple or not in this room.
+export const roomFaults = (state) =>
+  faults.map((f) => ({ ...f, simple: state.simple?.[f.id] ?? f.simple }));

@@ -75,8 +75,6 @@
   "customer.visits": "Coming visits",
 
   "review.approved_by": "Approved in demo by {name} (sample account)",
-  "review.items": "Show {count} items",
-  "review.later": "Approving and sending back arrive in a later step.",
   "review.requests": "Learners waiting",
   "review.checklists": "Safety checklists",
   "review.no_requests": "No learner is waiting.",
@@ -290,5 +288,32 @@
   "teach.ask": "{name} asks to join this job. Will you teach them?",
   "teach.mark_help": "After the visit, mark each skill. Only “Practised” counts towards approval.",
   "teach.finish": "Finish the visit",
-  "teach.none": "No learners have asked to join you yet."
+  "teach.none": "No learners have asked to join you yet.",
+
+  "review.read": "Read it",
+  "review.edit": "Edit",
+  "review.save": "Save and approve",
+  "review.comment": "Comment (needed when sending back)",
+  "review.approve": "Approve",
+  "review.send_back": "Send back",
+  "review.said": "{name}: {text}",
+  "review.one_per_line": "One point per line",
+  "review.skills_in_list": "Skills in this list",
+  "review.simple_jobs": "Simple jobs",
+  "review.simple_help": "A newly trained worker may be shown for these.",
+  "review.quiz": "Quiz: {passMark} of {total} to pass",
+  "review.correct": "correct answer",
+  "review.visit": "{fault} · {date} · with {trainer}",
+  "review.tick": "Tick each thing you have seen the learner do",
+  "review.note": "Note to the learner (needed for “Not ready”)",
+  "review.approve_learner": "Approve as field-trained",
+  "review.not_ready": "Not ready",
+  "review.approved_learner": "{name} · {trade}: approved by {by}",
+  "review.missing.lesson_not_approved": "The lesson for this trade is not approved.",
+  "review.missing.quiz_not_passed": "The quiz is not passed.",
+  "review.missing.skills_not_practised": "Some skills are not practised yet.",
+  "review.missing.checklist_incomplete": "Approve the safety checklist for this trade first.",
+
+  "learn.approved": "You are field-trained in {trade}. Approved in demo by {name} (sample account). You can now be offered jobs.",
+  "learn.sent_back": "The reviewer sent it back: {text}"
 }

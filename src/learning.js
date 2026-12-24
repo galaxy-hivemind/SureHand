@@ -1,8 +1,8 @@
 // What a learner has, needs and can do next.
-import { accounts, faults, lessons } from './data.js';
+import { accounts, checklists, faults, lessons } from './data.js';
 import { gap, matchScore } from './domain/match.js';
 import { planVisits } from './domain/pick-visit.js';
-import { roomWorkers } from './room-data.js';
+import { roomFaults, roomWorkers } from './room-data.js';
 import { areaName, faultName, skillName, tradeName } from './views.js';
 
 export const personName = (id) => accounts.find((a) => a.id === id)?.name ?? null;
@@ -12,6 +12,8 @@ export const learningOf = (worker) => Object.entries(worker.trades).find(([, t])
 
 // A lesson with whatever a reviewer has changed in this room.
 export const lessonFor = (state, trade) => (lessons[trade] ? { ...lessons[trade], ...state.lessons[trade] } : null);
+
+export const checklistFor = (state, trade) => ({ ...checklists[trade], ...state.checklists[trade] });
 
 // Confirmed skills plus what a trainer marked "practised".
 export const skillsSoFar = (worker, trade) => [...new Set([...worker.skills, ...(worker.trades[trade]?.practised ?? [])])];
@@ -25,7 +27,7 @@ export function visitPlan(state, learnerId, trade, missing, now) {
     {
       jobs: state.jobs.filter((j) => !asked.some((v) => v.jobId === j.id)),
       workers: roomWorkers(state, now),
-      faults,
+      faults: roomFaults(state),
       now,
     },
   );
@@ -64,6 +66,7 @@ function lessonView(state, trade) {
     warning: lesson.warning,
     status: lesson.status,
     approvedBy: approved ? personName(lesson.decidedBy) : null,
+    note: lesson.status === 'sent_back' ? lesson.comments?.at(-1)?.text ?? null : null,
     sections: approved ? lesson.sections.map(({ title, points }) => ({ title, points })) : null,
     quiz: approved ? lesson.quiz.map(({ id, question, options }) => ({ id, question, options })) : null,
   };

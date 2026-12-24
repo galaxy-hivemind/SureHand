@@ -9,7 +9,7 @@ import { rankOptions } from '../domain/option-score.js';
 import { canStartLearning, canTakeQuiz, passedQuiz } from '../domain/reviews.js';
 import { need } from '../domain/rule.js';
 import { monthInIndia, quietAhead } from '../domain/season.js';
-import { learningOf, learningView, lessonFor, skillsSoFar, visitPlan, visitView } from '../learning.js';
+import { learningOf, learningView, lessonFor, personName, skillsSoFar, visitPlan, visitView } from '../learning.js';
 import { roomWorker } from '../room-data.js';
 import { HttpError, changeRoom, readRoom } from '../store.js';
 import { tradeName } from '../views.js';
@@ -41,7 +41,9 @@ router.get('/workers/me/next-skill', worker, async (req, res) => {
     trades: trades.map((t) => ({ ...t, skills: state.skillLists[t.id].skills, listReview: state.skillLists[t.id].status })),
   }).map((option) => ({ ...option, name: tradeName(option.trade) }));
   const current = learningOf(me);
-  res.json({ warnings, options, learning: current && learningView(state, me, current[0], now) });
+  const approved = Object.entries(me.trades).filter(([, t]) => t.approvedBy)
+    .map(([id, t]) => ({ trade: tradeName(id), by: personName(t.approvedBy) }));
+  res.json({ warnings, options, approved, learning: current && learningView(state, me, current[0], now) });
 });
 
 router.post('/workers/me/learning', worker, async (req, res) => {

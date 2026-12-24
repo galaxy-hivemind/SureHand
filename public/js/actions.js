@@ -10,6 +10,7 @@ export function doing(context, request) {
       await request();
       showError(null);
       await context.refresh();
+      control.disabled = false; // in case nothing on screen changed
     } catch (error) {
       showError(error);
       control.disabled = false;

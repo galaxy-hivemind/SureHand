@@ -1,7 +1,7 @@
 // A job as one person sees it on screen.
-import { areas, faults } from './data.js';
+import { areas } from './data.js';
 import { RADIUS_KM, canWorkSolo, distanceKm, isFree, topWorkers } from './domain/rank-workers.js';
-import { roomWorkers } from './room-data.js';
+import { roomFaults, roomWorkers } from './room-data.js';
 import { areaName, jobView, skillName, tradeName } from './views.js';
 
 const OPEN = ['posted', 'offered', 'accepted', 'started', 'proof_sent', 'customer_ok'];
@@ -46,7 +46,7 @@ const whyNot = (worker, job, jobs) => {
 export function choices(job, state, now) {
   const people = roomWorkers(state, now).filter((w) => w.trades[job.trade]);
   const willing = people.filter((w) => !job.declined?.includes(w.id));
-  const candidates = topWorkers(job, willing, { jobs: state.jobs, areas, faults }).map((entry) => {
+  const candidates = topWorkers(job, willing, { jobs: state.jobs, areas, faults: roomFaults(state) }).map((entry) => {
     const worker = willing.find((w) => w.id === entry.id);
     const trade = worker.trades[job.trade];
     return {

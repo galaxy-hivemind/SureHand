@@ -194,6 +194,7 @@ test('every piece of screen text the pages ask for exists', () => {
     ...['had', 'practised', 'watched', 'missing'].map((r) => `learn.state.${r}`),
     ...['swap', 'cash'].map((r) => `learn.deal.${r}`),
     ...['requested', 'agreed', 'done', 'declined'].map((r) => `visit.status.${r}`),
+    ...['lesson_not_approved', 'quiz_not_passed', 'skills_not_practised', 'checklist_incomplete'].map((r) => `review.missing.${r}`),
     ...['draft', 'posted', 'offered', 'accepted', 'started', 'proof_sent', 'customer_ok', 'completed', 'cancelled', 'held'].map((s) => `jobs.status.${s}`),
     ...['trade', 'area', 'date', 'time', 'labour'].map((f) => `post.${f}`),
     ...['most_proven', 'closest', 'on_time', 'new_close', 'new'].map((r) => `reason.${r}`),

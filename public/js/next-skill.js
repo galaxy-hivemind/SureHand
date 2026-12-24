@@ -65,7 +65,11 @@ function quiz(learning, context) {
 function lesson(learning, context) {
   const { lesson: found } = learning;
   if (!found) return card(t('learn.lesson'), el('p', {}, t('learn.no_lesson')));
-  if (found.status !== 'approved') return card(t('learn.lesson'), el('p', {}, t('learn.lesson_waiting')));
+  if (found.status !== 'approved') {
+    return card(t('learn.lesson'),
+      el('p', {}, t('learn.lesson_waiting')),
+      found.note && el('p', { class: 'warn' }, t('learn.sent_back', { text: found.note })));
+  }
   return card(found.title,
     el('p', { class: 'warn' }, found.warning),
     el('p', { class: 'muted' }, t('review.approved_by', { name: found.approvedBy })),
@@ -108,7 +112,10 @@ function approval(learning, context) {
 
 function render(data, context) {
   const { learning } = data;
-  const warnings = data.warnings.map(warning);
+  const warnings = [
+    data.approved.map((a) => el('p', { class: 'good' }, t('learn.approved', { trade: a.trade, name: a.by }))),
+    data.warnings.map(warning),
+  ];
   if (!learning) return [warnings, el('div', { class: 'cards' }, options(data, context))];
   const chosen = data.options.find((option) => option.trade === learning.trade);
   return [
